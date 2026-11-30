@@ -100,15 +100,16 @@ public abstract class Part extends JsonSerializable {
   public abstract Optional<VideoMetadata> videoMetadata();
 
   /**
-   * Server-side tool call. This field is populated when the model predicts a tool invocation that
-   * should be executed on the server. The client is expected to echo this message back to the API.
+   * Optional. Server-side tool call. This field is populated when the model predicts a tool
+   * invocation that should be executed on the server. The client is expected to echo this message
+   * back to the API.
    */
   @JsonProperty("toolCall")
   public abstract Optional<ToolCall> toolCall();
 
   /**
-   * The output from a server-side ToolCall execution. This field is populated by the client with
-   * the results of executing the corresponding ToolCall.
+   * Optional. The output from a server-side `ToolCall` execution. This field is populated by the
+   * client with the results of executing the corresponding `ToolCall`.
    */
   @JsonProperty("toolResponse")
   public abstract Optional<ToolResponse> toolResponse();
@@ -474,9 +475,9 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for toolCall.
      *
-     * <p>toolCall: Server-side tool call. This field is populated when the model predicts a tool
-     * invocation that should be executed on the server. The client is expected to echo this message
-     * back to the API.
+     * <p>toolCall: Optional. Server-side tool call. This field is populated when the model predicts
+     * a tool invocation that should be executed on the server. The client is expected to echo this
+     * message back to the API.
      */
     @JsonProperty("toolCall")
     public abstract Builder toolCall(ToolCall toolCall);
@@ -484,9 +485,9 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for toolCall builder.
      *
-     * <p>toolCall: Server-side tool call. This field is populated when the model predicts a tool
-     * invocation that should be executed on the server. The client is expected to echo this message
-     * back to the API.
+     * <p>toolCall: Optional. Server-side tool call. This field is populated when the model predicts
+     * a tool invocation that should be executed on the server. The client is expected to echo this
+     * message back to the API.
      */
     @CanIgnoreReturnValue
     public Builder toolCall(ToolCall.Builder toolCallBuilder) {
@@ -506,8 +507,8 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for toolResponse.
      *
-     * <p>toolResponse: The output from a server-side ToolCall execution. This field is populated by
-     * the client with the results of executing the corresponding ToolCall.
+     * <p>toolResponse: Optional. The output from a server-side `ToolCall` execution. This field is
+     * populated by the client with the results of executing the corresponding `ToolCall`.
      */
     @JsonProperty("toolResponse")
     public abstract Builder toolResponse(ToolResponse toolResponse);
@@ -515,8 +516,8 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for toolResponse builder.
      *
-     * <p>toolResponse: The output from a server-side ToolCall execution. This field is populated by
-     * the client with the results of executing the corresponding ToolCall.
+     * <p>toolResponse: Optional. The output from a server-side `ToolCall` execution. This field is
+     * populated by the client with the results of executing the corresponding `ToolCall`.
      */
     @CanIgnoreReturnValue
     public Builder toolResponse(ToolResponse.Builder toolResponseBuilder) {

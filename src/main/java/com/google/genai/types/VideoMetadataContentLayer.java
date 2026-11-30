@@ -23,7 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import com.google.common.base.Ascii;
 import java.util.Objects;
 
-/** Content layers to extract from a video. */
+/** VideoMetadataContentLayer */
 public class VideoMetadataContentLayer {
 
   /** Enum representing the known values for VideoMetadataContentLayer. */

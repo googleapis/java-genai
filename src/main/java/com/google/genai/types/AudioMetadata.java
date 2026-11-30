@@ -36,11 +36,11 @@ import java.util.Optional;
 @AutoValue
 @JsonDeserialize(builder = AudioMetadata.Builder.class)
 public abstract class AudioMetadata extends JsonSerializable {
-  /** The start offset of the audio, relative to the start of the audio stream. */
+  /** Optional. The start offset of the audio, relative to the start of the audio stream. */
   @JsonProperty("startOffset")
   public abstract Optional<Duration> startOffset();
 
-  /** The end offset of the audio, relative to the start of the audio stream. */
+  /** Optional. The end offset of the audio, relative to the start of the audio stream. */
   @JsonProperty("endOffset")
   public abstract Optional<Duration> endOffset();
 
@@ -65,7 +65,8 @@ public abstract class AudioMetadata extends JsonSerializable {
     /**
      * Setter for startOffset.
      *
-     * <p>startOffset: The start offset of the audio, relative to the start of the audio stream.
+     * <p>startOffset: Optional. The start offset of the audio, relative to the start of the audio
+     * stream.
      */
     @JsonProperty("startOffset")
     public abstract Builder startOffset(Duration startOffset);
@@ -83,7 +84,8 @@ public abstract class AudioMetadata extends JsonSerializable {
     /**
      * Setter for endOffset.
      *
-     * <p>endOffset: The end offset of the audio, relative to the start of the audio stream.
+     * <p>endOffset: Optional. The end offset of the audio, relative to the start of the audio
+     * stream.
      */
     @JsonProperty("endOffset")
     public abstract Builder endOffset(Duration endOffset);

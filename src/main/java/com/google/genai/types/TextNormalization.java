@@ -23,7 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import com.google.common.base.Ascii;
 import java.util.Objects;
 
-/** Text normalization mode for speech synthesis. */
+/** Controls text normalization before speech synthesis. */
 public class TextNormalization {
 
   /** Enum representing the known values for TextNormalization. */

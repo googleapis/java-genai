@@ -42,15 +42,15 @@ import java.util.Optional;
 @JsonDeserialize(builder = SpreadsheetMetadata.Builder.class)
 public abstract class SpreadsheetMetadata extends JsonSerializable {
   /**
-   * The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied
-   * area of the sheet is used.
+   * Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full
+   * occupied area of the sheet is used.
    */
   @JsonProperty("visibleCells")
   public abstract Optional<String> visibleCells();
 
   /**
-   * The 1-indexed index of the sheet to extract, in workbook order. If not set, the first sheet is
-   * used.
+   * Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all
+   * sheets are extracted.
    */
   @JsonProperty("sheetIndex")
   public abstract Optional<Integer> sheetIndex();
@@ -83,8 +83,8 @@ public abstract class SpreadsheetMetadata extends JsonSerializable {
     /**
      * Setter for visibleCells.
      *
-     * <p>visibleCells: The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set,
-     * the full occupied area of the sheet is used.
+     * <p>visibleCells: Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If
+     * not set, the full occupied area of the sheet is used.
      */
     @JsonProperty("visibleCells")
     public abstract Builder visibleCells(String visibleCells);
@@ -102,8 +102,8 @@ public abstract class SpreadsheetMetadata extends JsonSerializable {
     /**
      * Setter for sheetIndex.
      *
-     * <p>sheetIndex: The 1-indexed index of the sheet to extract, in workbook order. If not set,
-     * the first sheet is used.
+     * <p>sheetIndex: Optional. The 1-indexed index of the sheet to extract, in workbook order. If
+     * not set, all sheets are extracted.
      */
     @JsonProperty("sheetIndex")
     public abstract Builder sheetIndex(Integer sheetIndex);

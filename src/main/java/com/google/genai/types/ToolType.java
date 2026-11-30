@@ -23,7 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import com.google.common.base.Ascii;
 import java.util.Objects;
 
-/** The type of tool in the function call. */
+/** The type of tool that was called. */
 public class ToolType {
 
   /** Enum representing the known values for ToolType. */
@@ -43,10 +43,12 @@ public class ToolType {
     /** Google maps tool, maps to Tool.google_maps. */
     GOOGLE_MAPS,
 
-    /** File search tool, maps to Tool.file_search. */
+    /**
+     * File search tool, maps to Tool.file_search. This enum value is not supported in Vertex AI.
+     */
     FILE_SEARCH,
 
-    /** Media processing tool. */
+    /** Media Processing tool types (e.g. video, audio, etc.). */
     MEDIA_PROCESSING
   }
 

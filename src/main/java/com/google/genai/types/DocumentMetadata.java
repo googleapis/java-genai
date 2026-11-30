@@ -40,11 +40,11 @@ import java.util.Optional;
 @AutoValue
 @JsonDeserialize(builder = DocumentMetadata.Builder.class)
 public abstract class DocumentMetadata extends JsonSerializable {
-  /** 1-indexed inclusive start page. */
+  /** Optional. 1-indexed inclusive start page. */
   @JsonProperty("startPage")
   public abstract Optional<Integer> startPage();
 
-  /** 1-indexed inclusive end page. */
+  /** Optional. 1-indexed inclusive end page. */
   @JsonProperty("endPage")
   public abstract Optional<Integer> endPage();
 
@@ -77,7 +77,7 @@ public abstract class DocumentMetadata extends JsonSerializable {
     /**
      * Setter for startPage.
      *
-     * <p>startPage: 1-indexed inclusive start page.
+     * <p>startPage: Optional. 1-indexed inclusive start page.
      */
     @JsonProperty("startPage")
     public abstract Builder startPage(Integer startPage);
@@ -95,7 +95,7 @@ public abstract class DocumentMetadata extends JsonSerializable {
     /**
      * Setter for endPage.
      *
-     * <p>endPage: 1-indexed inclusive end page.
+     * <p>endPage: Optional. 1-indexed inclusive end page.
      */
     @JsonProperty("endPage")
     public abstract Builder endPage(Integer endPage);
