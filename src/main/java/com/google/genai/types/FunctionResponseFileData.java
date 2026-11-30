@@ -39,10 +39,9 @@ public abstract class FunctionResponseFileData extends JsonSerializable {
   public abstract Optional<String> mimeType();
 
   /**
-   * Optional. Display name of the file data. Used to provide a label or filename to distinguish
-   * file datas. This field is only returned in PromptMessage for prompt management. It is currently
-   * used in the Gemini GenerateContent calls only when server side tools (code_execution,
-   * google_search, and url_context) are enabled.
+   * Optional. Display name of the file. Used to provide a label or filename to distinguish file
+   * data, and to reference the file from `FunctionResponse.response` (for example, via `{"$ref":
+   * ""}`).
    */
   @JsonProperty("displayName")
   public abstract Optional<String> displayName();
@@ -104,10 +103,9 @@ public abstract class FunctionResponseFileData extends JsonSerializable {
     /**
      * Setter for displayName.
      *
-     * <p>displayName: Optional. Display name of the file data. Used to provide a label or filename
-     * to distinguish file datas. This field is only returned in PromptMessage for prompt
-     * management. It is currently used in the Gemini GenerateContent calls only when server side
-     * tools (code_execution, google_search, and url_context) are enabled.
+     * <p>displayName: Optional. Display name of the file. Used to provide a label or filename to
+     * distinguish file data, and to reference the file from `FunctionResponse.response` (for
+     * example, via `{"$ref": ""}`).
      */
     @JsonProperty("displayName")
     public abstract Builder displayName(String displayName);

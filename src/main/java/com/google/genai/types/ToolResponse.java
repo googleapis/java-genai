@@ -28,24 +28,26 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * The output from a server-side `ToolCall` execution.
- *
- * <p>This message contains the results of a tool invocation that was initiated by a `ToolCall` from
- * the model. The client should pass this `ToolResponse` back to the API in a subsequent turn within
- * a `Content` message, along with the corresponding `ToolCall`.
+ * The output from a server-side `ToolCall` execution. This message contains the results of a tool
+ * invocation that was initiated by a `ToolCall` from the model. The client should pass this
+ * `ToolResponse` back to the API in a subsequent turn within a `Content` message, along with the
+ * corresponding `ToolCall`.
  */
 @AutoValue
 @JsonDeserialize(builder = ToolResponse.Builder.class)
 public abstract class ToolResponse extends JsonSerializable {
-  /** The identifier of the tool call this response is for. */
+  /** Optional. The identifier of the tool call this response is for. */
   @JsonProperty("id")
   public abstract Optional<String> id();
 
-  /** The type of tool that was called, matching the tool_type in the corresponding ToolCall. */
+  /**
+   * Optional. The type of tool that was called, matching the `tool_type` in the corresponding
+   * `ToolCall`.
+   */
   @JsonProperty("toolType")
   public abstract Optional<ToolType> toolType();
 
-  /** The tool response. */
+  /** Optional. The tool response. */
   @JsonProperty("response")
   public abstract Optional<Map<String, Object>> response();
 
@@ -70,7 +72,7 @@ public abstract class ToolResponse extends JsonSerializable {
     /**
      * Setter for id.
      *
-     * <p>id: The identifier of the tool call this response is for.
+     * <p>id: Optional. The identifier of the tool call this response is for.
      */
     @JsonProperty("id")
     public abstract Builder id(String id);
@@ -88,8 +90,8 @@ public abstract class ToolResponse extends JsonSerializable {
     /**
      * Setter for toolType.
      *
-     * <p>toolType: The type of tool that was called, matching the tool_type in the corresponding
-     * ToolCall.
+     * <p>toolType: Optional. The type of tool that was called, matching the `tool_type` in the
+     * corresponding `ToolCall`.
      */
     @JsonProperty("toolType")
     public abstract Builder toolType(ToolType toolType);
@@ -107,8 +109,8 @@ public abstract class ToolResponse extends JsonSerializable {
     /**
      * Setter for toolType given a known enum.
      *
-     * <p>toolType: The type of tool that was called, matching the tool_type in the corresponding
-     * ToolCall.
+     * <p>toolType: Optional. The type of tool that was called, matching the `tool_type` in the
+     * corresponding `ToolCall`.
      */
     @CanIgnoreReturnValue
     public Builder toolType(ToolType.Known knownType) {
@@ -118,8 +120,8 @@ public abstract class ToolResponse extends JsonSerializable {
     /**
      * Setter for toolType given a string.
      *
-     * <p>toolType: The type of tool that was called, matching the tool_type in the corresponding
-     * ToolCall.
+     * <p>toolType: Optional. The type of tool that was called, matching the `tool_type` in the
+     * corresponding `ToolCall`.
      */
     @CanIgnoreReturnValue
     public Builder toolType(String toolType) {
@@ -129,7 +131,7 @@ public abstract class ToolResponse extends JsonSerializable {
     /**
      * Setter for response.
      *
-     * <p>response: The tool response.
+     * <p>response: Optional. The tool response.
      */
     @JsonProperty("response")
     public abstract Builder response(Map<String, Object> response);

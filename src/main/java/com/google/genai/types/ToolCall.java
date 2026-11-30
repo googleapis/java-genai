@@ -28,30 +28,32 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * A predicted server-side `ToolCall` returned from the model.
- *
- * <p>This message contains information about a tool that the model wants to invoke. The client is
- * NOT expected to execute this `ToolCall`. Instead, the client should pass this `ToolCall` back to
- * the API in a subsequent turn within a `Content` message, along with the corresponding
- * `ToolResponse`.
+ * A predicted server-side `ToolCall` returned from the model. This message contains information
+ * about a tool that the model wants to invoke. The client is NOT expected to execute this
+ * `ToolCall`. Instead, the client should pass this `ToolCall` back to the API in a subsequent turn
+ * within a `Content` message, along with the corresponding `ToolResponse`.
  */
 @AutoValue
 @JsonDeserialize(builder = ToolCall.Builder.class)
 public abstract class ToolCall extends JsonSerializable {
   /**
-   * Unique identifier of the tool call. The server returns the tool response with the matching
-   * `id`.
+   * Optional. Unique identifier of the tool call. The server returns the tool response with the
+   * matching `id`.
    */
   @JsonProperty("id")
   public abstract Optional<String> id();
 
-  /** The type of tool that was called. */
+  /** Optional. The type of tool that was called. */
   @JsonProperty("toolType")
   public abstract Optional<ToolType> toolType();
 
-  /** The tool call arguments. Example: {"arg1": "value1", "arg2": "value2"}. */
+  /** Optional. The tool call arguments. Example: {"arg1" : "value1", "arg2" : "value2" , ...} */
   @JsonProperty("args")
   public abstract Optional<Map<String, Object>> args();
+
+  /** Optional. The name of the tool that was called. This field is not supported in Vertex AI. */
+  @JsonProperty("toolName")
+  public abstract Optional<String> toolName();
 
   /** Instantiates a builder for ToolCall. */
   @ExcludeFromGeneratedCoverageReport
@@ -74,8 +76,8 @@ public abstract class ToolCall extends JsonSerializable {
     /**
      * Setter for id.
      *
-     * <p>id: Unique identifier of the tool call. The server returns the tool response with the
-     * matching `id`.
+     * <p>id: Optional. Unique identifier of the tool call. The server returns the tool response
+     * with the matching `id`.
      */
     @JsonProperty("id")
     public abstract Builder id(String id);
@@ -93,7 +95,7 @@ public abstract class ToolCall extends JsonSerializable {
     /**
      * Setter for toolType.
      *
-     * <p>toolType: The type of tool that was called.
+     * <p>toolType: Optional. The type of tool that was called.
      */
     @JsonProperty("toolType")
     public abstract Builder toolType(ToolType toolType);
@@ -111,7 +113,7 @@ public abstract class ToolCall extends JsonSerializable {
     /**
      * Setter for toolType given a known enum.
      *
-     * <p>toolType: The type of tool that was called.
+     * <p>toolType: Optional. The type of tool that was called.
      */
     @CanIgnoreReturnValue
     public Builder toolType(ToolType.Known knownType) {
@@ -121,7 +123,7 @@ public abstract class ToolCall extends JsonSerializable {
     /**
      * Setter for toolType given a string.
      *
-     * <p>toolType: The type of tool that was called.
+     * <p>toolType: Optional. The type of tool that was called.
      */
     @CanIgnoreReturnValue
     public Builder toolType(String toolType) {
@@ -131,7 +133,8 @@ public abstract class ToolCall extends JsonSerializable {
     /**
      * Setter for args.
      *
-     * <p>args: The tool call arguments. Example: {"arg1": "value1", "arg2": "value2"}.
+     * <p>args: Optional. The tool call arguments. Example: {"arg1" : "value1", "arg2" : "value2" ,
+     * ...}
      */
     @JsonProperty("args")
     public abstract Builder args(Map<String, Object> args);
@@ -144,6 +147,25 @@ public abstract class ToolCall extends JsonSerializable {
     @CanIgnoreReturnValue
     public Builder clearArgs() {
       return args(Optional.empty());
+    }
+
+    /**
+     * Setter for toolName.
+     *
+     * <p>toolName: Optional. The name of the tool that was called. This field is not supported in
+     * Vertex AI.
+     */
+    @JsonProperty("toolName")
+    public abstract Builder toolName(String toolName);
+
+    @ExcludeFromGeneratedCoverageReport
+    abstract Builder toolName(Optional<String> toolName);
+
+    /** Clears the value of toolName field. */
+    @ExcludeFromGeneratedCoverageReport
+    @CanIgnoreReturnValue
+    public Builder clearToolName() {
+      return toolName(Optional.empty());
     }
 
     public abstract ToolCall build();

@@ -35,8 +35,8 @@ import java.util.Optional;
 @JsonDeserialize(builder = MultiSpeakerVoiceConfig.Builder.class)
 public abstract class MultiSpeakerVoiceConfig extends JsonSerializable {
   /**
-   * Required. A list of configurations for the voices of the speakers. Exactly two speaker voice
-   * configurations must be provided.
+   * Required. A list of configurations for the voices of the speakers. Between two and ten speaker
+   * voice configurations must be provided.
    */
   @JsonProperty("speakerVoiceConfigs")
   public abstract Optional<List<SpeakerVoiceConfig>> speakerVoiceConfigs();
@@ -63,7 +63,7 @@ public abstract class MultiSpeakerVoiceConfig extends JsonSerializable {
      * Setter for speakerVoiceConfigs.
      *
      * <p>speakerVoiceConfigs: Required. A list of configurations for the voices of the speakers.
-     * Exactly two speaker voice configurations must be provided.
+     * Between two and ten speaker voice configurations must be provided.
      */
     @JsonProperty("speakerVoiceConfigs")
     public abstract Builder speakerVoiceConfigs(List<SpeakerVoiceConfig> speakerVoiceConfigs);
@@ -72,7 +72,7 @@ public abstract class MultiSpeakerVoiceConfig extends JsonSerializable {
      * Setter for speakerVoiceConfigs.
      *
      * <p>speakerVoiceConfigs: Required. A list of configurations for the voices of the speakers.
-     * Exactly two speaker voice configurations must be provided.
+     * Between two and ten speaker voice configurations must be provided.
      */
     @CanIgnoreReturnValue
     public Builder speakerVoiceConfigs(SpeakerVoiceConfig... speakerVoiceConfigs) {
@@ -83,7 +83,7 @@ public abstract class MultiSpeakerVoiceConfig extends JsonSerializable {
      * Setter for speakerVoiceConfigs builder.
      *
      * <p>speakerVoiceConfigs: Required. A list of configurations for the voices of the speakers.
-     * Exactly two speaker voice configurations must be provided.
+     * Between two and ten speaker voice configurations must be provided.
      */
     @CanIgnoreReturnValue
     public Builder speakerVoiceConfigs(SpeakerVoiceConfig.Builder... speakerVoiceConfigsBuilders) {

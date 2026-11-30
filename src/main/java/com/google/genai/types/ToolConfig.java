@@ -41,7 +41,6 @@ public abstract class ToolConfig extends JsonSerializable {
   /**
    * Optional. If true, the API response will include the server-side tool calls and responses
    * within the `Content` message. This allows clients to observe the server's tool interactions.
-   * This field is not supported in Vertex AI.
    */
   @JsonProperty("includeServerSideToolInvocations")
   public abstract Optional<Boolean> includeServerSideToolInvocations();
@@ -126,7 +125,7 @@ public abstract class ToolConfig extends JsonSerializable {
      *
      * <p>includeServerSideToolInvocations: Optional. If true, the API response will include the
      * server-side tool calls and responses within the `Content` message. This allows clients to
-     * observe the server's tool interactions. This field is not supported in Vertex AI.
+     * observe the server's tool interactions.
      */
     @JsonProperty("includeServerSideToolInvocations")
     public abstract Builder includeServerSideToolInvocations(
