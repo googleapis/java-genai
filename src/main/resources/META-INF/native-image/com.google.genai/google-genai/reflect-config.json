@@ -24,6 +24,42 @@
     "name": "[Lcom.google.common.collect.ImmutableMapEntry;"
   },
   {
+    "name": "[Lcom.google.genai.types.Candidate;"
+  },
+  {
+    "name": "[Lcom.google.genai.types.FunctionDeclaration;"
+  },
+  {
+    "name": "[Lcom.google.genai.types.FunctionResponsePart;"
+  },
+  {
+    "name": "[Lcom.google.genai.types.GroundingChunk;"
+  },
+  {
+    "name": "[Lcom.google.genai.types.GroundingSupport;"
+  },
+  {
+    "name": "[Lcom.google.genai.types.McpServer;"
+  },
+  {
+    "name": "[Lcom.google.genai.types.ModalityTokenCount;"
+  },
+  {
+    "name": "[Lcom.google.genai.types.Part;"
+  },
+  {
+    "name": "[Lcom.google.genai.types.SafetyRating;"
+  },
+  {
+    "name": "[Lcom.google.genai.types.Tool;"
+  },
+  {
+    "name": "[Ljava.lang.Float;"
+  },
+  {
+    "name": "[Ljava.lang.Integer;"
+  },
+  {
     "name": "[Ljava.lang.Object;"
   },
   {
@@ -49,6 +85,10 @@
         "parameterTypes": []
       }
     ]
+  },
+  {
+    "name": "com.fasterxml.jackson.databind.node.TextNode",
+    "queryAllDeclaredMethods": true
   },
   {
     "name": "com.google.api.client.http.GenericUrl",
@@ -391,7 +431,7 @@
         "parameterTypes": [
           "java.lang.String",
           "java.lang.String",
-          "java.lang.String",
+          "byte[]",
           "java.util.Optional"
         ]
       },
@@ -400,8 +440,15 @@
         "parameterTypes": [
           "java.lang.String",
           "java.lang.String",
-          "byte[]",
+          "java.lang.String",
           "java.util.Optional"
+        ]
+      },
+      {
+        "name": "computeIsDefaultApiVersion",
+        "parameterTypes": [
+          "java.util.Optional",
+          "java.lang.String"
         ]
       },
       {
@@ -451,7 +498,7 @@
         "parameterTypes": [
           "java.lang.String",
           "java.lang.String",
-          "java.lang.String",
+          "byte[]",
           "java.util.Optional"
         ]
       },
@@ -460,8 +507,15 @@
         "parameterTypes": [
           "java.lang.String",
           "java.lang.String",
-          "byte[]",
+          "java.lang.String",
           "java.util.Optional"
+        ]
+      },
+      {
+        "name": "resolveApiVersionInPath",
+        "parameterTypes": [
+          "java.lang.String",
+          "java.lang.String"
         ]
       },
       {
@@ -510,12 +564,62 @@
     "name": "com.google.genai.AsyncLive",
     "methods": [
       {
+        "name": "getSetupRequest",
+        "parameterTypes": [
+          "java.lang.String",
+          "com.google.genai.types.LiveConnectConfig"
+        ]
+      },
+      {
+        "name": "getWebSocketHeaders",
+        "parameterTypes": [
+          "com.google.genai.types.HttpOptions"
+        ]
+      },
+      {
         "name": "getWebSocketHeaders",
         "parameterTypes": []
       },
       {
         "name": "getWebSocketUri",
+        "parameterTypes": [
+          "com.google.genai.types.HttpOptions"
+        ]
+      },
+      {
+        "name": "getWebSocketUri",
         "parameterTypes": []
+      },
+      {
+        "name": "mergeHttpOptions",
+        "parameterTypes": [
+          "com.google.genai.types.LiveConnectConfig"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.AsyncLive$GenAiWebSocketClient",
+    "allDeclaredFields": true,
+    "allDeclaredClasses": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.net.URI",
+          "java.util.Map",
+          "java.lang.String",
+          "java.util.concurrent.CompletableFuture",
+          "com.google.genai.ApiClient"
+        ]
+      },
+      {
+        "name": "send",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
       }
     ]
   },
@@ -764,6 +868,10 @@
     ]
   },
   {
+    "name": "com.google.genai.LocalTokenizerLoader$TokenizerConfig",
+    "allDeclaredFields": true
+  },
+  {
     "name": "com.google.genai.LocalTokenizerProcessor",
     "allDeclaredFields": true,
     "allDeclaredClasses": true,
@@ -939,6 +1047,14 @@
       {
         "name": "<init>",
         "parameterTypes": [
+          "com.google.genai.types.HttpRetryOptions",
+          "java.util.Optional",
+          "java.util.Random"
+        ]
+      },
+      {
+        "name": "<init>",
+        "parameterTypes": [
           "com.google.genai.types.HttpRetryOptions"
         ]
       },
@@ -1004,10 +1120,38 @@
     ]
   },
   {
+    "name": "com.google.genai.gaos.AsyncEnvironments",
+    "methods": [
+      {
+        "name": "listEnvironments",
+        "parameterTypes": [
+          "java.lang.String",
+          "java.lang.Integer",
+          "java.lang.String",
+          "com.google.genai.gaos.utils.Options"
+        ]
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.gaos.Credentials",
     "fields": [
       {
         "name": "sdkConfiguration"
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.Environments",
+    "methods": [
+      {
+        "name": "listEnvironments",
+        "parameterTypes": [
+          "java.lang.String",
+          "java.lang.Integer",
+          "java.lang.String",
+          "com.google.genai.gaos.utils.Options"
+        ]
       }
     ]
   },
@@ -1211,6 +1355,375 @@
     ]
   },
   {
+    "name": "com.google.genai.gaos.models.decisions.Answer",
+    "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.AnswerTypeIdResolver",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.BlockReason",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.ChoiceAnswer",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String",
+          "double",
+          "java.util.Map"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.ChoiceQuestion",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.util.Map",
+          "com.google.genai.gaos.models.decisions.ChoiceQuestionInstructions"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.ChoiceQuestionInstructions",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.utils.TypedObject"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.ChoiceQuestionInstructions$_Deserializer",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.CreateDecisionRequest",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.models.decisions.Input",
+          "java.lang.String",
+          "java.util.Map"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.CreateDecisionResponse",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.util.Map",
+          "com.google.genai.gaos.models.decisions.PromptFeedback",
+          "com.google.genai.gaos.models.interactions.Usage"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.DecisionInputContent",
+    "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.DecisionInputContentTypeIdResolver",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.DecisionInstructionContent",
+    "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.DecisionInstructionContentTypeIdResolver",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.Input",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.utils.TypedObject"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.Input$_Deserializer",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.NoulAnswer",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "double",
+          "double"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.NoulCriteria",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String",
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.NoulQuestion",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.models.decisions.NoulCriteria",
+          "com.google.genai.gaos.models.decisions.NoulQuestionInstructions"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.NoulQuestionInstructions",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.utils.TypedObject"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.NoulQuestionInstructions$_Deserializer",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.PromptFeedback",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.models.decisions.BlockReason",
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.Question",
+    "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.QuestionTypeIdResolver",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.ScoreAnswer",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "double",
+          "java.util.Map",
+          "java.util.Map",
+          "double"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.ScoreQuestion",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.util.List",
+          "com.google.genai.gaos.models.decisions.ScoreQuestionInstructions"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.ScoreQuestionInstructions",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.utils.TypedObject"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.ScoreQuestionInstructions$_Deserializer",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.UnknownAnswer",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.fasterxml.jackson.databind.JsonNode"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.UnknownDecisionInputContent",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.fasterxml.jackson.databind.JsonNode"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.UnknownDecisionInstructionContent",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.fasterxml.jackson.databind.JsonNode"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.decisions.UnknownQuestion",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.fasterxml.jackson.databind.JsonNode"
+        ]
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.gaos.models.environments.CreateEnvironmentRequest",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -1226,9 +1739,12 @@
         "name": "<init>",
         "parameterTypes": [
           "java.lang.String",
+          "java.util.Map",
           "java.lang.String",
           "java.lang.String",
           "java.lang.String",
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.EnvironmentMode",
           "com.google.genai.gaos.models.environments.EnvironmentNetworkUnion",
           "java.lang.String",
           "java.util.List",
@@ -1326,6 +1842,18 @@
     ]
   },
   {
+    "name": "com.google.genai.gaos.models.errors.CreateInteractionClientError$Data",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.errors.CreateInteractionServerError$Data",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
     "name": "com.google.genai.gaos.models.errors.GetInteractionByIdClientError$Data",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -1335,16 +1863,142 @@
     "name": "com.google.genai.gaos.models.interactions.AgentOption",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "value",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.Annotation",
+    "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.AnnotationTypeIdResolver",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.interactions.AudioContent",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.Integer",
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.AudioContentMimeType",
+          "com.google.genai.gaos.models.interactions.AudioProcessing",
+          "java.lang.Integer",
+          "java.lang.String"
+        ]
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.interactions.AudioContentMimeType",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "isKnown",
+        "parameterTypes": []
+      },
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "value",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.AudioMediaProcessing",
+    "allDeclaredFields": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.utils.TypedObject"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.AudioMediaProcessing$_Deserializer",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.AudioProcessing",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.utils.TypedObject"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.AudioProcessing$_Deserializer",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.AudioProcessingEnum",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "isKnown",
+        "parameterTypes": []
+      },
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "value",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.AudioStaticMediaProcessing",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
     "queryAllDeclaredConstructors": true
@@ -1363,10 +2017,239 @@
     ]
   },
   {
+    "name": "com.google.genai.gaos.models.interactions.CreateAgentInteraction",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.models.interactions.AgentOption",
+          "com.google.genai.gaos.models.interactions.CreateAgentInteractionAgentConfig",
+          "java.lang.Boolean",
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment",
+          "com.google.genai.gaos.models.interactions.InteractionsInput",
+          "java.util.Map",
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.CreateAgentInteractionResponseFormat",
+          "java.lang.String",
+          "java.util.List",
+          "java.util.List",
+          "com.google.genai.gaos.models.interactions.ServiceTier",
+          "java.lang.Boolean",
+          "java.lang.Boolean",
+          "java.lang.String",
+          "java.util.List",
+          "com.google.genai.gaos.models.interactions.WebhookConfig"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.CreateAgentInteractionAgentConfig",
+    "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.CreateAgentInteractionAgentConfigTypeIdResolver",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.CreateAgentInteractionEnvironment$_Deserializer",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.CreateAgentInteractionResponseFormat$_Deserializer",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.gaos.models.interactions.CreateModelInteraction",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.Boolean",
+          "java.lang.String",
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.CreateModelInteractionEnvironment",
+          "com.google.genai.gaos.models.interactions.GenerationConfig",
+          "com.google.genai.gaos.models.interactions.InteractionsInput",
+          "java.util.Map",
+          "com.google.genai.gaos.models.interactions.Model",
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.CreateModelInteractionResponseFormat",
+          "java.lang.String",
+          "java.util.List",
+          "java.util.List",
+          "com.google.genai.gaos.models.interactions.ServiceTier",
+          "java.lang.Boolean",
+          "java.lang.Boolean",
+          "java.lang.String",
+          "java.util.List",
+          "com.google.genai.gaos.models.interactions.WebhookConfig"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.CreateModelInteractionEnvironment$_Deserializer",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.CreateModelInteractionResponseFormat$_Deserializer",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.DocumentContent",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.DocumentContentMimeType",
+          "com.google.genai.gaos.models.interactions.DocumentProcessing",
+          "com.google.genai.gaos.models.interactions.MediaResolution",
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.DocumentContentMimeType",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "isKnown",
+        "parameterTypes": []
+      },
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "value",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.DocumentMediaProcessing",
+    "allDeclaredFields": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.utils.TypedObject"
+        ]
+      }
+    ],
+    "queryAllDeclaredMethods": true,
     "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.DocumentMediaProcessing$_Deserializer",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.DocumentProcessing",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.utils.TypedObject"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.DocumentProcessing$_Deserializer",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.DocumentProcessingEnum",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "isKnown",
+        "parameterTypes": []
+      },
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "value",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.DocumentStaticMediaProcessing",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.models.interactions.PageProcessingOptions",
+          "com.google.genai.gaos.models.interactions.SpreadsheetProcessingOptions"
+        ]
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.interactions.Empty",
@@ -1381,10 +2264,120 @@
     ]
   },
   {
-    "name": "com.google.genai.gaos.models.interactions.Error",
+    "name": "com.google.genai.gaos.models.interactions.EnvironmentMode",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
     "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.Error",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String",
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.ErrorEvent",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.models.interactions.Error",
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.FileCitation",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.util.Map",
+          "java.lang.String",
+          "java.lang.Integer",
+          "java.lang.String",
+          "java.lang.String",
+          "java.lang.Integer",
+          "java.lang.String",
+          "java.lang.Integer"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.FunctionCallStep",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.util.Map",
+          "java.lang.String",
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.FunctionResultStep",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String",
+          "java.lang.Boolean",
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.FunctionResultStepResultUnion"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.FunctionResultStepResult",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.FunctionResultStepResultUnion",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.utils.TypedObject"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.FunctionResultStepResultUnion$_Deserializer",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.interactions.FunctionResultSubcontent",
@@ -1403,7 +2396,26 @@
     "name": "com.google.genai.gaos.models.interactions.GenerationConfig",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.models.interactions.ImageConfig",
+          "java.lang.Integer",
+          "java.lang.Integer",
+          "com.google.genai.gaos.models.interactions.SpeechConfigUnion",
+          "java.util.List",
+          "java.lang.Float",
+          "com.google.genai.gaos.models.interactions.ThinkingLevel",
+          "com.google.genai.gaos.models.interactions.ThinkingSummaries",
+          "com.google.genai.gaos.models.interactions.ToolChoice",
+          "java.lang.Float",
+          "com.google.genai.gaos.models.interactions.TranscriptionConfig",
+          "com.google.genai.gaos.models.interactions.VideoConfig"
+        ]
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.interactions.GroundingToolCount",
@@ -1445,13 +2457,40 @@
     "name": "com.google.genai.gaos.models.interactions.ImageContent",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.ImageContentMimeType",
+          "com.google.genai.gaos.models.interactions.MediaResolution",
+          "java.lang.String"
+        ]
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.interactions.ImageContentMimeType",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "isKnown",
+        "parameterTypes": []
+      },
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "value",
+        "parameterTypes": []
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.interactions.Interaction",
@@ -1464,6 +2503,8 @@
         "parameterTypes": [
           "com.google.genai.gaos.models.interactions.AgentOption",
           "com.google.genai.gaos.models.interactions.InteractionAgentConfig",
+          "java.lang.String",
+          "java.util.List",
           "java.lang.String",
           "java.lang.String",
           "com.google.genai.gaos.models.interactions.InteractionEnvironment",
@@ -1515,6 +2556,36 @@
     ]
   },
   {
+    "name": "com.google.genai.gaos.models.interactions.InteractionCompletedEvent",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.InteractionSseEventInteraction"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.InteractionCreatedEvent",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.InteractionSseEventInteraction"
+        ]
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.gaos.models.interactions.InteractionEnvironment$_Deserializer",
     "methods": [
       {
@@ -1533,7 +2604,108 @@
     ]
   },
   {
+    "name": "com.google.genai.gaos.models.interactions.InteractionSSEEvent",
+    "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.InteractionSSEEventTypeIdResolver",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.InteractionSSEStreamEvent",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.models.interactions.InteractionSSEEvent"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.InteractionSseEventInteraction",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String",
+          "java.lang.String",
+          "java.lang.String",
+          "java.lang.String",
+          "java.lang.String",
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.ServiceTier",
+          "com.google.genai.gaos.models.interactions.InteractionSseEventInteractionStatus",
+          "java.util.List",
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.Usage"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.InteractionSseEventInteractionStatus",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.gaos.models.interactions.InteractionStatus",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "value",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.InteractionStatusUpdate",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String",
+          "java.lang.String",
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.InteractionStatusUpdateStatus",
+          "com.google.genai.gaos.models.interactions.Usage"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.InteractionStatusUpdateStatus",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
     "queryAllDeclaredConstructors": true,
@@ -1550,7 +2722,15 @@
     "name": "com.google.genai.gaos.models.interactions.InteractionsInput",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.utils.TypedObject"
+        ]
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.interactions.InteractionsInput$_Deserializer",
@@ -1562,10 +2742,49 @@
     ]
   },
   {
+    "name": "com.google.genai.gaos.models.interactions.MediaProcessing",
+    "allDeclaredFields": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.utils.TypedObject"
+        ]
+      }
+    ],
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.MediaProcessing$_Deserializer",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.gaos.models.interactions.MediaResolution",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "isKnown",
+        "parameterTypes": []
+      },
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "value",
+        "parameterTypes": []
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.interactions.Method",
@@ -1577,7 +2796,16 @@
     "name": "com.google.genai.gaos.models.interactions.ModalityTokens",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.models.interactions.ResponseModality",
+          "java.lang.Integer"
+        ]
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.interactions.Model",
@@ -1598,6 +2826,69 @@
     ]
   },
   {
+    "name": "com.google.genai.gaos.models.interactions.ModelOutputStep",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.util.List",
+          "com.google.genai.gaos.models.interactions.Status"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.PageProcessingOptions",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.util.List",
+          "java.lang.Integer",
+          "java.lang.Integer"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.PageProcessingOptionsContentLayer",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "value",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.Processing",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.utils.TypedObject"
+        ]
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.gaos.models.interactions.Processing$_Deserializer",
     "methods": [
       {
@@ -1607,10 +2898,40 @@
     ]
   },
   {
+    "name": "com.google.genai.gaos.models.interactions.ProcessingEnum",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "isKnown",
+        "parameterTypes": []
+      },
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "value",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.gaos.models.interactions.ResponseModality",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.interactions.SafetySetting",
@@ -1652,8 +2973,119 @@
     ]
   },
   {
+    "name": "com.google.genai.gaos.models.interactions.SpreadsheetProcessingOptions",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.util.List",
+          "java.lang.Integer",
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.SpreadsheetProcessingOptionsContentLayer",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "value",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.StaticMediaProcessing",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.util.List",
+          "java.lang.String",
+          "java.lang.Double",
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.StaticMediaProcessingContentLayer",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "value",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.Status",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
     "name": "com.google.genai.gaos.models.interactions.Step",
     "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.StepDelta",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "com.google.genai.gaos.models.interactions.StepDeltaData",
+          "java.lang.String",
+          "int",
+          "com.google.genai.gaos.models.interactions.StepDeltaMetadata"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.StepDeltaData",
+    "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.StepDeltaDataTypeIdResolver",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.StepDeltaMetadata",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
   },
   {
     "name": "com.google.genai.gaos.models.interactions.StepTypeIdResolver",
@@ -1671,6 +3103,35 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "com.google.genai.gaos.models.interactions.TextContent",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.util.List",
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.TextDelta",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.gaos.models.interactions.ThinkingLevel",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -1683,8 +3144,32 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "com.google.genai.gaos.models.interactions.ThoughtStep",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String",
+          "java.util.List"
+        ]
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.gaos.models.interactions.ThoughtSummaryContent",
     "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.ThoughtSummaryContentTypeIdResolver",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.interactions.Threshold",
@@ -1730,6 +3215,23 @@
     ]
   },
   {
+    "name": "com.google.genai.gaos.models.interactions.URLCitation",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.Integer",
+          "java.lang.Integer",
+          "java.lang.String",
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.gaos.models.interactions.UnknownContent",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -1747,7 +3249,40 @@
     "name": "com.google.genai.gaos.models.interactions.Usage",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.util.List",
+          "java.util.List",
+          "java.lang.Integer",
+          "java.util.List",
+          "java.util.List",
+          "java.util.List",
+          "java.lang.Integer",
+          "java.lang.Integer",
+          "java.lang.Integer",
+          "java.lang.Integer",
+          "java.lang.Integer",
+          "java.lang.Integer"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.UserInputStep",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.util.List"
+        ]
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.interactions.VideoConfig",
@@ -1759,13 +3294,42 @@
     "name": "com.google.genai.gaos.models.interactions.VideoContent",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.VideoContentMimeType",
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.Processing",
+          "com.google.genai.gaos.models.interactions.MediaResolution",
+          "java.lang.String"
+        ]
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.interactions.VideoContentMimeType",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "isKnown",
+        "parameterTypes": []
+      },
+      {
+        "name": "of",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "value",
+        "parameterTypes": []
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.interactions.WebhookConfig",
@@ -1782,6 +3346,10 @@
     "allDeclaredFields": true
   },
   {
+    "name": "com.google.genai.gaos.models.operations.CreateDecisionRequest",
+    "allDeclaredFields": true
+  },
+  {
     "name": "com.google.genai.gaos.models.operations.CreateEnvironmentRequest",
     "allDeclaredFields": true
   },
@@ -1794,6 +3362,14 @@
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
     "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.operations.CreateInteractionResponse",
+    "fields": [
+      {
+        "name": "_eventSentinel"
+      }
+    ]
   },
   {
     "name": "com.google.genai.gaos.models.operations.DeleteAgentRequest",
@@ -1868,6 +3444,14 @@
     "allDeclaredFields": true
   },
   {
+    "name": "com.google.genai.gaos.models.operations.async.CreateInteractionResponse",
+    "fields": [
+      {
+        "name": "_eventSentinel"
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.gaos.models.triggers.Trigger",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -1882,7 +3466,7 @@
           "java.lang.String",
           "java.lang.Integer",
           "java.lang.String",
-          "com.google.genai.gaos.models.interactions.Interaction",
+          "com.google.genai.gaos.models.interactions.CreateAgentInteraction",
           "java.time.OffsetDateTime",
           "java.time.OffsetDateTime",
           "java.time.OffsetDateTime",
@@ -2231,6 +3815,12 @@
     ]
   },
   {
+    "name": "com.google.genai.types.AudioMetadata$Builder",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
     "name": "com.google.genai.types.AudioResponseFormat$Builder",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -2418,6 +4008,10 @@
       },
       {
         "name": "mode",
+        "parameterTypes": []
+      },
+      {
+        "name": "sourceText",
         "parameterTypes": []
       },
       {
@@ -2813,6 +4407,10 @@
         "parameterTypes": []
       },
       {
+        "name": "continuationToken",
+        "parameterTypes": []
+      },
+      {
         "name": "finishMessage",
         "parameterTypes": []
       },
@@ -2842,6 +4440,62 @@
       },
       {
         "name": "urlContextMetadata",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_ChunkingConfig",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "whiteSpaceConfig",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_Citation",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "endIndex",
+        "parameterTypes": []
+      },
+      {
+        "name": "license",
+        "parameterTypes": []
+      },
+      {
+        "name": "publicationDate",
+        "parameterTypes": []
+      },
+      {
+        "name": "startIndex",
+        "parameterTypes": []
+      },
+      {
+        "name": "title",
+        "parameterTypes": []
+      },
+      {
+        "name": "uri",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_CitationMetadata",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "citations",
         "parameterTypes": []
       }
     ]
@@ -3231,6 +4885,38 @@
     ]
   },
   {
+    "name": "com.google.genai.types.AutoValue_CreateFileConfig",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "httpOptions",
+        "parameterTypes": []
+      },
+      {
+        "name": "shouldReturnHttpResponse",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_CreateFileParameters",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "config",
+        "parameterTypes": []
+      },
+      {
+        "name": "file",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.types.AutoValue_CreateFileSearchStoreConfig",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -3410,6 +5096,30 @@
       },
       {
         "name": "trainingDataset",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_CustomMetadata",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "key",
+        "parameterTypes": []
+      },
+      {
+        "name": "numericValue",
+        "parameterTypes": []
+      },
+      {
+        "name": "stringListValue",
+        "parameterTypes": []
+      },
+      {
+        "name": "stringValue",
         "parameterTypes": []
       }
     ]
@@ -3784,6 +5494,10 @@
     "queryAllDeclaredMethods": true,
     "queryAllDeclaredConstructors": true,
     "methods": [
+      {
+        "name": "batchContents",
+        "parameterTypes": []
+      },
       {
         "name": "config",
         "parameterTypes": []
@@ -4185,6 +5899,10 @@
         "parameterTypes": []
       },
       {
+        "name": "automaticContinuation",
+        "parameterTypes": []
+      },
+      {
         "name": "automaticFunctionCalling",
         "parameterTypes": []
       },
@@ -4197,11 +5915,19 @@
         "parameterTypes": []
       },
       {
+        "name": "continuationToken",
+        "parameterTypes": []
+      },
+      {
         "name": "enableEnhancedCivicAnswers",
         "parameterTypes": []
       },
       {
         "name": "frequencyPenalty",
+        "parameterTypes": []
+      },
+      {
+        "name": "generationOutputConfig",
         "parameterTypes": []
       },
       {
@@ -4286,6 +6012,10 @@
       },
       {
         "name": "stopSequences",
+        "parameterTypes": []
+      },
+      {
+        "name": "store",
         "parameterTypes": []
       },
       {
@@ -4378,6 +6108,26 @@
       },
       {
         "name": "usageMetadata",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_GenerateContentResponsePromptFeedback",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "blockReason",
+        "parameterTypes": []
+      },
+      {
+        "name": "blockReasonMessage",
+        "parameterTypes": []
+      },
+      {
+        "name": "safetyRatings",
         "parameterTypes": []
       }
     ]
@@ -5071,6 +6821,142 @@
     ]
   },
   {
+    "name": "com.google.genai.types.AutoValue_GroundingChunk",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "image",
+        "parameterTypes": []
+      },
+      {
+        "name": "maps",
+        "parameterTypes": []
+      },
+      {
+        "name": "retrievedContext",
+        "parameterTypes": []
+      },
+      {
+        "name": "web",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_GroundingChunkImage",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "domain",
+        "parameterTypes": []
+      },
+      {
+        "name": "imageUri",
+        "parameterTypes": []
+      },
+      {
+        "name": "sourceUri",
+        "parameterTypes": []
+      },
+      {
+        "name": "title",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_GroundingChunkWeb",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "domain",
+        "parameterTypes": []
+      },
+      {
+        "name": "title",
+        "parameterTypes": []
+      },
+      {
+        "name": "uri",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_GroundingMetadata",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "googleMapsWidgetContextToken",
+        "parameterTypes": []
+      },
+      {
+        "name": "groundingChunks",
+        "parameterTypes": []
+      },
+      {
+        "name": "groundingSupports",
+        "parameterTypes": []
+      },
+      {
+        "name": "imageSearchQueries",
+        "parameterTypes": []
+      },
+      {
+        "name": "retrievalMetadata",
+        "parameterTypes": []
+      },
+      {
+        "name": "retrievalQueries",
+        "parameterTypes": []
+      },
+      {
+        "name": "searchEntryPoint",
+        "parameterTypes": []
+      },
+      {
+        "name": "sourceFlaggingUris",
+        "parameterTypes": []
+      },
+      {
+        "name": "webSearchQueries",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_GroundingSupport",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "confidenceScores",
+        "parameterTypes": []
+      },
+      {
+        "name": "groundingChunkIndices",
+        "parameterTypes": []
+      },
+      {
+        "name": "renderedParts",
+        "parameterTypes": []
+      },
+      {
+        "name": "segment",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.types.AutoValue_HttpOptions",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -5262,6 +7148,26 @@
       },
       {
         "name": "startTime",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_JobError",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "code",
+        "parameterTypes": []
+      },
+      {
+        "name": "details",
+        "parameterTypes": []
+      },
+      {
+        "name": "message",
         "parameterTypes": []
       }
     ]
@@ -5537,7 +7443,15 @@
     "queryAllDeclaredConstructors": true,
     "methods": [
       {
+        "name": "data",
+        "parameterTypes": []
+      },
+      {
         "name": "files",
+        "parameterTypes": []
+      },
+      {
+        "name": "nextPage",
         "parameterTypes": []
       },
       {
@@ -5667,6 +7581,34 @@
     ]
   },
   {
+    "name": "com.google.genai.types.AutoValue_LiveClientContextUpdate",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "systemInstruction",
+        "parameterTypes": []
+      },
+      {
+        "name": "tools",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_LiveClientContextUpdateTools",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "tools",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.types.AutoValue_LiveClientMessage",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -5674,6 +7616,10 @@
     "methods": [
       {
         "name": "clientContent",
+        "parameterTypes": []
+      },
+      {
+        "name": "contextUpdate",
         "parameterTypes": []
       },
       {
@@ -5722,6 +7668,10 @@
       },
       {
         "name": "inputAudioTranscription",
+        "parameterTypes": []
+      },
+      {
+        "name": "labels",
         "parameterTypes": []
       },
       {
@@ -5796,6 +7746,22 @@
   },
   {
     "name": "com.google.genai.types.AutoValue_LiveConnectConstraints",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "config",
+        "parameterTypes": []
+      },
+      {
+        "name": "model",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_LiveConnectParameters",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
     "queryAllDeclaredConstructors": true,
@@ -5898,6 +7864,46 @@
       },
       {
         "name": "waitingForInput",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_LogprobsResult",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "chosenCandidates",
+        "parameterTypes": []
+      },
+      {
+        "name": "logProbabilitySum",
+        "parameterTypes": []
+      },
+      {
+        "name": "topCandidates",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_LogprobsResultCandidate",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "logProbability",
+        "parameterTypes": []
+      },
+      {
+        "name": "token",
+        "parameterTypes": []
+      },
+      {
+        "name": "tokenId",
         "parameterTypes": []
       }
     ]
@@ -6047,6 +8053,26 @@
     ]
   },
   {
+    "name": "com.google.genai.types.AutoValue_ModelStatus",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "message",
+        "parameterTypes": []
+      },
+      {
+        "name": "modelStage",
+        "parameterTypes": []
+      },
+      {
+        "name": "retirementTime",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.types.AutoValue_MultiSpeakerVoiceConfig",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -6077,11 +8103,19 @@
     "queryAllDeclaredConstructors": true,
     "methods": [
       {
+        "name": "audioMetadata",
+        "parameterTypes": []
+      },
+      {
         "name": "audioTranscription",
         "parameterTypes": []
       },
       {
         "name": "codeExecutionResult",
+        "parameterTypes": []
+      },
+      {
+        "name": "documentMetadata",
         "parameterTypes": []
       },
       {
@@ -6118,6 +8152,10 @@
       },
       {
         "name": "speechMetadata",
+        "parameterTypes": []
+      },
+      {
+        "name": "spreadsheetMetadata",
         "parameterTypes": []
       },
       {
@@ -6255,6 +8293,10 @@
       {
         "name": "proactiveAudio",
         "parameterTypes": []
+      },
+      {
+        "name": "proactiveVideo",
+        "parameterTypes": []
       }
     ]
   },
@@ -6326,6 +8368,10 @@
       },
       {
         "name": "automaticActivityDetection",
+        "parameterTypes": []
+      },
+      {
+        "name": "interimTranscriptTimestampEnabled",
         "parameterTypes": []
       },
       {
@@ -6623,6 +8669,42 @@
     ]
   },
   {
+    "name": "com.google.genai.types.AutoValue_SafetyRating",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "blocked",
+        "parameterTypes": []
+      },
+      {
+        "name": "category",
+        "parameterTypes": []
+      },
+      {
+        "name": "overwrittenThreshold",
+        "parameterTypes": []
+      },
+      {
+        "name": "probability",
+        "parameterTypes": []
+      },
+      {
+        "name": "probabilityScore",
+        "parameterTypes": []
+      },
+      {
+        "name": "severity",
+        "parameterTypes": []
+      },
+      {
+        "name": "severityScore",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.types.AutoValue_SafetySetting",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -6746,6 +8828,30 @@
     "methods": [
       {
         "name": "image",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_Segment",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "endIndex",
+        "parameterTypes": []
+      },
+      {
+        "name": "partIndex",
+        "parameterTypes": []
+      },
+      {
+        "name": "startIndex",
+        "parameterTypes": []
+      },
+      {
+        "name": "text",
         "parameterTypes": []
       }
     ]
@@ -6902,6 +9008,10 @@
       },
       {
         "name": "multiSpeakerVoiceConfig",
+        "parameterTypes": []
+      },
+      {
+        "name": "textNormalization",
         "parameterTypes": []
       },
       {
@@ -7455,6 +9565,10 @@
         "parameterTypes": []
       },
       {
+        "name": "gcsMetricsUri",
+        "parameterTypes": []
+      },
+      {
         "name": "labels",
         "parameterTypes": []
       },
@@ -7685,6 +9799,54 @@
     ]
   },
   {
+    "name": "com.google.genai.types.AutoValue_UploadToFileSearchStoreConfig",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "chunkingConfig",
+        "parameterTypes": []
+      },
+      {
+        "name": "customMetadata",
+        "parameterTypes": []
+      },
+      {
+        "name": "displayName",
+        "parameterTypes": []
+      },
+      {
+        "name": "httpOptions",
+        "parameterTypes": []
+      },
+      {
+        "name": "mimeType",
+        "parameterTypes": []
+      },
+      {
+        "name": "shouldReturnHttpResponse",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_UploadToFileSearchStoreParameters",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "config",
+        "parameterTypes": []
+      },
+      {
+        "name": "fileSearchStoreName",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.types.AutoValue_UrlContext",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -7897,6 +10059,10 @@
     "queryAllDeclaredConstructors": true,
     "methods": [
       {
+        "name": "contentLayers",
+        "parameterTypes": []
+      },
+      {
         "name": "endOffset",
         "parameterTypes": []
       },
@@ -7942,6 +10108,22 @@
       },
       {
         "name": "userMetadata",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.AutoValue_WhiteSpaceConfig",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "maxOverlapTokens",
+        "parameterTypes": []
+      },
+      {
+        "name": "maxTokensPerChunk",
         "parameterTypes": []
       }
     ]
@@ -8080,6 +10262,12 @@
         "name": "endTime",
         "parameterTypes": [
           "java.time.Instant"
+        ]
+      },
+      {
+        "name": "error",
+        "parameterTypes": [
+          "com.google.genai.types.JobError"
         ]
       },
       {
@@ -8384,6 +10572,10 @@
       {
         "name": "knownEnum",
         "parameterTypes": []
+      },
+      {
+        "name": "toString",
+        "parameterTypes": []
       }
     ]
   },
@@ -8561,6 +10753,12 @@
         ]
       },
       {
+        "name": "continuationToken",
+        "parameterTypes": [
+          "byte[]"
+        ]
+      },
+      {
         "name": "create",
         "parameterTypes": []
       },
@@ -8615,6 +10813,16 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "com.google.genai.types.ChunkingConfig",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "com.google.genai.types.Citation",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
     "name": "com.google.genai.types.Citation$Builder",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -8649,6 +10857,11 @@
     ]
   },
   {
+    "name": "com.google.genai.types.CitationMetadata",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
     "name": "com.google.genai.types.CitationMetadata$Builder",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -8669,6 +10882,12 @@
         "parameterTypes": []
       }
     ]
+  },
+  {
+    "name": "com.google.genai.types.ClaudeFile$Builder",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
   },
   {
     "name": "com.google.genai.types.CodeExecutionResult$Builder",
@@ -9330,6 +11549,16 @@
     "queryAllDeclaredMethods": true
   },
   {
+    "name": "com.google.genai.types.CreateFileConfig",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "com.google.genai.types.CreateFileParameters",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
     "name": "com.google.genai.types.CreateFileSearchStoreConfig",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true
@@ -9536,6 +11765,11 @@
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
     "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.types.CustomMetadata",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
   },
   {
     "name": "com.google.genai.types.CustomMetadata$Builder",
@@ -10034,6 +12268,18 @@
     ]
   },
   {
+    "name": "com.google.genai.types.DocumentMetadata$Builder",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.types.DocumentMetadataContentLayer",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
     "name": "com.google.genai.types.DocumentState",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -10292,6 +12538,18 @@
         "name": "metadata",
         "parameterTypes": [
           "com.google.genai.types.EmbedContentMetadata"
+        ]
+      },
+      {
+        "name": "truncated",
+        "parameterTypes": [
+          "boolean"
+        ]
+      },
+      {
+        "name": "usageMetadata",
+        "parameterTypes": [
+          "com.google.genai.types.UsageMetadata"
         ]
       }
     ]
@@ -11416,6 +13674,12 @@
         ]
       },
       {
+        "name": "store",
+        "parameterTypes": [
+          "boolean"
+        ]
+      },
+      {
         "name": "systemInstruction",
         "parameterTypes": [
           "com.google.genai.types.Content"
@@ -11540,11 +13804,28 @@
     ]
   },
   {
+    "name": "com.google.genai.types.GenerateContentResponsePromptFeedback",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
     "name": "com.google.genai.types.GenerateContentResponsePromptFeedback$Builder",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
     "queryAllDeclaredConstructors": true,
     "methods": [
+      {
+        "name": "blockReason",
+        "parameterTypes": [
+          "com.google.genai.types.BlockedReason"
+        ]
+      },
+      {
+        "name": "blockReasonMessage",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
       {
         "name": "build",
         "parameterTypes": []
@@ -12265,6 +14546,12 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "com.google.genai.types.GenerationOutputConfig$Builder",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
     "name": "com.google.genai.types.GetBatchJobConfig$Builder",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -12596,6 +14883,11 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "com.google.genai.types.GroundingChunk",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
     "name": "com.google.genai.types.GroundingChunk$Builder",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -12608,6 +14900,12 @@
       {
         "name": "create",
         "parameterTypes": []
+      },
+      {
+        "name": "image",
+        "parameterTypes": [
+          "com.google.genai.types.GroundingChunkImage"
+        ]
       },
       {
         "name": "maps",
@@ -12636,10 +14934,49 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "com.google.genai.types.GroundingChunkImage",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
     "name": "com.google.genai.types.GroundingChunkImage$Builder",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "build",
+        "parameterTypes": []
+      },
+      {
+        "name": "create",
+        "parameterTypes": []
+      },
+      {
+        "name": "domain",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "imageUri",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "sourceUri",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      },
+      {
+        "name": "title",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      }
+    ]
   },
   {
     "name": "com.google.genai.types.GroundingChunkMaps$Builder",
@@ -12786,6 +15123,11 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "com.google.genai.types.GroundingChunkWeb",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
     "name": "com.google.genai.types.GroundingChunkWeb$Builder",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -12818,6 +15160,11 @@
         ]
       }
     ]
+  },
+  {
+    "name": "com.google.genai.types.GroundingMetadata",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
   },
   {
     "name": "com.google.genai.types.GroundingMetadata$Builder",
@@ -12882,6 +15229,11 @@
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
     "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.types.GroundingSupport",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
   },
   {
     "name": "com.google.genai.types.GroundingSupport$Builder",
@@ -13021,6 +15373,10 @@
       },
       {
         "name": "knownEnum",
+        "parameterTypes": []
+      },
+      {
+        "name": "toString",
         "parameterTypes": []
       }
     ]
@@ -13496,10 +15852,37 @@
     ]
   },
   {
+    "name": "com.google.genai.types.JobError",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
     "name": "com.google.genai.types.JobError$Builder",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "build",
+        "parameterTypes": []
+      },
+      {
+        "name": "code",
+        "parameterTypes": [
+          "java.lang.Integer"
+        ]
+      },
+      {
+        "name": "create",
+        "parameterTypes": []
+      },
+      {
+        "name": "message",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      }
+    ]
   },
   {
     "name": "com.google.genai.types.JobState",
@@ -14107,6 +16490,16 @@
     ]
   },
   {
+    "name": "com.google.genai.types.LiveClientContextUpdate",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "com.google.genai.types.LiveClientContextUpdateTools",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
     "name": "com.google.genai.types.LiveClientMessage",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true
@@ -14298,6 +16691,11 @@
     ]
   },
   {
+    "name": "com.google.genai.types.LiveConnectParameters",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
     "name": "com.google.genai.types.LiveSendRealtimeInputParameters",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true
@@ -14398,6 +16796,11 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "com.google.genai.types.LogprobsResult",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
     "name": "com.google.genai.types.LogprobsResult$Builder",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -14418,12 +16821,23 @@
         "parameterTypes": []
       },
       {
+        "name": "logProbabilitySum",
+        "parameterTypes": [
+          "java.lang.Float"
+        ]
+      },
+      {
         "name": "topCandidates",
         "parameterTypes": [
           "java.util.List"
         ]
       }
     ]
+  },
+  {
+    "name": "com.google.genai.types.LogprobsResultCandidate",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
   },
   {
     "name": "com.google.genai.types.LogprobsResultCandidate$Builder",
@@ -14891,6 +17305,11 @@
     ]
   },
   {
+    "name": "com.google.genai.types.ModelStatus",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
     "name": "com.google.genai.types.ModelStatus$Builder",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -15087,6 +17506,12 @@
         "name": "text",
         "parameterTypes": [
           "java.lang.String"
+        ]
+      },
+      {
+        "name": "thought",
+        "parameterTypes": [
+          "boolean"
         ]
       },
       {
@@ -16208,6 +18633,10 @@
       {
         "name": "knownEnum",
         "parameterTypes": []
+      },
+      {
+        "name": "toString",
+        "parameterTypes": []
       }
     ]
   },
@@ -16471,6 +18900,11 @@
     ]
   },
   {
+    "name": "com.google.genai.types.SafetyRating",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
     "name": "com.google.genai.types.SafetyRating$Builder",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -16680,6 +19114,11 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "com.google.genai.types.Segment",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
     "name": "com.google.genai.types.Segment$Builder",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -16695,6 +19134,12 @@
       },
       {
         "name": "endIndex",
+        "parameterTypes": [
+          "java.lang.Integer"
+        ]
+      },
+      {
+        "name": "partIndex",
         "parameterTypes": [
           "java.lang.Integer"
         ]
@@ -17026,6 +19471,18 @@
   },
   {
     "name": "com.google.genai.types.SpeechMetadata$Builder",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.types.SpreadsheetMetadata$Builder",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.types.SpreadsheetMetadataContentLayer",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
     "queryAllDeclaredConstructors": true
@@ -17489,6 +19946,12 @@
         ]
       }
     ]
+  },
+  {
+    "name": "com.google.genai.types.TextNormalization",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
   },
   {
     "name": "com.google.genai.types.TextResponseFormat$Builder",
@@ -18652,6 +21115,44 @@
     "queryAllDeclaredMethods": true
   },
   {
+    "name": "com.google.genai.types.UploadToFileSearchStoreConfig",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "com.google.genai.types.UploadToFileSearchStoreOperation$Builder",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true,
+    "methods": [
+      {
+        "name": "build",
+        "parameterTypes": []
+      },
+      {
+        "name": "create",
+        "parameterTypes": []
+      },
+      {
+        "name": "name",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.types.UploadToFileSearchStoreParameters",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "com.google.genai.types.UploadToFileSearchStoreResponse$Builder",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
     "name": "com.google.genai.types.UrlContext",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true
@@ -19242,6 +21743,12 @@
     ]
   },
   {
+    "name": "com.google.genai.types.VideoMetadataContentLayer",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
     "name": "com.google.genai.types.VideoOrientation",
     "allDeclaredFields": true,
     "queryAllDeclaredMethods": true,
@@ -19394,6 +21901,11 @@
         ]
       }
     ]
+  },
+  {
+    "name": "com.google.genai.types.WhiteSpaceConfig",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
   },
   {
     "name": "com.google.genai.types.WordInfo$Builder",
@@ -19806,6 +22318,10 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "java.lang.Integer",
+    "allDeclaredFields": true
+  },
+  {
     "name": "java.lang.Iterable",
     "queryAllDeclaredMethods": true
   },
@@ -19856,14 +22372,14 @@
       {
         "name": "isExported",
         "parameterTypes": [
-          "java.lang.String"
+          "java.lang.String",
+          "java.lang.Module"
         ]
       },
       {
         "name": "isExported",
         "parameterTypes": [
-          "java.lang.String",
-          "java.lang.Module"
+          "java.lang.String"
         ]
       },
       {
@@ -19873,14 +22389,14 @@
       {
         "name": "isOpen",
         "parameterTypes": [
-          "java.lang.String"
+          "java.lang.String",
+          "java.lang.Module"
         ]
       },
       {
         "name": "isOpen",
         "parameterTypes": [
-          "java.lang.String",
-          "java.lang.Module"
+          "java.lang.String"
         ]
       }
     ]
@@ -19984,7 +22500,8 @@
   },
   {
     "name": "java.lang.String",
-    "queryAllDeclaredMethods": true
+    "queryAllDeclaredMethods": true,
+    "allDeclaredFields": true
   },
   {
     "name": "java.lang.System",
@@ -20435,12 +22952,34 @@
     "queryAllDeclaredMethods": true
   },
   {
+    "name": "java.util.AbstractList",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
     "name": "java.util.AbstractMap",
     "allDeclaredFields": true
   },
   {
+    "name": "java.util.ArrayList",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "java.util.Arrays$ArrayList",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
     "name": "java.util.Collection",
     "queryAllDeclaredMethods": true
+  },
+  {
+    "name": "java.util.Collections$SingletonList",
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
   },
   {
     "name": "java.util.Date"
@@ -20773,6 +23312,13 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "okhttp3.WebSocketListener",
+    "allDeclaredFields": true,
+    "allDeclaredClasses": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
     "name": "org.apiguardian.api.API",
     "queryAllPublicMethods": true
   },
@@ -20807,7 +23353,9 @@
       {
         "name": "copyMemory",
         "parameterTypes": [
+          "java.lang.Object",
           "long",
+          "java.lang.Object",
           "long",
           "long"
         ]
@@ -20815,9 +23363,7 @@
       {
         "name": "copyMemory",
         "parameterTypes": [
-          "java.lang.Object",
           "long",
-          "java.lang.Object",
           "long",
           "long"
         ]
@@ -20843,13 +23389,13 @@
       {
         "name": "getByte",
         "parameterTypes": [
+          "java.lang.Object",
           "long"
         ]
       },
       {
         "name": "getByte",
         "parameterTypes": [
-          "java.lang.Object",
           "long"
         ]
       },
@@ -20870,19 +23416,13 @@
       {
         "name": "getInt",
         "parameterTypes": [
+          "java.lang.Object",
           "long"
         ]
       },
       {
         "name": "getInt",
         "parameterTypes": [
-          "java.lang.Object",
-          "long"
-        ]
-      },
-      {
-        "name": "getLong",
-        "parameterTypes": [
           "long"
         ]
       },
@@ -20890,6 +23430,12 @@
         "name": "getLong",
         "parameterTypes": [
           "java.lang.Object",
+          "long"
+        ]
+      },
+      {
+        "name": "getLong",
+        "parameterTypes": [
           "long"
         ]
       },
@@ -20917,6 +23463,7 @@
       {
         "name": "putByte",
         "parameterTypes": [
+          "java.lang.Object",
           "long",
           "byte"
         ]
@@ -20924,7 +23471,6 @@
       {
         "name": "putByte",
         "parameterTypes": [
-          "java.lang.Object",
           "long",
           "byte"
         ]
@@ -20948,6 +23494,7 @@
       {
         "name": "putInt",
         "parameterTypes": [
+          "java.lang.Object",
           "long",
           "int"
         ]
@@ -20955,7 +23502,6 @@
       {
         "name": "putInt",
         "parameterTypes": [
-          "java.lang.Object",
           "long",
           "int"
         ]
@@ -20963,6 +23509,7 @@
       {
         "name": "putLong",
         "parameterTypes": [
+          "java.lang.Object",
           "long",
           "long"
         ]
@@ -20970,7 +23517,6 @@
       {
         "name": "putLong",
         "parameterTypes": [
-          "java.lang.Object",
           "long",
           "long"
         ]
@@ -21044,13 +23590,13 @@
     "methods": [
       {
         "name": "<init>",
-        "parameterTypes": []
-      },
-      {
-        "name": "<init>",
         "parameterTypes": [
           "java.security.SecureRandomParameters"
         ]
+      },
+      {
+        "name": "<init>",
+        "parameterTypes": []
       }
     ]
   },
