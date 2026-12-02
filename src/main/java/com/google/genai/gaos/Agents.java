@@ -22,6 +22,7 @@ package com.google.genai.gaos;
 import static com.google.genai.gaos.operations.Operations.RequestOperation;
 
 import com.google.genai.gaos.models.agents.Agent;
+import com.google.genai.gaos.models.agents.AgentUpdate;
 import com.google.genai.gaos.models.operations.CreateAgentRequest;
 import com.google.genai.gaos.models.operations.CreateAgentRequestBuilder;
 import com.google.genai.gaos.models.operations.CreateAgentResponse;
@@ -34,10 +35,14 @@ import com.google.genai.gaos.models.operations.GetAgentResponse;
 import com.google.genai.gaos.models.operations.ListAgentsRequest;
 import com.google.genai.gaos.models.operations.ListAgentsRequestBuilder;
 import com.google.genai.gaos.models.operations.ListAgentsResponse;
+import com.google.genai.gaos.models.operations.UpdateAgentRequest;
+import com.google.genai.gaos.models.operations.UpdateAgentRequestBuilder;
+import com.google.genai.gaos.models.operations.UpdateAgentResponse;
 import com.google.genai.gaos.operations.CreateAgent;
 import com.google.genai.gaos.operations.DeleteAgent;
 import com.google.genai.gaos.operations.GetAgent;
 import com.google.genai.gaos.operations.ListAgents;
+import com.google.genai.gaos.operations.UpdateAgent;
 import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import jakarta.annotation.Nonnull;
@@ -50,10 +55,16 @@ public class Agents {
     private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
     private final AsyncAgents asyncSDK;
+    private final Templates templates;
 
     Agents(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
+        this.templates = new Templates(this.sdkConfiguration);
         this.asyncSDK = new AsyncAgents(this, sdkConfiguration);
+    }
+
+    public final Templates templates() {
+        return templates;
     }
 
     /**
@@ -91,19 +102,20 @@ public class Agents {
      * @param apiVersion API version for request routing.
      * @param pageSize 
      * @param pageToken 
-     * @param parent Required. The parent resource to list agents from.
-     *         Format: `projects/{project}/locations/{location}`
+     * @param template Optional. Restricts results to agents instantiated from this template.
+     *         "{id}" matches any version, "{id}@v{version}" matches agents pinned to a
+     *         version, and "{id}@latest" matches agents that follow the latest version.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
     public ListAgentsResponse list(
             @Nullable String apiVersion, @Nullable Integer pageSize,
-            @Nullable String pageToken, @Nullable String parent,
+            @Nullable String pageToken, @Nullable String template,
             @Nullable Options options) {
         ListAgentsRequest request = new ListAgentsRequest(
                 apiVersion, pageSize, pageToken,
-                parent);
+                template);
         RequestOperation<ListAgentsRequest, ListAgentsResponse> operation
               = new ListAgents.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -238,6 +250,51 @@ public class Agents {
         GetAgentRequest request = new GetAgentRequest(apiVersion, id);
         RequestOperation<GetAgentRequest, GetAgentResponse> operation
               = new GetAgent.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Updates an existing Agent.
+     * 
+     * @return The call builder
+     */
+    public UpdateAgentRequestBuilder update() {
+        return new UpdateAgentRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Updates an existing Agent.
+     * 
+     * @param id Required. The name of the agent to update.
+     * @param body Represents the fields of an Agent that can be updated.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateAgentResponse update(@Nonnull String id, @Nonnull AgentUpdate body) {
+        return update(null, id, null,
+            body, null);
+    }
+
+    /**
+     * Updates an existing Agent.
+     * 
+     * @param apiVersion API version for request routing.
+     * @param id Required. The name of the agent to update.
+     * @param updateMask Optional. The list of fields to update.
+     * @param body Represents the fields of an Agent that can be updated.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public UpdateAgentResponse update(
+            @Nullable String apiVersion, @Nonnull String id,
+            @Nullable String updateMask, @Nonnull AgentUpdate body,
+            @Nullable Options options) {
+        UpdateAgentRequest request = new UpdateAgentRequest(
+                apiVersion, id, updateMask,
+                body);
+        RequestOperation<UpdateAgentRequest, UpdateAgentResponse> operation
+              = new UpdateAgent.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

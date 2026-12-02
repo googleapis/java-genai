@@ -63,8 +63,8 @@ public class ListAgentsRequestBuilder {
         return this;
     }
 
-    public ListAgentsRequestBuilder parent(@Nullable String parent) {
-        this.pojoBuilder.parent(parent);
+    public ListAgentsRequestBuilder template(@Nullable String template) {
+        this.pojoBuilder.template(template);
         this._setterCalled = true;
         return this;
     }

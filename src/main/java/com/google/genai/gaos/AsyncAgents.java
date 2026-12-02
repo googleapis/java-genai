@@ -22,10 +22,12 @@ package com.google.genai.gaos;
 import static com.google.genai.gaos.operations.Operations.AsyncRequestOperation;
 
 import com.google.genai.gaos.models.agents.Agent;
+import com.google.genai.gaos.models.agents.AgentUpdate;
 import com.google.genai.gaos.models.operations.CreateAgentRequest;
 import com.google.genai.gaos.models.operations.DeleteAgentRequest;
 import com.google.genai.gaos.models.operations.GetAgentRequest;
 import com.google.genai.gaos.models.operations.ListAgentsRequest;
+import com.google.genai.gaos.models.operations.UpdateAgentRequest;
 import com.google.genai.gaos.models.operations.async.CreateAgentRequestBuilder;
 import com.google.genai.gaos.models.operations.async.CreateAgentResponse;
 import com.google.genai.gaos.models.operations.async.DeleteAgentRequestBuilder;
@@ -34,11 +36,14 @@ import com.google.genai.gaos.models.operations.async.GetAgentRequestBuilder;
 import com.google.genai.gaos.models.operations.async.GetAgentResponse;
 import com.google.genai.gaos.models.operations.async.ListAgentsRequestBuilder;
 import com.google.genai.gaos.models.operations.async.ListAgentsResponse;
+import com.google.genai.gaos.models.operations.async.UpdateAgentRequestBuilder;
+import com.google.genai.gaos.models.operations.async.UpdateAgentResponse;
 import com.google.genai.gaos.operations.CreateAgent;
 import com.google.genai.gaos.operations.DeleteAgent;
 import com.google.genai.gaos.operations.GetAgent;
 import com.google.genai.gaos.operations.ListAgents;
 import com.google.genai.gaos.operations.Operations;
+import com.google.genai.gaos.operations.UpdateAgent;
 import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import jakarta.annotation.Nonnull;
@@ -51,11 +56,17 @@ import java.util.concurrent.CompletableFuture;
 public class AsyncAgents {
     private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
+    private final AsyncTemplates templates;
     private final Agents syncSDK;
 
     AsyncAgents(Agents syncSDK, SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
+        this.templates = new AsyncTemplates(syncSDK.templates(), this.sdkConfiguration);
         this.syncSDK = syncSDK;
+    }
+
+    public final AsyncTemplates templates() {
+        return templates;
     }
 
     /**
@@ -94,18 +105,19 @@ public class AsyncAgents {
      * @param apiVersion API version for request routing.
      * @param pageSize 
      * @param pageToken 
-     * @param parent Required. The parent resource to list agents from.
-     *         Format: `projects/{project}/locations/{location}`
+     * @param template Optional. Restricts results to agents instantiated from this template.
+     *         "{id}" matches any version, "{id}@v{version}" matches agents pinned to a
+     *         version, and "{id}@latest" matches agents that follow the latest version.
      * @param options additional options
      * @return {@code CompletableFuture<ListAgentsResponse>} - The async response
      */
     public CompletableFuture<ListAgentsResponse> list(
             @Nullable String apiVersion, @Nullable Integer pageSize,
-            @Nullable String pageToken, @Nullable String parent,
+            @Nullable String pageToken, @Nullable String template,
             @Nullable Options options) {
         ListAgentsRequest request = new ListAgentsRequest(
                 apiVersion, pageSize, pageToken,
-                parent);
+                template);
         AsyncRequestOperation<ListAgentsRequest, ListAgentsResponse> operation
               = new ListAgents.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -246,6 +258,54 @@ public class AsyncAgents {
         GetAgentRequest request = new GetAgentRequest(apiVersion, id);
         AsyncRequestOperation<GetAgentRequest, GetAgentResponse> operation
               = new GetAgent.Async(
+                                    sdkConfiguration, options, sdkConfiguration.retryScheduler(),
+                                    _headers);
+        return Operations.relayCancel(Operations.applyBodyReadAsync(operation.doRequest(request),
+            operation::handleResponse), operation);
+    }
+
+
+    /**
+     * Updates an existing Agent.
+     * 
+     * @return The async call builder
+     */
+    public UpdateAgentRequestBuilder update() {
+        return new UpdateAgentRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Updates an existing Agent.
+     * 
+     * @param id Required. The name of the agent to update.
+     * @param body Represents the fields of an Agent that can be updated.
+     * @return {@code CompletableFuture<UpdateAgentResponse>} - The async response
+     */
+    public CompletableFuture<UpdateAgentResponse> update(@Nonnull String id, @Nonnull AgentUpdate body) {
+        return update(
+                null, id, null,
+                body, null);
+    }
+
+    /**
+     * Updates an existing Agent.
+     * 
+     * @param apiVersion API version for request routing.
+     * @param id Required. The name of the agent to update.
+     * @param updateMask Optional. The list of fields to update.
+     * @param body Represents the fields of an Agent that can be updated.
+     * @param options additional options
+     * @return {@code CompletableFuture<UpdateAgentResponse>} - The async response
+     */
+    public CompletableFuture<UpdateAgentResponse> update(
+            @Nullable String apiVersion, @Nonnull String id,
+            @Nullable String updateMask, @Nonnull AgentUpdate body,
+            @Nullable Options options) {
+        UpdateAgentRequest request = new UpdateAgentRequest(
+                apiVersion, id, updateMask,
+                body);
+        AsyncRequestOperation<UpdateAgentRequest, UpdateAgentResponse> operation
+              = new UpdateAgent.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
                                     _headers);
         return Operations.relayCancel(Operations.applyBodyReadAsync(operation.doRequest(request),

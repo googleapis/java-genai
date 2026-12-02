@@ -88,6 +88,14 @@ public class Agent {
     private String systemInstruction;
 
     /**
+     * Optional template version the agent is instantiated from
+     * (e.g. "video-agent@v1" or "video-agent@latest").
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("template")
+    private String template;
+
+    /**
      * The tools available to the agent.
      */
     @JsonInclude(Include.NON_ABSENT)
@@ -102,6 +110,7 @@ public class Agent {
             @JsonProperty("description") @Nullable String description,
             @JsonProperty("id") @Nullable String id,
             @JsonProperty("system_instruction") @Nullable String systemInstruction,
+            @JsonProperty("template") @Nullable String template,
             @JsonProperty("tools") @Nullable List<AgentTool> tools) {
         this.agentConfig = agentConfig;
         this.baseAgent = baseAgent;
@@ -109,13 +118,14 @@ public class Agent {
         this.description = description;
         this.id = id;
         this.systemInstruction = systemInstruction;
+        this.template = template;
         this.tools = tools;
     }
     
     public Agent() {
         this(null, null, null,
             null, null, null,
-            null);
+            null, null);
     }
 
     /**
@@ -158,6 +168,14 @@ public class Agent {
      */
     public Optional<String> systemInstruction() {
         return Optional.ofNullable(this.systemInstruction);
+    }
+
+    /**
+     * Optional template version the agent is instantiated from
+     * (e.g. "video-agent@v1" or "video-agent@latest").
+     */
+    public Optional<String> template() {
+        return Optional.ofNullable(this.template);
     }
 
     /**
@@ -227,6 +245,16 @@ public class Agent {
 
 
     /**
+     * Optional template version the agent is instantiated from
+     * (e.g. "video-agent@v1" or "video-agent@latest").
+     */
+    public Agent withTemplate(@Nullable String template) {
+        this.template = template;
+        return this;
+    }
+
+
+    /**
      * The tools available to the agent.
      */
     public Agent withTools(@Nullable List<AgentTool> tools) {
@@ -251,6 +279,7 @@ public class Agent {
             Utils.enhancedDeepEquals(this.description, other.description) &&
             Utils.enhancedDeepEquals(this.id, other.id) &&
             Utils.enhancedDeepEquals(this.systemInstruction, other.systemInstruction) &&
+            Utils.enhancedDeepEquals(this.template, other.template) &&
             Utils.enhancedDeepEquals(this.tools, other.tools);
     }
     
@@ -259,7 +288,7 @@ public class Agent {
         return Utils.enhancedHash(
             agentConfig, baseAgent, baseEnvironment,
             description, id, systemInstruction,
-            tools);
+            template, tools);
     }
     
     @Override
@@ -271,6 +300,7 @@ public class Agent {
                 "description", description,
                 "id", id,
                 "systemInstruction", systemInstruction,
+                "template", template,
                 "tools", tools);
     }
 
@@ -288,6 +318,8 @@ public class Agent {
         private String id;
 
         private String systemInstruction;
+
+        private String template;
 
         private List<AgentTool> tools;
 
@@ -344,6 +376,15 @@ public class Agent {
         }
 
         /**
+         * Optional template version the agent is instantiated from
+         * (e.g. "video-agent@v1" or "video-agent@latest").
+         */
+        public Builder template(@Nullable String template) {
+            this.template = template;
+            return this;
+        }
+
+        /**
          * The tools available to the agent.
          */
         public Builder tools(@Nullable List<AgentTool> tools) {
@@ -355,7 +396,7 @@ public class Agent {
             return new Agent(
                 agentConfig, baseAgent, baseEnvironment,
                 description, id, systemInstruction,
-                tools);
+                template, tools);
         }
 
     }

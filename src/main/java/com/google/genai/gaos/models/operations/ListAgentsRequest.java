@@ -45,22 +45,23 @@ public class ListAgentsRequest {
     private String pageToken;
 
     /**
-     * Required. The parent resource to list agents from.
-     * Format: `projects/{project}/locations/{location}`
+     * Optional. Restricts results to agents instantiated from this template.
+     * "{id}" matches any version, "{id}@v{version}" matches agents pinned to a
+     * version, and "{id}@latest" matches agents that follow the latest version.
      */
-    @SpeakeasyMetadata("queryParam:style=form,explode=true,name=parent")
-    private String parent;
+    @SpeakeasyMetadata("queryParam:style=form,explode=true,name=template")
+    private String template;
 
     @JsonCreator
     public ListAgentsRequest(
             @Nullable String apiVersion,
             @Nullable Integer pageSize,
             @Nullable String pageToken,
-            @Nullable String parent) {
+            @Nullable String template) {
         this.apiVersion = apiVersion;
         this.pageSize = pageSize;
         this.pageToken = pageToken;
-        this.parent = parent;
+        this.template = template;
     }
     
     public ListAgentsRequest() {
@@ -84,11 +85,12 @@ public class ListAgentsRequest {
     }
 
     /**
-     * Required. The parent resource to list agents from.
-     * Format: `projects/{project}/locations/{location}`
+     * Optional. Restricts results to agents instantiated from this template.
+     * "{id}" matches any version, "{id}@v{version}" matches agents pinned to a
+     * version, and "{id}@latest" matches agents that follow the latest version.
      */
-    public Optional<String> parent() {
-        return Optional.ofNullable(this.parent);
+    public Optional<String> template() {
+        return Optional.ofNullable(this.template);
     }
 
     public static Builder builder() {
@@ -118,11 +120,12 @@ public class ListAgentsRequest {
 
 
     /**
-     * Required. The parent resource to list agents from.
-     * Format: `projects/{project}/locations/{location}`
+     * Optional. Restricts results to agents instantiated from this template.
+     * "{id}" matches any version, "{id}@v{version}" matches agents pinned to a
+     * version, and "{id}@latest" matches agents that follow the latest version.
      */
-    public ListAgentsRequest withParent(@Nullable String parent) {
-        this.parent = parent;
+    public ListAgentsRequest withTemplate(@Nullable String template) {
+        this.template = template;
         return this;
     }
 
@@ -140,14 +143,14 @@ public class ListAgentsRequest {
             Utils.enhancedDeepEquals(this.apiVersion, other.apiVersion) &&
             Utils.enhancedDeepEquals(this.pageSize, other.pageSize) &&
             Utils.enhancedDeepEquals(this.pageToken, other.pageToken) &&
-            Utils.enhancedDeepEquals(this.parent, other.parent);
+            Utils.enhancedDeepEquals(this.template, other.template);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             apiVersion, pageSize, pageToken,
-            parent);
+            template);
     }
     
     @Override
@@ -156,7 +159,7 @@ public class ListAgentsRequest {
                 "apiVersion", apiVersion,
                 "pageSize", pageSize,
                 "pageToken", pageToken,
-                "parent", parent);
+                "template", template);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -168,7 +171,7 @@ public class ListAgentsRequest {
 
         private String pageToken;
 
-        private String parent;
+        private String template;
 
         private Builder() {
           // force use of static builder() method
@@ -193,18 +196,19 @@ public class ListAgentsRequest {
         }
 
         /**
-         * Required. The parent resource to list agents from.
-         * Format: `projects/{project}/locations/{location}`
+         * Optional. Restricts results to agents instantiated from this template.
+         * "{id}" matches any version, "{id}@v{version}" matches agents pinned to a
+         * version, and "{id}@latest" matches agents that follow the latest version.
          */
-        public Builder parent(@Nullable String parent) {
-            this.parent = parent;
+        public Builder template(@Nullable String template) {
+            this.template = template;
             return this;
         }
 
         public ListAgentsRequest build() {
             return new ListAgentsRequest(
                 apiVersion, pageSize, pageToken,
-                parent);
+                template);
         }
 
     }
