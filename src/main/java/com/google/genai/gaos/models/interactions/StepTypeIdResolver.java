@@ -57,6 +57,7 @@ public class StepTypeIdResolver extends GenericTypeIdResolver<Step> {
         registerType("processing_result", ProcessingResultStep.class);
         registerType("retrieval_call", RetrievalCallStep.class);
         registerType("retrieval_result", RetrievalResultStep.class);
+        registerType("system_input", SystemInputStep.class);
         registerType("thought", ThoughtStep.class);
         registerType("tool_search_call", ToolSearchCallStep.class);
         registerType("tool_search_result", ToolSearchResultStep.class);
