@@ -42,7 +42,7 @@ public abstract class EmbedContentResponse extends JsonSerializable {
   @JsonProperty("embeddings")
   public abstract Optional<List<ContentEmbedding>> embeddings();
 
-  /** Gemini Enterprise Agent Platform only. Metadata about the request. */
+  /** Gemini platform only. Metadata about the request. */
   @JsonProperty("metadata")
   public abstract Optional<EmbedContentMetadata> metadata();
 
@@ -150,7 +150,7 @@ public abstract class EmbedContentResponse extends JsonSerializable {
     /**
      * Setter for metadata.
      *
-     * <p>metadata: Gemini Enterprise Agent Platform only. Metadata about the request.
+     * <p>metadata: Gemini platform only. Metadata about the request.
      */
     @JsonProperty("metadata")
     public abstract Builder metadata(EmbedContentMetadata metadata);
@@ -158,7 +158,7 @@ public abstract class EmbedContentResponse extends JsonSerializable {
     /**
      * Setter for metadata builder.
      *
-     * <p>metadata: Gemini Enterprise Agent Platform only. Metadata about the request.
+     * <p>metadata: Gemini platform only. Metadata about the request.
      */
     @CanIgnoreReturnValue
     public Builder metadata(EmbedContentMetadata.Builder metadataBuilder) {

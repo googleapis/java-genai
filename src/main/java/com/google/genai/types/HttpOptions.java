@@ -53,7 +53,7 @@ public abstract class HttpOptions extends JsonSerializable {
 
   /**
    * Extra parameters to add to the request body. The structure must match the backend API's request
-   * structure. - Gemini Enterprise Agent Platform backend API docs:
+   * structure. - Gemini platform backend API docs:
    * https://cloud.google.com/vertex-ai/docs/reference/rest - GeminiAPI backend API docs:
    * https://aistudio.google.com/api-reference
    */
@@ -199,7 +199,7 @@ public abstract class HttpOptions extends JsonSerializable {
      * Setter for extraBody.
      *
      * <p>extraBody: Extra parameters to add to the request body. The structure must match the
-     * backend API's request structure. - Gemini Enterprise Agent Platform backend API docs:
+     * backend API's request structure. - Gemini platform backend API docs:
      * https://cloud.google.com/vertex-ai/docs/reference/rest - GeminiAPI backend API docs:
      * https://aistudio.google.com/api-reference
      */

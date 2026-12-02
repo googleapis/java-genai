@@ -2504,8 +2504,8 @@ public final class Tunings {
   /**
    * Cancels a tuning job resource.
    *
-   * @param name The resource name of the tuning job. For Gemini Enterprise Agent Platform , this is
-   *     the full resource name. For Gemini API, this is `tunedModels/{id}`.
+   * @param name The resource name of the tuning job. For Gemini platform , this is the full
+   *     resource name. For Gemini API, this is `tunedModels/{id}`.
    * @param config A {@link CancelTuningJobConfig} for configuring the cancel request.
    */
   public CancelTuningJobResponse cancel(String name, CancelTuningJobConfig config) {

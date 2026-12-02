@@ -2432,8 +2432,8 @@ public final class Batches {
    *
    * @param name A fully-qualified BatchJob resource name or ID. Example:
    *     "projects/.../locations/.../batchPredictionJobs/456" or "456" when project and location are
-   *     initialized in the Gemini Enterprise Agent Platform client. Or "batches/abc" using the
-   *     Gemini Developer AI client.
+   *     initialized in the Gemini platform client. Or "batches/abc" using the Gemini Developer AI
+   *     client.
    * @param config A {@link GetBatchJobConfig} for configuring the get request.
    * @return A {@link BatchJob} object that contains the info of the batch job.
    */
@@ -2673,8 +2673,8 @@ public final class Batches {
    *
    * @param name A fully-qualified BatchJob resource name or ID. Example:
    *     "projects/.../locations/.../batchPredictionJobs/456" or "456" when project and location are
-   *     initialized in the Gemini Enterprise Agent Platform client. Or "batches/abc" using the
-   *     Gemini Developer AI client.
+   *     initialized in the Gemini platform client. Or "batches/abc" using the Gemini Developer AI
+   *     client.
    * @param config A {@link DeleteBatchJobConfig} for configuring the delete request.
    */
   public DeleteResourceJob delete(String name, DeleteBatchJobConfig config) {

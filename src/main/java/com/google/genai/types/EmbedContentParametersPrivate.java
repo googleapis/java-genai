@@ -51,7 +51,7 @@ public abstract class EmbedContentParametersPrivate extends JsonSerializable {
   @JsonProperty("content")
   public abstract Optional<Content> content();
 
-  /** The Gemini Enterprise Agent Platform embedding API to use. */
+  /** The Gemini platform embedding API to use. */
   @JsonProperty("embeddingApiType")
   public abstract Optional<EmbeddingApiType> embeddingApiType();
 
@@ -174,7 +174,7 @@ public abstract class EmbedContentParametersPrivate extends JsonSerializable {
     /**
      * Setter for embeddingApiType.
      *
-     * <p>embeddingApiType: The Gemini Enterprise Agent Platform embedding API to use.
+     * <p>embeddingApiType: The Gemini platform embedding API to use.
      */
     @JsonProperty("embeddingApiType")
     public abstract Builder embeddingApiType(EmbeddingApiType embeddingApiType);
@@ -192,7 +192,7 @@ public abstract class EmbedContentParametersPrivate extends JsonSerializable {
     /**
      * Setter for embeddingApiType given a known enum.
      *
-     * <p>embeddingApiType: The Gemini Enterprise Agent Platform embedding API to use.
+     * <p>embeddingApiType: The Gemini platform embedding API to use.
      */
     @CanIgnoreReturnValue
     public Builder embeddingApiType(EmbeddingApiType.Known knownType) {
@@ -202,7 +202,7 @@ public abstract class EmbedContentParametersPrivate extends JsonSerializable {
     /**
      * Setter for embeddingApiType given a string.
      *
-     * <p>embeddingApiType: The Gemini Enterprise Agent Platform embedding API to use.
+     * <p>embeddingApiType: The Gemini platform embedding API to use.
      */
     @CanIgnoreReturnValue
     public Builder embeddingApiType(String embeddingApiType) {

@@ -87,16 +87,13 @@ public abstract class CreateTuningJobConfig extends JsonSerializable {
   @JsonProperty("tuningMode")
   public abstract Optional<TuningMode> tuningMode();
 
-  /**
-   * Custom base model for tuning. This is only supported for OSS models in Gemini Enterprise Agent
-   * Platform.
-   */
+  /** Custom base model for tuning. This is only supported for OSS models in Gemini platform. */
   @JsonProperty("customBaseModel")
   public abstract Optional<String> customBaseModel();
 
   /**
    * The batch size hyperparameter for tuning. This is only supported for OSS models in Gemini
-   * Enterprise Agent Platform.
+   * platform.
    */
   @JsonProperty("batchSize")
   public abstract Optional<Integer> batchSize();
@@ -504,7 +501,7 @@ public abstract class CreateTuningJobConfig extends JsonSerializable {
      * Setter for customBaseModel.
      *
      * <p>customBaseModel: Custom base model for tuning. This is only supported for OSS models in
-     * Gemini Enterprise Agent Platform.
+     * Gemini platform.
      */
     @JsonProperty("customBaseModel")
     public abstract Builder customBaseModel(String customBaseModel);
@@ -523,7 +520,7 @@ public abstract class CreateTuningJobConfig extends JsonSerializable {
      * Setter for batchSize.
      *
      * <p>batchSize: The batch size hyperparameter for tuning. This is only supported for OSS models
-     * in Gemini Enterprise Agent Platform.
+     * in Gemini platform.
      */
     @JsonProperty("batchSize")
     public abstract Builder batchSize(Integer batchSize);

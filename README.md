@@ -1,7 +1,7 @@
 # Google Gen AI Java SDK
 
 Java idiomatic SDK for the
-[Gemini Developer APIs][gemini-api-doc] and [Gemini Enterprise Agent Platform][gemini-enterprise-agent-platform-doc] APIs.
+[Gemini Developer APIs][gemini-api-doc] and [Gemini platform][gemini-enterprise-agent-platform-doc] APIs.
 
 [![Maven][maven-version-image]][maven-version-link]
 [![Javadoc][javadoc-image]][javadoc-link]
@@ -45,7 +45,7 @@ SDK for Java.
 
 ### Create a client
 The Google Gen AI Java SDK provides a Client class, simplifying interaction
-with both the Gemini API and Gemini Enterprise Agent Platform API. With minimal
+with both the Gemini API and Gemini platform API. With minimal
 configuration, you can seamlessly switch between the 2 backends without rewriting
 your code.
 
@@ -58,7 +58,7 @@ import com.google.genai.Client;
 Client client = Client.builder().apiKey("your-api-key").build();
 ```
 
-#### Instantiate a client that uses Gemini Enterprise Agent Platform API
+#### Instantiate a client that uses Gemini platform API
 
 ##### Using project and location
 
@@ -66,7 +66,7 @@ Client client = Client.builder().apiKey("your-api-key").build();
 import com.google.genai.Client;
 
 // Use Builder class for instantiation. Explicitly set the project and location,
-// and set `enterprise(true)` to use Gemini Enterprise Agent Platform backend.
+// and set `enterprise(true)` to use Gemini platform backend.
 Client client = Client.builder()
   .project("your-project")
   .location("your-location")
@@ -74,12 +74,12 @@ Client client = Client.builder()
   .build();
 ```
 
-##### Using API key on Gemini Enterprise Agent Platform (GCP Express Mode)
+##### Using API key on Gemini platform (GCP Express Mode)
 
 ```java
 import com.google.genai.Client;
 
-// Explicitly set the `apiKey` and `enterprise(true)` to use Gemini Enterprise Agent Platform backend
+// Explicitly set the `apiKey` and `enterprise(true)` to use Gemini platform backend
 // in express mode.
 Client client = Client.builder()
   .apiKey("your-api-key")
@@ -91,7 +91,7 @@ Client client = Client.builder()
 
 You can create a client by configuring the necessary environment variables.
 Configuration setup instructions depends on whether you're using the Gemini
-Developer API or the Gemini API in Gemini Enterprise Agent Platform.
+Developer API or the Gemini API in Gemini platform.
 
 **Gemini Developer API:** Set the `GOOGLE_API_KEY`. It will automatically be
 picked up by the client. Note that `GEMINI_API_KEY` is a legacy environment
@@ -102,16 +102,16 @@ variable, it's recommended to use `GOOGLE_API_KEY` only. But if both are set,
 export GOOGLE_API_KEY='your-api-key'
 ```
 
-**Gemini API on Gemini Enterprise Agent Platform:** Set `GOOGLE_GENAI_USE_ENTERPRISE`,
+**Gemini API on Gemini platform:** Set `GOOGLE_GENAI_USE_ENTERPRISE`,
 `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`, or `GOOGLE_API_KEY` for
-Gemini Enterprise Agent Platform express mode. It's recommended that you set
+Gemini platform express mode. It's recommended that you set
 only project & location, or API key. But if both are set, project & location
 takes precedence.
 
 ```bash
 export GOOGLE_GENAI_USE_ENTERPRISE=true
 
-// Set project and location for Gemini Enterprise Agent Platform authentication
+// Set project and location for Gemini platform authentication
 export GOOGLE_CLOUD_PROJECT='your-project-id'
 export GOOGLE_CLOUD_LOCATION='us-central1'
 // or API key for express mode
@@ -131,17 +131,17 @@ Client client = new Client();
 
 By default, the SDK uses:
 - the stable `v1` API endpoints for the Gemini Developer API.
-- and the beta `v1beta1` API endpoints for Gemini Enterprise Agent Platform.
+- and the beta `v1beta1` API endpoints for Gemini platform.
 
 A different API version (for example `v1beta` or `v1alpha`) can be selected
 with `HttpOptions` or with the `GOOGLE_GENAI_API_VERSION` environment variable.
 An explicitly configured version in `HttpOptions` takes precedence over the
 environment variable. Setting `GOOGLE_GENAI_API_VERSION=beta` selects the beta
 version of whichever backend is in use: `v1beta` for the Gemini Developer API
-and `v1beta1` for Gemini Enterprise Agent Platform.
+and `v1beta1` for Gemini platform.
 
 To set the API version use `HttpOptions`. For example, to set the API version to
-`v1` for Gemini Enterprise Agent Platform:
+`v1` for Gemini platform:
 
 ```java
 import com.google.genai.Client;
@@ -336,7 +336,7 @@ import com.google.genai.types.Part;
 
 public class GenerateContentWithImageInput {
   public static void main(String[] args) {
-    // Instantiate the client using Gemini Enterprise Agent Platform API. The client gets the project and
+    // Instantiate the client using Gemini platform API. The client gets the project and
     // location from the environment variables `GOOGLE_CLOUD_PROJECT` and
     // `GOOGLE_CLOUD_LOCATION`.
     Client client = Client.builder().enterprise(true).build();
@@ -615,7 +615,7 @@ public class CountTokens {
 ```
 
 The `computeTokens` method returns the Tokens Info that contains tokens and
-token IDs given your prompt. This method is only supported in Gemini Enterprise Agent Platform.
+token IDs given your prompt. This method is only supported in Gemini platform.
 
 ```java
 package <your package name>;
@@ -638,7 +638,7 @@ public class ComputeTokens {
 #### Embed Content
 
 The `embedContent` method allows you to generate embeddings for words, phrases,
-sentences, and code, as well as multimodal content like images or videos via Gemini Enterprise Agent Platform.
+sentences, and code, as well as multimodal content like images or videos via Gemini platform.
 
 ```java
 package <your package name>;
@@ -656,7 +656,7 @@ public class EmbedContent {
 
     System.out.println("Embedding response: " + response);
 
-    // Multimodal embedding with Gemini Enterprise Agent Platform
+    // Multimodal embedding with Gemini platform
     Client enterpriseClient = Client.builder().enterprise(true).build();
     EmbedContentConfig config =
         EmbedContentConfig.builder()
@@ -721,7 +721,7 @@ public class GenerateImages {
 #### Upscale Image
 
 The `upscaleImage` method allows you to upscale an image. This feature is only
-supported in Gemini Enterprise Agent Platform.
+supported in Gemini platform.
 
 ```java
 package <your package name>;
@@ -764,7 +764,7 @@ The `editImage` method lets you edit an image. You can input reference images
 addition to a text prompt to guide the editing.
 
 This feature uses a different model than `generateImages` and `upscaleImage`. It
-is only supported in Gemini Enterprise Agent Platform.
+is only supported in Gemini platform.
 
 ```java
 package <your package name>;

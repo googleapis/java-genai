@@ -175,8 +175,8 @@ public abstract class LiveConnectConfig extends JsonSerializable {
   public abstract Optional<TranslationConfig> translationConfig();
 
   /**
-   * Labels with user-defined metadata for the session. In Gemini Enterprise Agent Platform, they
-   * are used for billing and reporting.
+   * Labels with user-defined metadata for the session. In Gemini platform, they are used for
+   * billing and reporting.
    */
   @JsonProperty("labels")
   public abstract Optional<Map<String, String>> labels();
@@ -909,8 +909,8 @@ public abstract class LiveConnectConfig extends JsonSerializable {
     /**
      * Setter for labels.
      *
-     * <p>labels: Labels with user-defined metadata for the session. In Gemini Enterprise Agent
-     * Platform, they are used for billing and reporting.
+     * <p>labels: Labels with user-defined metadata for the session. In Gemini platform, they are
+     * used for billing and reporting.
      */
     @JsonProperty("labels")
     public abstract Builder labels(Map<String, String> labels);

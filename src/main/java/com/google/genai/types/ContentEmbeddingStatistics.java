@@ -35,20 +35,17 @@ import java.util.Optional;
 @JsonDeserialize(builder = ContentEmbeddingStatistics.Builder.class)
 public abstract class ContentEmbeddingStatistics extends JsonSerializable {
   /**
-   * Gemini Enterprise Agent Platform only. If the input text was truncated due to having a length
-   * longer than the allowed maximum input.
+   * Gemini platform only. If the input text was truncated due to having a length longer than the
+   * allowed maximum input.
    */
   @JsonProperty("truncated")
   public abstract Optional<Boolean> truncated();
 
-  /** Gemini Enterprise Agent Platform only. Number of tokens of the input text. */
+  /** Gemini platform only. Number of tokens of the input text. */
   @JsonProperty("tokenCount")
   public abstract Optional<Float> tokenCount();
 
-  /**
-   * Gemini Enterprise Agent Platform only. List of modalities and their token count for the input
-   * content.
-   */
+  /** Gemini platform only. List of modalities and their token count for the input content. */
   @JsonProperty("tokensDetails")
   public abstract Optional<List<ModalityTokenCount>> tokensDetails();
 
@@ -73,8 +70,8 @@ public abstract class ContentEmbeddingStatistics extends JsonSerializable {
     /**
      * Setter for truncated.
      *
-     * <p>truncated: Gemini Enterprise Agent Platform only. If the input text was truncated due to
-     * having a length longer than the allowed maximum input.
+     * <p>truncated: Gemini platform only. If the input text was truncated due to having a length
+     * longer than the allowed maximum input.
      */
     @JsonProperty("truncated")
     public abstract Builder truncated(boolean truncated);
@@ -92,7 +89,7 @@ public abstract class ContentEmbeddingStatistics extends JsonSerializable {
     /**
      * Setter for tokenCount.
      *
-     * <p>tokenCount: Gemini Enterprise Agent Platform only. Number of tokens of the input text.
+     * <p>tokenCount: Gemini platform only. Number of tokens of the input text.
      */
     @JsonProperty("tokenCount")
     public abstract Builder tokenCount(Float tokenCount);
@@ -110,8 +107,8 @@ public abstract class ContentEmbeddingStatistics extends JsonSerializable {
     /**
      * Setter for tokensDetails.
      *
-     * <p>tokensDetails: Gemini Enterprise Agent Platform only. List of modalities and their token
-     * count for the input content.
+     * <p>tokensDetails: Gemini platform only. List of modalities and their token count for the
+     * input content.
      */
     @JsonProperty("tokensDetails")
     public abstract Builder tokensDetails(List<ModalityTokenCount> tokensDetails);
@@ -119,8 +116,8 @@ public abstract class ContentEmbeddingStatistics extends JsonSerializable {
     /**
      * Setter for tokensDetails.
      *
-     * <p>tokensDetails: Gemini Enterprise Agent Platform only. List of modalities and their token
-     * count for the input content.
+     * <p>tokensDetails: Gemini platform only. List of modalities and their token count for the
+     * input content.
      */
     @CanIgnoreReturnValue
     public Builder tokensDetails(ModalityTokenCount... tokensDetails) {
@@ -130,8 +127,8 @@ public abstract class ContentEmbeddingStatistics extends JsonSerializable {
     /**
      * Setter for tokensDetails builder.
      *
-     * <p>tokensDetails: Gemini Enterprise Agent Platform only. List of modalities and their token
-     * count for the input content.
+     * <p>tokensDetails: Gemini platform only. List of modalities and their token count for the
+     * input content.
      */
     @CanIgnoreReturnValue
     public Builder tokensDetails(ModalityTokenCount.Builder... tokensDetailsBuilders) {

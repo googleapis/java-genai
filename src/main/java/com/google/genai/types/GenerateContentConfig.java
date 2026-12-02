@@ -227,7 +227,7 @@ public abstract class GenerateContentConfig extends JsonSerializable {
 
   /**
    * Enables enhanced civic answers. It may not be available for all models. This field is not
-   * supported in Gemini Enterprise Agent Platform.
+   * supported in Gemini platform.
    */
   @JsonProperty("enableEnhancedCivicAnswers")
   public abstract Optional<Boolean> enableEnhancedCivicAnswers();
@@ -268,7 +268,7 @@ public abstract class GenerateContentConfig extends JsonSerializable {
 
   /**
    * Configures the logging behavior for a given request. If set, it takes precedence over the
-   * project-level logging config. This field is not supported in Gemini Enterprise Agent Platform.
+   * project-level logging config. This field is not supported in Gemini platform.
    */
   @JsonProperty("store")
   public abstract Optional<Boolean> store();
@@ -1092,7 +1092,7 @@ public abstract class GenerateContentConfig extends JsonSerializable {
      * Setter for enableEnhancedCivicAnswers.
      *
      * <p>enableEnhancedCivicAnswers: Enables enhanced civic answers. It may not be available for
-     * all models. This field is not supported in Gemini Enterprise Agent Platform.
+     * all models. This field is not supported in Gemini platform.
      */
     @JsonProperty("enableEnhancedCivicAnswers")
     public abstract Builder enableEnhancedCivicAnswers(boolean enableEnhancedCivicAnswers);
@@ -1284,8 +1284,7 @@ public abstract class GenerateContentConfig extends JsonSerializable {
      * Setter for store.
      *
      * <p>store: Configures the logging behavior for a given request. If set, it takes precedence
-     * over the project-level logging config. This field is not supported in Gemini Enterprise Agent
-     * Platform.
+     * over the project-level logging config. This field is not supported in Gemini platform.
      */
     @JsonProperty("store")
     public abstract Builder store(boolean store);

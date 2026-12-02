@@ -36,10 +36,7 @@ public abstract class ContentEmbedding extends JsonSerializable {
   @JsonProperty("values")
   public abstract Optional<List<Float>> values();
 
-  /**
-   * Gemini Enterprise Agent Platform only. Statistics of the input text associated with this
-   * embedding.
-   */
+  /** Gemini platform only. Statistics of the input text associated with this embedding. */
   @JsonProperty("statistics")
   public abstract Optional<ContentEmbeddingStatistics> statistics();
 
@@ -92,8 +89,8 @@ public abstract class ContentEmbedding extends JsonSerializable {
     /**
      * Setter for statistics.
      *
-     * <p>statistics: Gemini Enterprise Agent Platform only. Statistics of the input text associated
-     * with this embedding.
+     * <p>statistics: Gemini platform only. Statistics of the input text associated with this
+     * embedding.
      */
     @JsonProperty("statistics")
     public abstract Builder statistics(ContentEmbeddingStatistics statistics);
@@ -101,8 +98,8 @@ public abstract class ContentEmbedding extends JsonSerializable {
     /**
      * Setter for statistics builder.
      *
-     * <p>statistics: Gemini Enterprise Agent Platform only. Statistics of the input text associated
-     * with this embedding.
+     * <p>statistics: Gemini platform only. Statistics of the input text associated with this
+     * embedding.
      */
     @CanIgnoreReturnValue
     public Builder statistics(ContentEmbeddingStatistics.Builder statisticsBuilder) {
