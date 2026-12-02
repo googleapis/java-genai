@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nullable;
+import java.lang.Boolean;
 import java.lang.Deprecated;
 import java.lang.Float;
 import java.lang.Integer;
@@ -76,6 +77,14 @@ public class GenerationConfig {
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("stop_sequences")
     private List<String> stopSequences;
+
+    /**
+     * When true, the arguments of a single function call stream out in multiple
+     * `arguments_delta` pieces. Independent of the tool choice mode.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("stream_function_call_arguments")
+    private Boolean streamFunctionCallArguments;
 
     /**
      * Controls the randomness of the output.
@@ -135,6 +144,7 @@ public class GenerationConfig {
             @JsonProperty("seed") @Nullable Integer seed,
             @JsonProperty("speech_config") @Nullable SpeechConfigUnion speechConfig,
             @JsonProperty("stop_sequences") @Nullable List<String> stopSequences,
+            @JsonProperty("stream_function_call_arguments") @Nullable Boolean streamFunctionCallArguments,
             @JsonProperty("temperature") @Nullable Float temperature,
             @JsonProperty("thinking_level") @Nullable ThinkingLevel thinkingLevel,
             @JsonProperty("thinking_summaries") @Nullable ThinkingSummaries thinkingSummaries,
@@ -147,6 +157,7 @@ public class GenerationConfig {
         this.seed = seed;
         this.speechConfig = speechConfig;
         this.stopSequences = stopSequences;
+        this.streamFunctionCallArguments = streamFunctionCallArguments;
         this.temperature = temperature;
         this.thinkingLevel = thinkingLevel;
         this.thinkingSummaries = thinkingSummaries;
@@ -160,7 +171,8 @@ public class GenerationConfig {
         this(null, null, null,
             null, null, null,
             null, null, null,
-            null, null, null);
+            null, null, null,
+            null);
     }
 
     /**
@@ -199,6 +211,14 @@ public class GenerationConfig {
      */
     public Optional<List<String>> stopSequences() {
         return Optional.ofNullable(this.stopSequences);
+    }
+
+    /**
+     * When true, the arguments of a single function call stream out in multiple
+     * `arguments_delta` pieces. Independent of the tool choice mode.
+     */
+    public Optional<Boolean> streamFunctionCallArguments() {
+        return Optional.ofNullable(this.streamFunctionCallArguments);
     }
 
     /**
@@ -304,6 +324,16 @@ public class GenerationConfig {
 
 
     /**
+     * When true, the arguments of a single function call stream out in multiple
+     * `arguments_delta` pieces. Independent of the tool choice mode.
+     */
+    public GenerationConfig withStreamFunctionCallArguments(@Nullable Boolean streamFunctionCallArguments) {
+        this.streamFunctionCallArguments = streamFunctionCallArguments;
+        return this;
+    }
+
+
+    /**
      * Controls the randomness of the output.
      * 
      * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -381,6 +411,7 @@ public class GenerationConfig {
             Utils.enhancedDeepEquals(this.seed, other.seed) &&
             Utils.enhancedDeepEquals(this.speechConfig, other.speechConfig) &&
             Utils.enhancedDeepEquals(this.stopSequences, other.stopSequences) &&
+            Utils.enhancedDeepEquals(this.streamFunctionCallArguments, other.streamFunctionCallArguments) &&
             Utils.enhancedDeepEquals(this.temperature, other.temperature) &&
             Utils.enhancedDeepEquals(this.thinkingLevel, other.thinkingLevel) &&
             Utils.enhancedDeepEquals(this.thinkingSummaries, other.thinkingSummaries) &&
@@ -394,9 +425,10 @@ public class GenerationConfig {
     public int hashCode() {
         return Utils.enhancedHash(
             imageConfig, maxOutputTokens, seed,
-            speechConfig, stopSequences, temperature,
-            thinkingLevel, thinkingSummaries, toolChoice,
-            topP, transcriptionConfig, videoConfig);
+            speechConfig, stopSequences, streamFunctionCallArguments,
+            temperature, thinkingLevel, thinkingSummaries,
+            toolChoice, topP, transcriptionConfig,
+            videoConfig);
     }
     
     @Override
@@ -407,6 +439,7 @@ public class GenerationConfig {
                 "seed", seed,
                 "speechConfig", speechConfig,
                 "stopSequences", stopSequences,
+                "streamFunctionCallArguments", streamFunctionCallArguments,
                 "temperature", temperature,
                 "thinkingLevel", thinkingLevel,
                 "thinkingSummaries", thinkingSummaries,
@@ -429,6 +462,8 @@ public class GenerationConfig {
         private SpeechConfigUnion speechConfig;
 
         private List<String> stopSequences;
+
+        private Boolean streamFunctionCallArguments;
 
         @Deprecated
         private Float temperature;
@@ -494,6 +529,15 @@ public class GenerationConfig {
         }
 
         /**
+         * When true, the arguments of a single function call stream out in multiple
+         * `arguments_delta` pieces. Independent of the tool choice mode.
+         */
+        public Builder streamFunctionCallArguments(@Nullable Boolean streamFunctionCallArguments) {
+            this.streamFunctionCallArguments = streamFunctionCallArguments;
+            return this;
+        }
+
+        /**
          * Controls the randomness of the output.
          * 
          * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -552,9 +596,10 @@ public class GenerationConfig {
         public GenerationConfig build() {
             return new GenerationConfig(
                 imageConfig, maxOutputTokens, seed,
-                speechConfig, stopSequences, temperature,
-                thinkingLevel, thinkingSummaries, toolChoice,
-                topP, transcriptionConfig, videoConfig);
+                speechConfig, stopSequences, streamFunctionCallArguments,
+                temperature, thinkingLevel, thinkingSummaries,
+                toolChoice, topP, transcriptionConfig,
+                videoConfig);
         }
 
     }
