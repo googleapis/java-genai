@@ -1,5 +1,30 @@
 # Changelog
 
+## [2.7.0](https://github.com/googleapis/java-genai/compare/v2.6.0...v2.7.0) (2026-12-02)
+
+
+### Features
+
+* Add `stream_function_call_arguments` to `GenerationConfig` ([4621d29](https://github.com/googleapis/java-genai/commit/4621d29e4bf6f8bce140229c0a7caa4e34175eed))
+* Add `SystemInputStep` to the Interactions API ([8898470](https://github.com/googleapis/java-genai/commit/889847043efa42556a9653f45ea0fded59efae2b))
+* Add `text_normalization` to `SpeechConfig` (Gemini API). ([cd17328](https://github.com/googleapis/java-genai/commit/cd173282e8cd4f18253bfafdad56a2c73e324602))
+* add Agent Templates (`client.agents.templates`) and `agents.update` to the GenAI SDKs ([9d72877](https://github.com/googleapis/java-genai/commit/9d72877dc67e9e164a854ab3573cfa6b80ec52af))
+* add Client.isDefaultApiVersion() to detect unconfigured API version ([5edd2eb](https://github.com/googleapis/java-genai/commit/5edd2eb6c70993201c259f03fd330140552dd5b6))
+* **environments:** expose CreateEnvironmentRequest.env on the gemini platform ([f512a02](https://github.com/googleapis/java-genai/commit/f512a02a414162fc143a416184aa347d04617b9b))
+* support server-side tool invocations on Gemini Enterprise API ([f0889d2](https://github.com/googleapis/java-genai/commit/f0889d2f2c4d75891d126166ba8a2faba7896a70))
+
+
+### Bug Fixes
+
+* preserve Candidate.finishMessage in Gemini Developer API responses ([27ce7ff](https://github.com/googleapis/java-genai/commit/27ce7ff8f702f8b86b897ecdf341b4f90c6ae17a))
+* update GraalVM native-image reflect-config and add Decisions API tests ([54490f7](https://github.com/googleapis/java-genai/commit/54490f71112e9c9b2e61584f1194d8fcd6cc01e4))
+
+
+### Documentation
+
+* describe Interactions API operations in plain words instead of RPC names ([8c6859d](https://github.com/googleapis/java-genai/commit/8c6859d6afe2741549659100aae5f144b9a927ce))
+* update the new brand name ([c8eba8d](https://github.com/googleapis/java-genai/commit/c8eba8d58e3c973f67345c2eb31563b5c5a87f0c))
+
 ## [2.6.0](https://github.com/googleapis/java-genai/compare/v2.5.0...v2.6.0) (2026-11-18)
 
 
