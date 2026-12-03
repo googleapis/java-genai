@@ -32,11 +32,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Usage metadata about the content generation request and response. This message provides a
- * detailed breakdown of token usage and other relevant metrics. This data type is not supported in
- * Gemini API.
- */
+/** Usage metadata about the content generation request and response. */
 @AutoValue
 @JsonDeserialize(builder = GenerateContentResponseUsageMetadata.Builder.class)
 public abstract class GenerateContentResponseUsageMetadata extends JsonSerializable {
@@ -104,6 +100,10 @@ public abstract class GenerateContentResponseUsageMetadata extends JsonSerializa
   /** Output only. The traffic type for this request. */
   @JsonProperty("trafficType")
   public abstract Optional<TrafficType> trafficType();
+
+  /** Output only. Service tier of the request. */
+  @JsonProperty("serviceTier")
+  public abstract Optional<ServiceTier> serviceTier();
 
   /** Instantiates a builder for GenerateContentResponseUsageMetadata. */
   @ExcludeFromGeneratedCoverageReport
@@ -459,6 +459,44 @@ public abstract class GenerateContentResponseUsageMetadata extends JsonSerializa
     @CanIgnoreReturnValue
     public Builder trafficType(String trafficType) {
       return trafficType(new TrafficType(trafficType));
+    }
+
+    /**
+     * Setter for serviceTier.
+     *
+     * <p>serviceTier: Output only. Service tier of the request.
+     */
+    @JsonProperty("serviceTier")
+    public abstract Builder serviceTier(ServiceTier serviceTier);
+
+    @ExcludeFromGeneratedCoverageReport
+    abstract Builder serviceTier(Optional<ServiceTier> serviceTier);
+
+    /** Clears the value of serviceTier field. */
+    @ExcludeFromGeneratedCoverageReport
+    @CanIgnoreReturnValue
+    public Builder clearServiceTier() {
+      return serviceTier(Optional.empty());
+    }
+
+    /**
+     * Setter for serviceTier given a known enum.
+     *
+     * <p>serviceTier: Output only. Service tier of the request.
+     */
+    @CanIgnoreReturnValue
+    public Builder serviceTier(ServiceTier.Known knownType) {
+      return serviceTier(new ServiceTier(knownType));
+    }
+
+    /**
+     * Setter for serviceTier given a string.
+     *
+     * <p>serviceTier: Output only. Service tier of the request.
+     */
+    @CanIgnoreReturnValue
+    public Builder serviceTier(String serviceTier) {
+      return serviceTier(new ServiceTier(serviceTier));
     }
 
     /**
