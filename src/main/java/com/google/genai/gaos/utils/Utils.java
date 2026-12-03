@@ -624,6 +624,10 @@ public final class Utils {
         }
     }
 
+    public static boolean isRequestTimeout(Throwable e) {
+        return e instanceof java.io.InterruptedIOException && !(e instanceof java.net.SocketTimeoutException);
+    }
+
     public static void closeQuietly(InputStream in) {
         try {
             if (in != null) {
@@ -1456,6 +1460,11 @@ public final class Utils {
             return mapper().readValue(
                     Utils.extractByteArrayFromBody(response),
                     typeReference);
+        } catch (java.net.SocketTimeoutException e) {
+            throw GaosApiException.from(
+                    "Error deserializing response body: " + e.getMessage(), response, e);
+        } catch (java.io.InterruptedIOException e) {
+            throw new java.io.UncheckedIOException(e);
         } catch (Exception e) {
             throw GaosApiException.from(
                     "Error deserializing response body: " + e.getMessage(), response, e);

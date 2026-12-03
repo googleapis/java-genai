@@ -28,6 +28,7 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
+import java.time.Duration;
 
 public class ListAgentTemplatesRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
@@ -42,6 +43,11 @@ public class ListAgentTemplatesRequestBuilder {
 
     public ListAgentTemplatesRequestBuilder retryConfig(RetryConfig retryConfig) {
         this.optionsBuilder.retryConfig(retryConfig);
+        return this;
+    }
+
+    public ListAgentTemplatesRequestBuilder timeout(Duration timeout) {
+        this.optionsBuilder.timeout(timeout);
         return this;
     }
 
