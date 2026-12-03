@@ -30,34 +30,19 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 import java.util.concurrent.CompletableFuture;
 
 public class DeleteAgentRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final DeleteAgentRequest.Builder pojoBuilder;
     private DeleteAgentRequest request;
+    private com.google.genai.gaos.models.operations.DeleteAgentRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.DeleteAgentRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public DeleteAgentRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = DeleteAgentRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public DeleteAgentRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public DeleteAgentRequestBuilder id(@Nonnull String id) {
-        this.pojoBuilder.id(id);
-        this._setterCalled = true;
-        return this;
     }
 
     public DeleteAgentRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -65,11 +50,40 @@ public class DeleteAgentRequestBuilder {
         return this;
     }
 
+    public DeleteAgentRequestBuilder request(@Nonnull DeleteAgentRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.DeleteAgentRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private DeleteAgentRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.DeleteAgentRequest)} with {@link com.google.genai.gaos.models.operations.DeleteAgentRequest#builder()} instead.
+     */
+    @Deprecated
+    public DeleteAgentRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.DeleteAgentRequest)} with {@link com.google.genai.gaos.models.operations.DeleteAgentRequest#builder()} instead.
+     */
+    @Deprecated
+    public DeleteAgentRequestBuilder id(@jakarta.annotation.Nonnull String id) {
+        this.request = null;
+        this._compatBuilder.id(id);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public DeleteAgentRequestBuilder header(String name, String value) {

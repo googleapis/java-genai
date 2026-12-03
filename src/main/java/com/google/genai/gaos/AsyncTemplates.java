@@ -21,8 +21,6 @@ package com.google.genai.gaos;
 
 import static com.google.genai.gaos.operations.Operations.AsyncRequestOperation;
 
-import com.google.genai.gaos.models.agents.AgentTemplateCreateParams;
-import com.google.genai.gaos.models.agents.AgentTemplateUpdate;
 import com.google.genai.gaos.models.operations.CreateAgentTemplateRequest;
 import com.google.genai.gaos.models.operations.DeleteAgentTemplateRequest;
 import com.google.genai.gaos.models.operations.GetAgentTemplateRequest;
@@ -48,8 +46,6 @@ import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
-import java.lang.Integer;
-import java.lang.String;
 import java.util.concurrent.CompletableFuture;
 
 
@@ -85,27 +81,21 @@ public class AsyncTemplates {
     /**
      * Lists all AgentTemplates.
      * 
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<ListAgentTemplatesResponse>} - The async response
      */
-    public CompletableFuture<ListAgentTemplatesResponse> listDirect() {
-        return list(
-                null, null, null,
-                null);
+    public CompletableFuture<ListAgentTemplatesResponse> list(@Nonnull ListAgentTemplatesRequest request) {
+        return list(request, null);
     }
 
     /**
      * Lists all AgentTemplates.
      * 
-     * @param apiVersion API version for request routing.
-     * @param pageSize 
-     * @param pageToken 
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<ListAgentTemplatesResponse>} - The async response
      */
-    public CompletableFuture<ListAgentTemplatesResponse> list(
-            @Nullable String apiVersion, @Nullable Integer pageSize,
-            @Nullable String pageToken, @Nullable Options options) {
-        ListAgentTemplatesRequest request = new ListAgentTemplatesRequest(apiVersion, pageSize, pageToken);
+    public CompletableFuture<ListAgentTemplatesResponse> list(@Nonnull ListAgentTemplatesRequest request, @Nullable Options options) {
         AsyncRequestOperation<ListAgentTemplatesRequest, ListAgentTemplatesResponse> operation
               = new ListAgentTemplates.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -127,25 +117,21 @@ public class AsyncTemplates {
     /**
      * Creates a new AgentTemplate.
      * 
-     * @param body Parameters for creating an agent template.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<CreateAgentTemplateResponse>} - The async response
      */
-    public CompletableFuture<CreateAgentTemplateResponse> create(@Nonnull AgentTemplateCreateParams body) {
-        return create(null, body, null);
+    public CompletableFuture<CreateAgentTemplateResponse> create(@Nonnull CreateAgentTemplateRequest request) {
+        return create(request, null);
     }
 
     /**
      * Creates a new AgentTemplate.
      * 
-     * @param apiVersion API version for request routing.
-     * @param body Parameters for creating an agent template.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<CreateAgentTemplateResponse>} - The async response
      */
-    public CompletableFuture<CreateAgentTemplateResponse> create(
-            @Nullable String apiVersion, @Nonnull AgentTemplateCreateParams body,
-            @Nullable Options options) {
-        CreateAgentTemplateRequest request = new CreateAgentTemplateRequest(apiVersion, body);
+    public CompletableFuture<CreateAgentTemplateResponse> create(@Nonnull CreateAgentTemplateRequest request, @Nullable Options options) {
         AsyncRequestOperation<CreateAgentTemplateRequest, CreateAgentTemplateResponse> operation
               = new CreateAgentTemplate.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -167,25 +153,21 @@ public class AsyncTemplates {
     /**
      * Deletes an AgentTemplate and all its versions.
      * 
-     * @param id Required. The name of the agent template to delete.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<DeleteAgentTemplateResponse>} - The async response
      */
-    public CompletableFuture<DeleteAgentTemplateResponse> delete(@Nonnull String id) {
-        return delete(null, id, null);
+    public CompletableFuture<DeleteAgentTemplateResponse> delete(@Nonnull DeleteAgentTemplateRequest request) {
+        return delete(request, null);
     }
 
     /**
      * Deletes an AgentTemplate and all its versions.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The name of the agent template to delete.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<DeleteAgentTemplateResponse>} - The async response
      */
-    public CompletableFuture<DeleteAgentTemplateResponse> delete(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        DeleteAgentTemplateRequest request = new DeleteAgentTemplateRequest(apiVersion, id);
+    public CompletableFuture<DeleteAgentTemplateResponse> delete(@Nonnull DeleteAgentTemplateRequest request, @Nullable Options options) {
         AsyncRequestOperation<DeleteAgentTemplateRequest, DeleteAgentTemplateResponse> operation
               = new DeleteAgentTemplate.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -207,25 +189,21 @@ public class AsyncTemplates {
     /**
      * Gets a specific AgentTemplate.
      * 
-     * @param id Required. The name of the agent template to retrieve.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<GetAgentTemplateResponse>} - The async response
      */
-    public CompletableFuture<GetAgentTemplateResponse> get(@Nonnull String id) {
-        return get(null, id, null);
+    public CompletableFuture<GetAgentTemplateResponse> get(@Nonnull GetAgentTemplateRequest request) {
+        return get(request, null);
     }
 
     /**
      * Gets a specific AgentTemplate.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The name of the agent template to retrieve.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<GetAgentTemplateResponse>} - The async response
      */
-    public CompletableFuture<GetAgentTemplateResponse> get(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        GetAgentTemplateRequest request = new GetAgentTemplateRequest(apiVersion, id);
+    public CompletableFuture<GetAgentTemplateResponse> get(@Nonnull GetAgentTemplateRequest request, @Nullable Options options) {
         AsyncRequestOperation<GetAgentTemplateRequest, GetAgentTemplateResponse> operation
               = new GetAgentTemplate.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -247,33 +225,21 @@ public class AsyncTemplates {
     /**
      * Updates an existing AgentTemplate by creating a new immutable version.
      * 
-     * @param id Required. The name of the agent template to update.
-     * @param body Represents the fields of an AgentTemplate that can be updated.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<UpdateAgentTemplateResponse>} - The async response
      */
-    public CompletableFuture<UpdateAgentTemplateResponse> update(@Nonnull String id, @Nonnull AgentTemplateUpdate body) {
-        return update(
-                null, id, null,
-                body, null);
+    public CompletableFuture<UpdateAgentTemplateResponse> update(@Nonnull UpdateAgentTemplateRequest request) {
+        return update(request, null);
     }
 
     /**
      * Updates an existing AgentTemplate by creating a new immutable version.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The name of the agent template to update.
-     * @param updateMask Optional. The list of fields to update.
-     * @param body Represents the fields of an AgentTemplate that can be updated.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<UpdateAgentTemplateResponse>} - The async response
      */
-    public CompletableFuture<UpdateAgentTemplateResponse> update(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable String updateMask, @Nonnull AgentTemplateUpdate body,
-            @Nullable Options options) {
-        UpdateAgentTemplateRequest request = new UpdateAgentTemplateRequest(
-                apiVersion, id, updateMask,
-                body);
+    public CompletableFuture<UpdateAgentTemplateResponse> update(@Nonnull UpdateAgentTemplateRequest request, @Nullable Options options) {
         AsyncRequestOperation<UpdateAgentTemplateRequest, UpdateAgentTemplateResponse> operation
               = new UpdateAgentTemplate.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),

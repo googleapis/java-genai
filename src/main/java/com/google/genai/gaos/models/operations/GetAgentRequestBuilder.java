@@ -28,33 +28,18 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 
 public class GetAgentRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final GetAgentRequest.Builder pojoBuilder;
     private GetAgentRequest request;
+    private com.google.genai.gaos.models.operations.GetAgentRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.GetAgentRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public GetAgentRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = GetAgentRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public GetAgentRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public GetAgentRequestBuilder id(@Nonnull String id) {
-        this.pojoBuilder.id(id);
-        this._setterCalled = true;
-        return this;
     }
 
     public GetAgentRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -62,11 +47,40 @@ public class GetAgentRequestBuilder {
         return this;
     }
 
+    public GetAgentRequestBuilder request(@Nonnull GetAgentRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.GetAgentRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private GetAgentRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.GetAgentRequest)} with {@link com.google.genai.gaos.models.operations.GetAgentRequest#builder()} instead.
+     */
+    @Deprecated
+    public GetAgentRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.GetAgentRequest)} with {@link com.google.genai.gaos.models.operations.GetAgentRequest#builder()} instead.
+     */
+    @Deprecated
+    public GetAgentRequestBuilder id(@jakarta.annotation.Nonnull String id) {
+        this.request = null;
+        this._compatBuilder.id(id);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public GetAgentRequestBuilder header(String name, String value) {

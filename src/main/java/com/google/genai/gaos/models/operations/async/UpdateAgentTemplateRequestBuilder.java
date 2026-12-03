@@ -22,7 +22,6 @@ package com.google.genai.gaos.models.operations.async;
 import static com.google.genai.gaos.operations.Operations.AsyncRequestOperation;
 
 import com.google.genai.gaos.SDKConfiguration;
-import com.google.genai.gaos.models.agents.AgentTemplateUpdate;
 import com.google.genai.gaos.models.operations.UpdateAgentTemplateRequest;
 import com.google.genai.gaos.operations.Operations;
 import com.google.genai.gaos.operations.UpdateAgentTemplate;
@@ -31,46 +30,17 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 import java.util.concurrent.CompletableFuture;
 
 public class UpdateAgentTemplateRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final UpdateAgentTemplateRequest.Builder pojoBuilder;
     private UpdateAgentTemplateRequest request;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public UpdateAgentTemplateRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = UpdateAgentTemplateRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public UpdateAgentTemplateRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public UpdateAgentTemplateRequestBuilder id(@Nonnull String id) {
-        this.pojoBuilder.id(id);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public UpdateAgentTemplateRequestBuilder updateMask(@Nullable String updateMask) {
-        this.pojoBuilder.updateMask(updateMask);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public UpdateAgentTemplateRequestBuilder body(@Nonnull AgentTemplateUpdate body) {
-        this.pojoBuilder.body(body);
-        this._setterCalled = true;
-        return this;
     }
 
     public UpdateAgentTemplateRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -78,10 +48,12 @@ public class UpdateAgentTemplateRequestBuilder {
         return this;
     }
 
+    public UpdateAgentTemplateRequestBuilder request(@Nonnull UpdateAgentTemplateRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        return this;
+    }
+
     private UpdateAgentTemplateRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
-        }
         return this.request;
     }
     

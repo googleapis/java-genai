@@ -21,8 +21,6 @@ package com.google.genai.gaos;
 
 import static com.google.genai.gaos.operations.Operations.RequestOperation;
 
-import com.google.genai.gaos.models.agents.AgentTemplateCreateParams;
-import com.google.genai.gaos.models.agents.AgentTemplateUpdate;
 import com.google.genai.gaos.models.operations.CreateAgentTemplateRequest;
 import com.google.genai.gaos.models.operations.CreateAgentTemplateRequestBuilder;
 import com.google.genai.gaos.models.operations.CreateAgentTemplateResponse;
@@ -47,8 +45,6 @@ import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
-import java.lang.Integer;
-import java.lang.String;
 
 
 public class Templates {
@@ -82,28 +78,23 @@ public class Templates {
     /**
      * Lists all AgentTemplates.
      * 
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public ListAgentTemplatesResponse listDirect() {
-        return list(null, null, null,
-            null);
+    public ListAgentTemplatesResponse list(@Nonnull ListAgentTemplatesRequest request) {
+        return list(request, null);
     }
 
     /**
      * Lists all AgentTemplates.
      * 
-     * @param apiVersion API version for request routing.
-     * @param pageSize 
-     * @param pageToken 
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public ListAgentTemplatesResponse list(
-            @Nullable String apiVersion, @Nullable Integer pageSize,
-            @Nullable String pageToken, @Nullable Options options) {
-        ListAgentTemplatesRequest request = new ListAgentTemplatesRequest(apiVersion, pageSize, pageToken);
+    public ListAgentTemplatesResponse list(@Nonnull ListAgentTemplatesRequest request, @Nullable Options options) {
         RequestOperation<ListAgentTemplatesRequest, ListAgentTemplatesResponse> operation
               = new ListAgentTemplates.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -121,27 +112,23 @@ public class Templates {
     /**
      * Creates a new AgentTemplate.
      * 
-     * @param body Parameters for creating an agent template.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CreateAgentTemplateResponse create(@Nonnull AgentTemplateCreateParams body) {
-        return create(null, body, null);
+    public CreateAgentTemplateResponse create(@Nonnull CreateAgentTemplateRequest request) {
+        return create(request, null);
     }
 
     /**
      * Creates a new AgentTemplate.
      * 
-     * @param apiVersion API version for request routing.
-     * @param body Parameters for creating an agent template.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CreateAgentTemplateResponse create(
-            @Nullable String apiVersion, @Nonnull AgentTemplateCreateParams body,
-            @Nullable Options options) {
-        CreateAgentTemplateRequest request = new CreateAgentTemplateRequest(apiVersion, body);
+    public CreateAgentTemplateResponse create(@Nonnull CreateAgentTemplateRequest request, @Nullable Options options) {
         RequestOperation<CreateAgentTemplateRequest, CreateAgentTemplateResponse> operation
               = new CreateAgentTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -159,27 +146,23 @@ public class Templates {
     /**
      * Deletes an AgentTemplate and all its versions.
      * 
-     * @param id Required. The name of the agent template to delete.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public DeleteAgentTemplateResponse delete(@Nonnull String id) {
-        return delete(null, id, null);
+    public DeleteAgentTemplateResponse delete(@Nonnull DeleteAgentTemplateRequest request) {
+        return delete(request, null);
     }
 
     /**
      * Deletes an AgentTemplate and all its versions.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The name of the agent template to delete.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public DeleteAgentTemplateResponse delete(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        DeleteAgentTemplateRequest request = new DeleteAgentTemplateRequest(apiVersion, id);
+    public DeleteAgentTemplateResponse delete(@Nonnull DeleteAgentTemplateRequest request, @Nullable Options options) {
         RequestOperation<DeleteAgentTemplateRequest, DeleteAgentTemplateResponse> operation
               = new DeleteAgentTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -197,27 +180,23 @@ public class Templates {
     /**
      * Gets a specific AgentTemplate.
      * 
-     * @param id Required. The name of the agent template to retrieve.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public GetAgentTemplateResponse get(@Nonnull String id) {
-        return get(null, id, null);
+    public GetAgentTemplateResponse get(@Nonnull GetAgentTemplateRequest request) {
+        return get(request, null);
     }
 
     /**
      * Gets a specific AgentTemplate.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The name of the agent template to retrieve.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public GetAgentTemplateResponse get(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        GetAgentTemplateRequest request = new GetAgentTemplateRequest(apiVersion, id);
+    public GetAgentTemplateResponse get(@Nonnull GetAgentTemplateRequest request, @Nullable Options options) {
         RequestOperation<GetAgentTemplateRequest, GetAgentTemplateResponse> operation
               = new GetAgentTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -235,34 +214,23 @@ public class Templates {
     /**
      * Updates an existing AgentTemplate by creating a new immutable version.
      * 
-     * @param id Required. The name of the agent template to update.
-     * @param body Represents the fields of an AgentTemplate that can be updated.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public UpdateAgentTemplateResponse update(@Nonnull String id, @Nonnull AgentTemplateUpdate body) {
-        return update(null, id, null,
-            body, null);
+    public UpdateAgentTemplateResponse update(@Nonnull UpdateAgentTemplateRequest request) {
+        return update(request, null);
     }
 
     /**
      * Updates an existing AgentTemplate by creating a new immutable version.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The name of the agent template to update.
-     * @param updateMask Optional. The list of fields to update.
-     * @param body Represents the fields of an AgentTemplate that can be updated.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public UpdateAgentTemplateResponse update(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable String updateMask, @Nonnull AgentTemplateUpdate body,
-            @Nullable Options options) {
-        UpdateAgentTemplateRequest request = new UpdateAgentTemplateRequest(
-                apiVersion, id, updateMask,
-                body);
+    public UpdateAgentTemplateResponse update(@Nonnull UpdateAgentTemplateRequest request, @Nullable Options options) {
         RequestOperation<UpdateAgentTemplateRequest, UpdateAgentTemplateResponse> operation
               = new UpdateAgentTemplate.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));

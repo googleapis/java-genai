@@ -30,34 +30,19 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 import java.util.concurrent.CompletableFuture;
 
 public class CreateEnvironmentRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final CreateEnvironmentRequest.Builder pojoBuilder;
     private CreateEnvironmentRequest request;
+    private com.google.genai.gaos.models.operations.CreateEnvironmentRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.CreateEnvironmentRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public CreateEnvironmentRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = CreateEnvironmentRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public CreateEnvironmentRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public CreateEnvironmentRequestBuilder body(@Nonnull com.google.genai.gaos.models.environments.CreateEnvironmentRequest body) {
-        this.pojoBuilder.body(body);
-        this._setterCalled = true;
-        return this;
     }
 
     public CreateEnvironmentRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -65,11 +50,40 @@ public class CreateEnvironmentRequestBuilder {
         return this;
     }
 
+    public CreateEnvironmentRequestBuilder request(@Nonnull CreateEnvironmentRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.CreateEnvironmentRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private CreateEnvironmentRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.CreateEnvironmentRequest)} with {@link com.google.genai.gaos.models.operations.CreateEnvironmentRequest#builder()} instead.
+     */
+    @Deprecated
+    public CreateEnvironmentRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.CreateEnvironmentRequest)} with {@link com.google.genai.gaos.models.operations.CreateEnvironmentRequest#builder()} instead.
+     */
+    @Deprecated
+    public CreateEnvironmentRequestBuilder body(@jakarta.annotation.Nonnull com.google.genai.gaos.models.environments.CreateEnvironmentRequest body) {
+        this.request = null;
+        this._compatBuilder.body(body);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public CreateEnvironmentRequestBuilder header(String name, String value) {

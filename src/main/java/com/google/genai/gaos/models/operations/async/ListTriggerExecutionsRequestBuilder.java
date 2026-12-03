@@ -30,47 +30,19 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.Integer;
-import java.lang.String;
 import java.util.concurrent.CompletableFuture;
 
 public class ListTriggerExecutionsRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final ListTriggerExecutionsRequest.Builder pojoBuilder;
     private ListTriggerExecutionsRequest request;
+    private com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public ListTriggerExecutionsRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = ListTriggerExecutionsRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public ListTriggerExecutionsRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public ListTriggerExecutionsRequestBuilder pageSize(@Nullable Integer pageSize) {
-        this.pojoBuilder.pageSize(pageSize);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public ListTriggerExecutionsRequestBuilder pageToken(@Nullable String pageToken) {
-        this.pojoBuilder.pageToken(pageToken);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public ListTriggerExecutionsRequestBuilder triggerId(@Nonnull String triggerId) {
-        this.pojoBuilder.triggerId(triggerId);
-        this._setterCalled = true;
-        return this;
     }
 
     public ListTriggerExecutionsRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -78,11 +50,62 @@ public class ListTriggerExecutionsRequestBuilder {
         return this;
     }
 
+    public ListTriggerExecutionsRequestBuilder request(@Nonnull ListTriggerExecutionsRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private ListTriggerExecutionsRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest)} with {@link com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest#builder()} instead.
+     */
+    @Deprecated
+    public ListTriggerExecutionsRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest)} with {@link com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest#builder()} instead.
+     */
+    @Deprecated
+    public ListTriggerExecutionsRequestBuilder pageSize(@jakarta.annotation.Nullable Integer pageSize) {
+        this.request = null;
+        this._compatBuilder.pageSize(pageSize);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest)} with {@link com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest#builder()} instead.
+     */
+    @Deprecated
+    public ListTriggerExecutionsRequestBuilder pageToken(@jakarta.annotation.Nullable String pageToken) {
+        this.request = null;
+        this._compatBuilder.pageToken(pageToken);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest)} with {@link com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest#builder()} instead.
+     */
+    @Deprecated
+    public ListTriggerExecutionsRequestBuilder triggerId(@jakarta.annotation.Nonnull String triggerId) {
+        this.request = null;
+        this._compatBuilder.triggerId(triggerId);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public ListTriggerExecutionsRequestBuilder header(String name, String value) {

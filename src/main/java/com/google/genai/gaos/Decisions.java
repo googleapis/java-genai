@@ -21,7 +21,7 @@ package com.google.genai.gaos;
 
 import static com.google.genai.gaos.operations.Operations.RequestOperation;
 
-import com.google.genai.gaos.models.decisions.CreateDecisionRequest;
+import com.google.genai.gaos.models.operations.CreateDecisionRequest;
 import com.google.genai.gaos.models.operations.CreateDecisionRequestBuilder;
 import com.google.genai.gaos.models.operations.CreateDecisionResponse;
 import com.google.genai.gaos.operations.CreateDecision;
@@ -29,7 +29,6 @@ import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
-import java.lang.String;
 
 
 public class Decisions {
@@ -65,37 +64,51 @@ public class Decisions {
      * Evaluates a batch of structured decision questions against a shared
      * context state.
      * 
-     * @param body Request message for `CreateDecision`.
-     *         
-     *         Evaluates one or more structured decision questions (Noul, Choice, or Score)
-     *         against a shared `input`.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CreateDecisionResponse create(@Nonnull CreateDecisionRequest body) {
-        return create(null, body, null);
+    public CreateDecisionResponse create(@Nonnull CreateDecisionRequest request) {
+        return create(request, null);
     }
 
     /**
      * Evaluates a batch of structured decision questions against a shared
      * context state.
      * 
-     * @param apiVersion API version for request routing.
-     * @param body Request message for `CreateDecision`.
-     *         
-     *         Evaluates one or more structured decision questions (Noul, Choice, or Score)
-     *         against a shared `input`.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CreateDecisionResponse create(
-            @Nullable String apiVersion, @Nonnull CreateDecisionRequest body,
-            @Nullable Options options) {
-        com.google.genai.gaos.models.operations.CreateDecisionRequest request = new com.google.genai.gaos.models.operations.CreateDecisionRequest(apiVersion, body);
-        RequestOperation<com.google.genai.gaos.models.operations.CreateDecisionRequest, CreateDecisionResponse> operation
+    public CreateDecisionResponse create(@Nonnull CreateDecisionRequest request, @Nullable Options options) {
+        RequestOperation<CreateDecisionRequest, CreateDecisionResponse> operation
               = new CreateDecision.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
+    // Frozen v0 compatibility overloads.
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateDecisionRequest)} with {@link com.google.genai.gaos.models.operations.CreateDecisionRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.CreateDecisionResponse create(@jakarta.annotation.Nonnull com.google.genai.gaos.models.decisions.CreateDecisionRequest body) {
+        com.google.genai.gaos.models.operations.CreateDecisionRequest _compatRequest = com.google.genai.gaos.models.operations.CreateDecisionRequest.builder()
+                .body(body)
+                .build();
+        return this.create(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateDecisionRequest)} with {@link com.google.genai.gaos.models.operations.CreateDecisionRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.CreateDecisionResponse create(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull com.google.genai.gaos.models.decisions.CreateDecisionRequest body, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.CreateDecisionRequest _compatRequest = com.google.genai.gaos.models.operations.CreateDecisionRequest.builder()
+                .apiVersion(apiVersion)
+                .body(body)
+                .build();
+        return this.create(_compatRequest, options);
+    }
 }

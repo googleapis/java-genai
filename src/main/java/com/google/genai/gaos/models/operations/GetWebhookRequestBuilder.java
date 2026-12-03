@@ -28,33 +28,18 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 
 public class GetWebhookRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final GetWebhookRequest.Builder pojoBuilder;
     private GetWebhookRequest request;
+    private com.google.genai.gaos.models.operations.GetWebhookRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.GetWebhookRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public GetWebhookRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = GetWebhookRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public GetWebhookRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public GetWebhookRequestBuilder id(@Nonnull String id) {
-        this.pojoBuilder.id(id);
-        this._setterCalled = true;
-        return this;
     }
 
     public GetWebhookRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -62,11 +47,40 @@ public class GetWebhookRequestBuilder {
         return this;
     }
 
+    public GetWebhookRequestBuilder request(@Nonnull GetWebhookRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.GetWebhookRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private GetWebhookRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.GetWebhookRequest)} with {@link com.google.genai.gaos.models.operations.GetWebhookRequest#builder()} instead.
+     */
+    @Deprecated
+    public GetWebhookRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.GetWebhookRequest)} with {@link com.google.genai.gaos.models.operations.GetWebhookRequest#builder()} instead.
+     */
+    @Deprecated
+    public GetWebhookRequestBuilder id(@jakarta.annotation.Nonnull String id) {
+        this.request = null;
+        this._compatBuilder.id(id);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public GetWebhookRequestBuilder header(String name, String value) {

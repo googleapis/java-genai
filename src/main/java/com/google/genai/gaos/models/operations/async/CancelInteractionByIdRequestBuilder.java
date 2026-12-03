@@ -30,34 +30,19 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 import java.util.concurrent.CompletableFuture;
 
 public class CancelInteractionByIdRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final CancelInteractionByIdRequest.Builder pojoBuilder;
     private CancelInteractionByIdRequest request;
+    private com.google.genai.gaos.models.operations.CancelInteractionByIdRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.CancelInteractionByIdRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public CancelInteractionByIdRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = CancelInteractionByIdRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public CancelInteractionByIdRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public CancelInteractionByIdRequestBuilder id(@Nonnull String id) {
-        this.pojoBuilder.id(id);
-        this._setterCalled = true;
-        return this;
     }
 
     public CancelInteractionByIdRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -65,11 +50,40 @@ public class CancelInteractionByIdRequestBuilder {
         return this;
     }
 
+    public CancelInteractionByIdRequestBuilder request(@Nonnull CancelInteractionByIdRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.CancelInteractionByIdRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private CancelInteractionByIdRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.CancelInteractionByIdRequest)} with {@link com.google.genai.gaos.models.operations.CancelInteractionByIdRequest#builder()} instead.
+     */
+    @Deprecated
+    public CancelInteractionByIdRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.CancelInteractionByIdRequest)} with {@link com.google.genai.gaos.models.operations.CancelInteractionByIdRequest#builder()} instead.
+     */
+    @Deprecated
+    public CancelInteractionByIdRequestBuilder id(@jakarta.annotation.Nonnull String id) {
+        this.request = null;
+        this._compatBuilder.id(id);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public CancelInteractionByIdRequestBuilder header(String name, String value) {

@@ -21,8 +21,6 @@ package com.google.genai.gaos;
 
 import static com.google.genai.gaos.operations.Operations.AsyncRequestOperation;
 
-import com.google.genai.gaos.models.credentials.CredentialCreateParams;
-import com.google.genai.gaos.models.credentials.CredentialUpdate;
 import com.google.genai.gaos.models.operations.CreateCredentialRequest;
 import com.google.genai.gaos.models.operations.DeleteCredentialRequest;
 import com.google.genai.gaos.models.operations.GetCredentialRequest;
@@ -48,8 +46,6 @@ import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
-import java.lang.Integer;
-import java.lang.String;
 import java.util.concurrent.CompletableFuture;
 
 
@@ -85,27 +81,21 @@ public class AsyncCredentials {
     /**
      * Lists credentials.
      * 
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<ListCredentialsResponse>} - The async response
      */
-    public CompletableFuture<ListCredentialsResponse> listDirect() {
-        return list(
-                null, null, null,
-                null);
+    public CompletableFuture<ListCredentialsResponse> list(@Nonnull ListCredentialsRequest request) {
+        return list(request, null);
     }
 
     /**
      * Lists credentials.
      * 
-     * @param apiVersion API version for request routing.
-     * @param pageSize Optional. Maximum number of credentials to return.
-     * @param pageToken Optional. Pagination token.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<ListCredentialsResponse>} - The async response
      */
-    public CompletableFuture<ListCredentialsResponse> list(
-            @Nullable String apiVersion, @Nullable Integer pageSize,
-            @Nullable String pageToken, @Nullable Options options) {
-        ListCredentialsRequest request = new ListCredentialsRequest(apiVersion, pageSize, pageToken);
+    public CompletableFuture<ListCredentialsResponse> list(@Nonnull ListCredentialsRequest request, @Nullable Options options) {
         AsyncRequestOperation<ListCredentialsRequest, ListCredentialsResponse> operation
               = new ListCredentials.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -127,25 +117,21 @@ public class AsyncCredentials {
     /**
      * Creates a new credential.
      * 
-     * @param body Represents the fields of a Credential provided on creation.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<CreateCredentialResponse>} - The async response
      */
-    public CompletableFuture<CreateCredentialResponse> create(@Nonnull CredentialCreateParams body) {
-        return create(null, body, null);
+    public CompletableFuture<CreateCredentialResponse> create(@Nonnull CreateCredentialRequest request) {
+        return create(request, null);
     }
 
     /**
      * Creates a new credential.
      * 
-     * @param apiVersion API version for request routing.
-     * @param body Represents the fields of a Credential provided on creation.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<CreateCredentialResponse>} - The async response
      */
-    public CompletableFuture<CreateCredentialResponse> create(
-            @Nullable String apiVersion, @Nonnull CredentialCreateParams body,
-            @Nullable Options options) {
-        CreateCredentialRequest request = new CreateCredentialRequest(apiVersion, body);
+    public CompletableFuture<CreateCredentialResponse> create(@Nonnull CreateCredentialRequest request, @Nullable Options options) {
         AsyncRequestOperation<CreateCredentialRequest, CreateCredentialResponse> operation
               = new CreateCredential.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -167,27 +153,21 @@ public class AsyncCredentials {
     /**
      * Deletes a credential.
      * 
-     * @param id Required. Resource ID segment making up resource `name`. It identifies the resource
-     *         within its parent collection as described in https://google.aip.dev/122.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<DeleteCredentialResponse>} - The async response
      */
-    public CompletableFuture<DeleteCredentialResponse> delete(@Nonnull String id) {
-        return delete(null, id, null);
+    public CompletableFuture<DeleteCredentialResponse> delete(@Nonnull DeleteCredentialRequest request) {
+        return delete(request, null);
     }
 
     /**
      * Deletes a credential.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. Resource ID segment making up resource `name`. It identifies the resource
-     *         within its parent collection as described in https://google.aip.dev/122.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<DeleteCredentialResponse>} - The async response
      */
-    public CompletableFuture<DeleteCredentialResponse> delete(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        DeleteCredentialRequest request = new DeleteCredentialRequest(apiVersion, id);
+    public CompletableFuture<DeleteCredentialResponse> delete(@Nonnull DeleteCredentialRequest request, @Nullable Options options) {
         AsyncRequestOperation<DeleteCredentialRequest, DeleteCredentialResponse> operation
               = new DeleteCredential.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -209,27 +189,21 @@ public class AsyncCredentials {
     /**
      * Gets a credential by ID.
      * 
-     * @param id Required. Resource ID segment making up resource `name`. It identifies the resource
-     *         within its parent collection as described in https://google.aip.dev/122.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<GetCredentialResponse>} - The async response
      */
-    public CompletableFuture<GetCredentialResponse> get(@Nonnull String id) {
-        return get(null, id, null);
+    public CompletableFuture<GetCredentialResponse> get(@Nonnull GetCredentialRequest request) {
+        return get(request, null);
     }
 
     /**
      * Gets a credential by ID.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. Resource ID segment making up resource `name`. It identifies the resource
-     *         within its parent collection as described in https://google.aip.dev/122.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<GetCredentialResponse>} - The async response
      */
-    public CompletableFuture<GetCredentialResponse> get(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        GetCredentialRequest request = new GetCredentialRequest(apiVersion, id);
+    public CompletableFuture<GetCredentialResponse> get(@Nonnull GetCredentialRequest request, @Nullable Options options) {
         AsyncRequestOperation<GetCredentialRequest, GetCredentialResponse> operation
               = new GetCredential.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -251,35 +225,21 @@ public class AsyncCredentials {
     /**
      * Updates a credential.
      * 
-     * @param id Required. Resource ID segment making up resource `name`. It identifies the resource
-     *         within its parent collection as described in https://google.aip.dev/122.
-     * @param body Represents the fields of a Credential that can be updated.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<UpdateCredentialResponse>} - The async response
      */
-    public CompletableFuture<UpdateCredentialResponse> update(@Nonnull String id, @Nonnull CredentialUpdate body) {
-        return update(
-                null, id, null,
-                body, null);
+    public CompletableFuture<UpdateCredentialResponse> update(@Nonnull UpdateCredentialRequest request) {
+        return update(request, null);
     }
 
     /**
      * Updates a credential.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. Resource ID segment making up resource `name`. It identifies the resource
-     *         within its parent collection as described in https://google.aip.dev/122.
-     * @param updateMask Optional. The list of fields to update.
-     * @param body Represents the fields of a Credential that can be updated.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<UpdateCredentialResponse>} - The async response
      */
-    public CompletableFuture<UpdateCredentialResponse> update(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable String updateMask, @Nonnull CredentialUpdate body,
-            @Nullable Options options) {
-        UpdateCredentialRequest request = new UpdateCredentialRequest(
-                apiVersion, id, updateMask,
-                body);
+    public CompletableFuture<UpdateCredentialResponse> update(@Nonnull UpdateCredentialRequest request, @Nullable Options options) {
         AsyncRequestOperation<UpdateCredentialRequest, UpdateCredentialResponse> operation
               = new UpdateCredential.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -288,4 +248,123 @@ public class AsyncCredentials {
             operation::handleResponse), operation);
     }
 
+    // Frozen v0 compatibility overloads.
+
+    /**
+     * @deprecated Use {@link #list(com.google.genai.gaos.models.operations.ListCredentialsRequest)} with {@link com.google.genai.gaos.models.operations.ListCredentialsRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.ListCredentialsResponse> listDirect() {
+        com.google.genai.gaos.models.operations.ListCredentialsRequest _compatRequest = com.google.genai.gaos.models.operations.ListCredentialsRequest.builder()
+                .build();
+        return this.list(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #list(com.google.genai.gaos.models.operations.ListCredentialsRequest)} with {@link com.google.genai.gaos.models.operations.ListCredentialsRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.ListCredentialsResponse> list(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.ListCredentialsRequest _compatRequest = com.google.genai.gaos.models.operations.ListCredentialsRequest.builder()
+                .apiVersion(apiVersion)
+                .pageSize(pageSize)
+                .pageToken(pageToken)
+                .build();
+        return this.list(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateCredentialRequest)} with {@link com.google.genai.gaos.models.operations.CreateCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.CreateCredentialResponse> create(@jakarta.annotation.Nonnull com.google.genai.gaos.models.credentials.CredentialCreateParams body) {
+        com.google.genai.gaos.models.operations.CreateCredentialRequest _compatRequest = com.google.genai.gaos.models.operations.CreateCredentialRequest.builder()
+                .body(body)
+                .build();
+        return this.create(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateCredentialRequest)} with {@link com.google.genai.gaos.models.operations.CreateCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.CreateCredentialResponse> create(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull com.google.genai.gaos.models.credentials.CredentialCreateParams body, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.CreateCredentialRequest _compatRequest = com.google.genai.gaos.models.operations.CreateCredentialRequest.builder()
+                .apiVersion(apiVersion)
+                .body(body)
+                .build();
+        return this.create(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #delete(com.google.genai.gaos.models.operations.DeleteCredentialRequest)} with {@link com.google.genai.gaos.models.operations.DeleteCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.DeleteCredentialResponse> delete(@jakarta.annotation.Nonnull String id) {
+        com.google.genai.gaos.models.operations.DeleteCredentialRequest _compatRequest = com.google.genai.gaos.models.operations.DeleteCredentialRequest.builder()
+                .id(id)
+                .build();
+        return this.delete(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #delete(com.google.genai.gaos.models.operations.DeleteCredentialRequest)} with {@link com.google.genai.gaos.models.operations.DeleteCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.DeleteCredentialResponse> delete(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.DeleteCredentialRequest _compatRequest = com.google.genai.gaos.models.operations.DeleteCredentialRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .build();
+        return this.delete(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #get(com.google.genai.gaos.models.operations.GetCredentialRequest)} with {@link com.google.genai.gaos.models.operations.GetCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.GetCredentialResponse> get(@jakarta.annotation.Nonnull String id) {
+        com.google.genai.gaos.models.operations.GetCredentialRequest _compatRequest = com.google.genai.gaos.models.operations.GetCredentialRequest.builder()
+                .id(id)
+                .build();
+        return this.get(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #get(com.google.genai.gaos.models.operations.GetCredentialRequest)} with {@link com.google.genai.gaos.models.operations.GetCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.GetCredentialResponse> get(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.GetCredentialRequest _compatRequest = com.google.genai.gaos.models.operations.GetCredentialRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .build();
+        return this.get(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #update(com.google.genai.gaos.models.operations.UpdateCredentialRequest)} with {@link com.google.genai.gaos.models.operations.UpdateCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.UpdateCredentialResponse> update(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull com.google.genai.gaos.models.credentials.CredentialUpdate body) {
+        com.google.genai.gaos.models.operations.UpdateCredentialRequest _compatRequest = com.google.genai.gaos.models.operations.UpdateCredentialRequest.builder()
+                .id(id)
+                .body(body)
+                .build();
+        return this.update(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #update(com.google.genai.gaos.models.operations.UpdateCredentialRequest)} with {@link com.google.genai.gaos.models.operations.UpdateCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.UpdateCredentialResponse> update(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable String updateMask, @jakarta.annotation.Nonnull com.google.genai.gaos.models.credentials.CredentialUpdate body, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.UpdateCredentialRequest _compatRequest = com.google.genai.gaos.models.operations.UpdateCredentialRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .updateMask(updateMask)
+                .body(body)
+                .build();
+        return this.update(_compatRequest, options);
+    }
 }

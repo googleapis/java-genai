@@ -28,33 +28,16 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 
 public class GetAgentTemplateRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final GetAgentTemplateRequest.Builder pojoBuilder;
     private GetAgentTemplateRequest request;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public GetAgentTemplateRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = GetAgentTemplateRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public GetAgentTemplateRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public GetAgentTemplateRequestBuilder id(@Nonnull String id) {
-        this.pojoBuilder.id(id);
-        this._setterCalled = true;
-        return this;
     }
 
     public GetAgentTemplateRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -62,10 +45,12 @@ public class GetAgentTemplateRequestBuilder {
         return this;
     }
 
+    public GetAgentTemplateRequestBuilder request(@Nonnull GetAgentTemplateRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        return this;
+    }
+
     private GetAgentTemplateRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
-        }
         return this.request;
     }
     

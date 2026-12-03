@@ -42,8 +42,6 @@ import com.google.genai.gaos.models.operations.RunTriggerResponse;
 import com.google.genai.gaos.models.operations.UpdateTriggerRequest;
 import com.google.genai.gaos.models.operations.UpdateTriggerRequestBuilder;
 import com.google.genai.gaos.models.operations.UpdateTriggerResponse;
-import com.google.genai.gaos.models.triggers.TriggerCreateParams;
-import com.google.genai.gaos.models.triggers.TriggerUpdate;
 import com.google.genai.gaos.operations.CreateTrigger;
 import com.google.genai.gaos.operations.DeleteTrigger;
 import com.google.genai.gaos.operations.GetTrigger;
@@ -55,8 +53,6 @@ import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
-import java.lang.Integer;
-import java.lang.String;
 
 
 public class Triggers {
@@ -90,32 +86,23 @@ public class Triggers {
     /**
      * Lists triggers for a project.
      * 
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public ListTriggersResponse listDirect() {
-        return list(null, null, null,
-            null, null);
+    public ListTriggersResponse list(@Nonnull ListTriggersRequest request) {
+        return list(request, null);
     }
 
     /**
      * Lists triggers for a project.
      * 
-     * @param apiVersion API version for request routing.
-     * @param filter Optional. Filter expression (e.g., by state).
-     * @param pageSize Optional. The maximum number of triggers to return per page.
-     * @param pageToken Optional. A page token from a previous call to list triggers.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public ListTriggersResponse list(
-            @Nullable String apiVersion, @Nullable String filter,
-            @Nullable Integer pageSize, @Nullable String pageToken,
-            @Nullable Options options) {
-        ListTriggersRequest request = new ListTriggersRequest(
-                apiVersion, filter, pageSize,
-                pageToken);
+    public ListTriggersResponse list(@Nonnull ListTriggersRequest request, @Nullable Options options) {
         RequestOperation<ListTriggersRequest, ListTriggersResponse> operation
               = new ListTriggers.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -135,28 +122,24 @@ public class Triggers {
      * Creates a new trigger that will invoke the specified agent on the given
      * cron schedule.
      * 
-     * @param body Parameters for creating a trigger.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CreateTriggerResponse create(@Nonnull TriggerCreateParams body) {
-        return create(null, body, null);
+    public CreateTriggerResponse create(@Nonnull CreateTriggerRequest request) {
+        return create(request, null);
     }
 
     /**
      * Creates a new trigger that will invoke the specified agent on the given
      * cron schedule.
      * 
-     * @param apiVersion API version for request routing.
-     * @param body Parameters for creating a trigger.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CreateTriggerResponse create(
-            @Nullable String apiVersion, @Nonnull TriggerCreateParams body,
-            @Nullable Options options) {
-        CreateTriggerRequest request = new CreateTriggerRequest(apiVersion, body);
+    public CreateTriggerResponse create(@Nonnull CreateTriggerRequest request, @Nullable Options options) {
         RequestOperation<CreateTriggerRequest, CreateTriggerResponse> operation
               = new CreateTrigger.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -174,27 +157,23 @@ public class Triggers {
     /**
      * Deletes a trigger.
      * 
-     * @param id Required. Resource name of the trigger.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public DeleteTriggerResponse delete(@Nonnull String id) {
-        return delete(null, id, null);
+    public DeleteTriggerResponse delete(@Nonnull DeleteTriggerRequest request) {
+        return delete(request, null);
     }
 
     /**
      * Deletes a trigger.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. Resource name of the trigger.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public DeleteTriggerResponse delete(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        DeleteTriggerRequest request = new DeleteTriggerRequest(apiVersion, id);
+    public DeleteTriggerResponse delete(@Nonnull DeleteTriggerRequest request, @Nullable Options options) {
         RequestOperation<DeleteTriggerRequest, DeleteTriggerResponse> operation
               = new DeleteTrigger.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -212,27 +191,23 @@ public class Triggers {
     /**
      * Gets details of a single trigger.
      * 
-     * @param id Required. Resource name of the trigger.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public GetTriggerResponse get(@Nonnull String id) {
-        return get(null, id, null);
+    public GetTriggerResponse get(@Nonnull GetTriggerRequest request) {
+        return get(request, null);
     }
 
     /**
      * Gets details of a single trigger.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. Resource name of the trigger.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public GetTriggerResponse get(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        GetTriggerRequest request = new GetTriggerRequest(apiVersion, id);
+    public GetTriggerResponse get(@Nonnull GetTriggerRequest request, @Nullable Options options) {
         RequestOperation<GetTriggerRequest, GetTriggerResponse> operation
               = new GetTrigger.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -250,30 +225,23 @@ public class Triggers {
     /**
      * Updates a trigger.
      * 
-     * @param id Required. Resource name of the trigger.
-     * @param body Represents the fields of a Trigger that can be updated.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public UpdateTriggerResponse update(@Nonnull String id, @Nonnull TriggerUpdate body) {
-        return update(null, id, body,
-            null);
+    public UpdateTriggerResponse update(@Nonnull UpdateTriggerRequest request) {
+        return update(request, null);
     }
 
     /**
      * Updates a trigger.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. Resource name of the trigger.
-     * @param body Represents the fields of a Trigger that can be updated.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public UpdateTriggerResponse update(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nonnull TriggerUpdate body, @Nullable Options options) {
-        UpdateTriggerRequest request = new UpdateTriggerRequest(apiVersion, id, body);
+    public UpdateTriggerResponse update(@Nonnull UpdateTriggerRequest request, @Nullable Options options) {
         RequestOperation<UpdateTriggerRequest, UpdateTriggerResponse> operation
               = new UpdateTrigger.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -291,33 +259,23 @@ public class Triggers {
     /**
      * Lists executions for a trigger.
      * 
-     * @param triggerId Required. The trigger ID to list executions from.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public ListTriggerExecutionsResponse listExecutions(@Nonnull String triggerId) {
-        return listExecutions(null, null, null,
-            triggerId, null);
+    public ListTriggerExecutionsResponse listExecutions(@Nonnull ListTriggerExecutionsRequest request) {
+        return listExecutions(request, null);
     }
 
     /**
      * Lists executions for a trigger.
      * 
-     * @param apiVersion API version for request routing.
-     * @param pageSize The maximum number of executions to return per page.
-     * @param pageToken A page token from a previous call to list trigger executions.
-     * @param triggerId Required. The trigger ID to list executions from.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public ListTriggerExecutionsResponse listExecutions(
-            @Nullable String apiVersion, @Nullable Integer pageSize,
-            @Nullable String pageToken, @Nonnull String triggerId,
-            @Nullable Options options) {
-        ListTriggerExecutionsRequest request = new ListTriggerExecutionsRequest(
-                apiVersion, pageSize, pageToken,
-                triggerId);
+    public ListTriggerExecutionsResponse listExecutions(@Nonnull ListTriggerExecutionsRequest request, @Nullable Options options) {
         RequestOperation<ListTriggerExecutionsRequest, ListTriggerExecutionsResponse> operation
               = new ListTriggerExecutions.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -335,30 +293,193 @@ public class Triggers {
     /**
      * Runs a trigger immediately.
      * 
-     * @param triggerId Required. Resource name of the trigger.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public RunTriggerResponse run(@Nonnull String triggerId) {
-        return run(null, triggerId, null);
+    public RunTriggerResponse run(@Nonnull RunTriggerRequest request) {
+        return run(request, null);
     }
 
     /**
      * Runs a trigger immediately.
      * 
-     * @param apiVersion API version for request routing.
-     * @param triggerId Required. Resource name of the trigger.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public RunTriggerResponse run(
-            @Nullable String apiVersion, @Nonnull String triggerId,
-            @Nullable Options options) {
-        RunTriggerRequest request = new RunTriggerRequest(apiVersion, triggerId);
+    public RunTriggerResponse run(@Nonnull RunTriggerRequest request, @Nullable Options options) {
         RequestOperation<RunTriggerRequest, RunTriggerResponse> operation
               = new RunTrigger.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
+    // Frozen v0 compatibility overloads.
+
+    /**
+     * @deprecated Use {@link #list(com.google.genai.gaos.models.operations.ListTriggersRequest)} with {@link com.google.genai.gaos.models.operations.ListTriggersRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.ListTriggersResponse listDirect() {
+        com.google.genai.gaos.models.operations.ListTriggersRequest _compatRequest = com.google.genai.gaos.models.operations.ListTriggersRequest.builder()
+                .build();
+        return this.list(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #list(com.google.genai.gaos.models.operations.ListTriggersRequest)} with {@link com.google.genai.gaos.models.operations.ListTriggersRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.ListTriggersResponse list(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nullable String filter, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.ListTriggersRequest _compatRequest = com.google.genai.gaos.models.operations.ListTriggersRequest.builder()
+                .apiVersion(apiVersion)
+                .filter(filter)
+                .pageSize(pageSize)
+                .pageToken(pageToken)
+                .build();
+        return this.list(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateTriggerRequest)} with {@link com.google.genai.gaos.models.operations.CreateTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.CreateTriggerResponse create(@jakarta.annotation.Nonnull com.google.genai.gaos.models.triggers.TriggerCreateParams body) {
+        com.google.genai.gaos.models.operations.CreateTriggerRequest _compatRequest = com.google.genai.gaos.models.operations.CreateTriggerRequest.builder()
+                .body(body)
+                .build();
+        return this.create(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateTriggerRequest)} with {@link com.google.genai.gaos.models.operations.CreateTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.CreateTriggerResponse create(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull com.google.genai.gaos.models.triggers.TriggerCreateParams body, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.CreateTriggerRequest _compatRequest = com.google.genai.gaos.models.operations.CreateTriggerRequest.builder()
+                .apiVersion(apiVersion)
+                .body(body)
+                .build();
+        return this.create(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #delete(com.google.genai.gaos.models.operations.DeleteTriggerRequest)} with {@link com.google.genai.gaos.models.operations.DeleteTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.DeleteTriggerResponse delete(@jakarta.annotation.Nonnull String id) {
+        com.google.genai.gaos.models.operations.DeleteTriggerRequest _compatRequest = com.google.genai.gaos.models.operations.DeleteTriggerRequest.builder()
+                .id(id)
+                .build();
+        return this.delete(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #delete(com.google.genai.gaos.models.operations.DeleteTriggerRequest)} with {@link com.google.genai.gaos.models.operations.DeleteTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.DeleteTriggerResponse delete(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.DeleteTriggerRequest _compatRequest = com.google.genai.gaos.models.operations.DeleteTriggerRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .build();
+        return this.delete(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #get(com.google.genai.gaos.models.operations.GetTriggerRequest)} with {@link com.google.genai.gaos.models.operations.GetTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.GetTriggerResponse get(@jakarta.annotation.Nonnull String id) {
+        com.google.genai.gaos.models.operations.GetTriggerRequest _compatRequest = com.google.genai.gaos.models.operations.GetTriggerRequest.builder()
+                .id(id)
+                .build();
+        return this.get(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #get(com.google.genai.gaos.models.operations.GetTriggerRequest)} with {@link com.google.genai.gaos.models.operations.GetTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.GetTriggerResponse get(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.GetTriggerRequest _compatRequest = com.google.genai.gaos.models.operations.GetTriggerRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .build();
+        return this.get(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #update(com.google.genai.gaos.models.operations.UpdateTriggerRequest)} with {@link com.google.genai.gaos.models.operations.UpdateTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.UpdateTriggerResponse update(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull com.google.genai.gaos.models.triggers.TriggerUpdate body) {
+        com.google.genai.gaos.models.operations.UpdateTriggerRequest _compatRequest = com.google.genai.gaos.models.operations.UpdateTriggerRequest.builder()
+                .id(id)
+                .body(body)
+                .build();
+        return this.update(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #update(com.google.genai.gaos.models.operations.UpdateTriggerRequest)} with {@link com.google.genai.gaos.models.operations.UpdateTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.UpdateTriggerResponse update(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull com.google.genai.gaos.models.triggers.TriggerUpdate body, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.UpdateTriggerRequest _compatRequest = com.google.genai.gaos.models.operations.UpdateTriggerRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .body(body)
+                .build();
+        return this.update(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #listExecutions(com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest)} with {@link com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.ListTriggerExecutionsResponse listExecutions(@jakarta.annotation.Nonnull String triggerId) {
+        com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest _compatRequest = com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest.builder()
+                .triggerId(triggerId)
+                .build();
+        return this.listExecutions(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #listExecutions(com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest)} with {@link com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.ListTriggerExecutionsResponse listExecutions(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, @jakarta.annotation.Nonnull String triggerId, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest _compatRequest = com.google.genai.gaos.models.operations.ListTriggerExecutionsRequest.builder()
+                .apiVersion(apiVersion)
+                .pageSize(pageSize)
+                .pageToken(pageToken)
+                .triggerId(triggerId)
+                .build();
+        return this.listExecutions(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #run(com.google.genai.gaos.models.operations.RunTriggerRequest)} with {@link com.google.genai.gaos.models.operations.RunTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.RunTriggerResponse run(@jakarta.annotation.Nonnull String triggerId) {
+        com.google.genai.gaos.models.operations.RunTriggerRequest _compatRequest = com.google.genai.gaos.models.operations.RunTriggerRequest.builder()
+                .triggerId(triggerId)
+                .build();
+        return this.run(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #run(com.google.genai.gaos.models.operations.RunTriggerRequest)} with {@link com.google.genai.gaos.models.operations.RunTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.RunTriggerResponse run(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String triggerId, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.RunTriggerRequest _compatRequest = com.google.genai.gaos.models.operations.RunTriggerRequest.builder()
+                .apiVersion(apiVersion)
+                .triggerId(triggerId)
+                .build();
+        return this.run(_compatRequest, options);
+    }
 }

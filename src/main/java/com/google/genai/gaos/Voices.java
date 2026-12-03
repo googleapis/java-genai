@@ -21,6 +21,7 @@ package com.google.genai.gaos;
 
 import static com.google.genai.gaos.operations.Operations.RequestOperation;
 
+import com.google.genai.gaos.models.operations.CreateVoiceRequest;
 import com.google.genai.gaos.models.operations.CreateVoiceRequestBuilder;
 import com.google.genai.gaos.models.operations.CreateVoiceResponse;
 import com.google.genai.gaos.models.operations.DeleteVoiceRequest;
@@ -32,7 +33,6 @@ import com.google.genai.gaos.models.operations.GetVoiceResponse;
 import com.google.genai.gaos.models.operations.ListVoicesRequest;
 import com.google.genai.gaos.models.operations.ListVoicesRequestBuilder;
 import com.google.genai.gaos.models.operations.ListVoicesResponse;
-import com.google.genai.gaos.models.voices.CreateVoiceRequest;
 import com.google.genai.gaos.operations.CreateVoice;
 import com.google.genai.gaos.operations.DeleteVoice;
 import com.google.genai.gaos.operations.GetVoice;
@@ -41,7 +41,6 @@ import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
-import java.lang.String;
 
 
 public class Voices {
@@ -116,12 +115,12 @@ public class Voices {
      * (`VOICE_TYPE_PROMPTED`) or from reference and consent audio recordings
      * (`VOICE_TYPE_REPLICATED`).
      * 
-     * @param body Request for creating a voice.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CreateVoiceResponse create(@Nonnull CreateVoiceRequest body) {
-        return create(null, body, null);
+    public CreateVoiceResponse create(@Nonnull CreateVoiceRequest request) {
+        return create(request, null);
     }
 
     /**
@@ -129,17 +128,13 @@ public class Voices {
      * (`VOICE_TYPE_PROMPTED`) or from reference and consent audio recordings
      * (`VOICE_TYPE_REPLICATED`).
      * 
-     * @param apiVersion API version for request routing.
-     * @param body Request for creating a voice.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CreateVoiceResponse create(
-            @Nullable String apiVersion, @Nonnull CreateVoiceRequest body,
-            @Nullable Options options) {
-        com.google.genai.gaos.models.operations.CreateVoiceRequest request = new com.google.genai.gaos.models.operations.CreateVoiceRequest(apiVersion, body);
-        RequestOperation<com.google.genai.gaos.models.operations.CreateVoiceRequest, CreateVoiceResponse> operation
+    public CreateVoiceResponse create(@Nonnull CreateVoiceRequest request, @Nullable Options options) {
+        RequestOperation<CreateVoiceRequest, CreateVoiceResponse> operation
               = new CreateVoice.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
@@ -158,30 +153,24 @@ public class Voices {
      * Deletes a custom stored voice (`store = true`) by resource name.
      * Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) cannot be deleted.
      * 
-     * @param id Required. The resource name of the custom stored voice to delete
-     *         (for example, `voices/voice_abc123def456`).
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public DeleteVoiceResponse delete(@Nonnull String id) {
-        return delete(null, id, null);
+    public DeleteVoiceResponse delete(@Nonnull DeleteVoiceRequest request) {
+        return delete(request, null);
     }
 
     /**
      * Deletes a custom stored voice (`store = true`) by resource name.
      * Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) cannot be deleted.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The resource name of the custom stored voice to delete
-     *         (for example, `voices/voice_abc123def456`).
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public DeleteVoiceResponse delete(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        DeleteVoiceRequest request = new DeleteVoiceRequest(apiVersion, id);
+    public DeleteVoiceResponse delete(@Nonnull DeleteVoiceRequest request, @Nullable Options options) {
         RequestOperation<DeleteVoiceRequest, DeleteVoiceResponse> operation
               = new DeleteVoice.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -203,13 +192,12 @@ public class Voices {
      * Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) can't be retrieved this
      * way; list voices instead.
      * 
-     * @param id Required. The resource name of the custom stored voice to retrieve
-     *         (for example, `voices/voice_abc123def456`).
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public GetVoiceResponse get(@Nonnull String id) {
-        return get(null, id, null);
+    public GetVoiceResponse get(@Nonnull GetVoiceRequest request) {
+        return get(request, null);
     }
 
     /**
@@ -217,20 +205,85 @@ public class Voices {
      * Prebuilt catalog voices (`VOICE_TYPE_PREBUILT`) can't be retrieved this
      * way; list voices instead.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The resource name of the custom stored voice to retrieve
-     *         (for example, `voices/voice_abc123def456`).
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public GetVoiceResponse get(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        GetVoiceRequest request = new GetVoiceRequest(apiVersion, id);
+    public GetVoiceResponse get(@Nonnull GetVoiceRequest request, @Nullable Options options) {
         RequestOperation<GetVoiceRequest, GetVoiceResponse> operation
               = new GetVoice.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
+    // Frozen v0 compatibility overloads.
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateVoiceRequest)} with {@link com.google.genai.gaos.models.operations.CreateVoiceRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.CreateVoiceResponse create(@jakarta.annotation.Nonnull com.google.genai.gaos.models.voices.CreateVoiceRequest body) {
+        com.google.genai.gaos.models.operations.CreateVoiceRequest _compatRequest = com.google.genai.gaos.models.operations.CreateVoiceRequest.builder()
+                .body(body)
+                .build();
+        return this.create(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateVoiceRequest)} with {@link com.google.genai.gaos.models.operations.CreateVoiceRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.CreateVoiceResponse create(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull com.google.genai.gaos.models.voices.CreateVoiceRequest body, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.CreateVoiceRequest _compatRequest = com.google.genai.gaos.models.operations.CreateVoiceRequest.builder()
+                .apiVersion(apiVersion)
+                .body(body)
+                .build();
+        return this.create(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #delete(com.google.genai.gaos.models.operations.DeleteVoiceRequest)} with {@link com.google.genai.gaos.models.operations.DeleteVoiceRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.DeleteVoiceResponse delete(@jakarta.annotation.Nonnull String id) {
+        com.google.genai.gaos.models.operations.DeleteVoiceRequest _compatRequest = com.google.genai.gaos.models.operations.DeleteVoiceRequest.builder()
+                .id(id)
+                .build();
+        return this.delete(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #delete(com.google.genai.gaos.models.operations.DeleteVoiceRequest)} with {@link com.google.genai.gaos.models.operations.DeleteVoiceRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.DeleteVoiceResponse delete(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.DeleteVoiceRequest _compatRequest = com.google.genai.gaos.models.operations.DeleteVoiceRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .build();
+        return this.delete(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #get(com.google.genai.gaos.models.operations.GetVoiceRequest)} with {@link com.google.genai.gaos.models.operations.GetVoiceRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.GetVoiceResponse get(@jakarta.annotation.Nonnull String id) {
+        com.google.genai.gaos.models.operations.GetVoiceRequest _compatRequest = com.google.genai.gaos.models.operations.GetVoiceRequest.builder()
+                .id(id)
+                .build();
+        return this.get(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #get(com.google.genai.gaos.models.operations.GetVoiceRequest)} with {@link com.google.genai.gaos.models.operations.GetVoiceRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.GetVoiceResponse get(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.GetVoiceRequest _compatRequest = com.google.genai.gaos.models.operations.GetVoiceRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .build();
+        return this.get(_compatRequest, options);
+    }
 }

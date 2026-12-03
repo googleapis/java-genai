@@ -30,34 +30,17 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 import java.util.concurrent.CompletableFuture;
 
 public class DeleteAgentTemplateRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final DeleteAgentTemplateRequest.Builder pojoBuilder;
     private DeleteAgentTemplateRequest request;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public DeleteAgentTemplateRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = DeleteAgentTemplateRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public DeleteAgentTemplateRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public DeleteAgentTemplateRequestBuilder id(@Nonnull String id) {
-        this.pojoBuilder.id(id);
-        this._setterCalled = true;
-        return this;
     }
 
     public DeleteAgentTemplateRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -65,10 +48,12 @@ public class DeleteAgentTemplateRequestBuilder {
         return this;
     }
 
+    public DeleteAgentTemplateRequestBuilder request(@Nonnull DeleteAgentTemplateRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        return this;
+    }
+
     private DeleteAgentTemplateRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
-        }
         return this.request;
     }
     

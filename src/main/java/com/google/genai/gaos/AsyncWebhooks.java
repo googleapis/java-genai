@@ -25,6 +25,8 @@ import com.google.genai.gaos.models.operations.CreateWebhookRequest;
 import com.google.genai.gaos.models.operations.DeleteWebhookRequest;
 import com.google.genai.gaos.models.operations.GetWebhookRequest;
 import com.google.genai.gaos.models.operations.ListWebhooksRequest;
+import com.google.genai.gaos.models.operations.PingWebhookRequest;
+import com.google.genai.gaos.models.operations.RotateSigningSecretRequest;
 import com.google.genai.gaos.models.operations.UpdateWebhookRequest;
 import com.google.genai.gaos.models.operations.async.CreateWebhookRequestBuilder;
 import com.google.genai.gaos.models.operations.async.CreateWebhookResponse;
@@ -40,10 +42,6 @@ import com.google.genai.gaos.models.operations.async.RotateSigningSecretRequestB
 import com.google.genai.gaos.models.operations.async.RotateSigningSecretResponse;
 import com.google.genai.gaos.models.operations.async.UpdateWebhookRequestBuilder;
 import com.google.genai.gaos.models.operations.async.UpdateWebhookResponse;
-import com.google.genai.gaos.models.webhooks.PingWebhookRequest;
-import com.google.genai.gaos.models.webhooks.RotateSigningSecretRequest;
-import com.google.genai.gaos.models.webhooks.WebhookInput;
-import com.google.genai.gaos.models.webhooks.WebhookUpdate;
 import com.google.genai.gaos.operations.CreateWebhook;
 import com.google.genai.gaos.operations.DeleteWebhook;
 import com.google.genai.gaos.operations.GetWebhook;
@@ -56,8 +54,6 @@ import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
-import java.lang.Integer;
-import java.lang.String;
 import java.util.concurrent.CompletableFuture;
 
 
@@ -93,30 +89,21 @@ public class AsyncWebhooks {
     /**
      * Lists all Webhooks.
      * 
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<ListWebhooksResponse>} - The async response
      */
-    public CompletableFuture<ListWebhooksResponse> listDirect() {
-        return list(
-                null, null, null,
-                null);
+    public CompletableFuture<ListWebhooksResponse> list(@Nonnull ListWebhooksRequest request) {
+        return list(request, null);
     }
 
     /**
      * Lists all Webhooks.
      * 
-     * @param apiVersion API version for request routing.
-     * @param pageSize Optional. The maximum number of webhooks to return. The service may return
-     *         fewer than this value. If unspecified, at most 50 webhooks will be
-     *         returned. The maximum value is 1000.
-     * @param pageToken Optional. A page token, received from a previous call to list webhooks.
-     *         Provide this to retrieve the subsequent page.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<ListWebhooksResponse>} - The async response
      */
-    public CompletableFuture<ListWebhooksResponse> list(
-            @Nullable String apiVersion, @Nullable Integer pageSize,
-            @Nullable String pageToken, @Nullable Options options) {
-        ListWebhooksRequest request = new ListWebhooksRequest(apiVersion, pageSize, pageToken);
+    public CompletableFuture<ListWebhooksResponse> list(@Nonnull ListWebhooksRequest request, @Nullable Options options) {
         AsyncRequestOperation<ListWebhooksRequest, ListWebhooksResponse> operation
               = new ListWebhooks.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -138,25 +125,21 @@ public class AsyncWebhooks {
     /**
      * Creates a new Webhook.
      * 
-     * @param body A Webhook resource.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<CreateWebhookResponse>} - The async response
      */
-    public CompletableFuture<CreateWebhookResponse> create(@Nonnull WebhookInput body) {
-        return create(null, body, null);
+    public CompletableFuture<CreateWebhookResponse> create(@Nonnull CreateWebhookRequest request) {
+        return create(request, null);
     }
 
     /**
      * Creates a new Webhook.
      * 
-     * @param apiVersion API version for request routing.
-     * @param body A Webhook resource.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<CreateWebhookResponse>} - The async response
      */
-    public CompletableFuture<CreateWebhookResponse> create(
-            @Nullable String apiVersion, @Nonnull WebhookInput body,
-            @Nullable Options options) {
-        CreateWebhookRequest request = new CreateWebhookRequest(apiVersion, body);
+    public CompletableFuture<CreateWebhookResponse> create(@Nonnull CreateWebhookRequest request, @Nullable Options options) {
         AsyncRequestOperation<CreateWebhookRequest, CreateWebhookResponse> operation
               = new CreateWebhook.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -178,25 +161,21 @@ public class AsyncWebhooks {
     /**
      * Deletes a Webhook.
      * 
-     * @param id Required. The ID of the webhook to delete.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<DeleteWebhookResponse>} - The async response
      */
-    public CompletableFuture<DeleteWebhookResponse> delete(@Nonnull String id) {
-        return delete(null, id, null);
+    public CompletableFuture<DeleteWebhookResponse> delete(@Nonnull DeleteWebhookRequest request) {
+        return delete(request, null);
     }
 
     /**
      * Deletes a Webhook.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The ID of the webhook to delete.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<DeleteWebhookResponse>} - The async response
      */
-    public CompletableFuture<DeleteWebhookResponse> delete(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        DeleteWebhookRequest request = new DeleteWebhookRequest(apiVersion, id);
+    public CompletableFuture<DeleteWebhookResponse> delete(@Nonnull DeleteWebhookRequest request, @Nullable Options options) {
         AsyncRequestOperation<DeleteWebhookRequest, DeleteWebhookResponse> operation
               = new DeleteWebhook.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -218,25 +197,21 @@ public class AsyncWebhooks {
     /**
      * Gets a specific Webhook.
      * 
-     * @param id Required. The ID of the webhook to retrieve.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<GetWebhookResponse>} - The async response
      */
-    public CompletableFuture<GetWebhookResponse> get(@Nonnull String id) {
-        return get(null, id, null);
+    public CompletableFuture<GetWebhookResponse> get(@Nonnull GetWebhookRequest request) {
+        return get(request, null);
     }
 
     /**
      * Gets a specific Webhook.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The ID of the webhook to retrieve.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<GetWebhookResponse>} - The async response
      */
-    public CompletableFuture<GetWebhookResponse> get(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        GetWebhookRequest request = new GetWebhookRequest(apiVersion, id);
+    public CompletableFuture<GetWebhookResponse> get(@Nonnull GetWebhookRequest request, @Nullable Options options) {
         AsyncRequestOperation<GetWebhookRequest, GetWebhookResponse> operation
               = new GetWebhook.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -258,33 +233,21 @@ public class AsyncWebhooks {
     /**
      * Updates an existing Webhook.
      * 
-     * @param id Required. The ID of the webhook to update.
-     * @param body 
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<UpdateWebhookResponse>} - The async response
      */
-    public CompletableFuture<UpdateWebhookResponse> update(@Nonnull String id, @Nonnull WebhookUpdate body) {
-        return update(
-                null, id, null,
-                body, null);
+    public CompletableFuture<UpdateWebhookResponse> update(@Nonnull UpdateWebhookRequest request) {
+        return update(request, null);
     }
 
     /**
      * Updates an existing Webhook.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The ID of the webhook to update.
-     * @param updateMask Optional list of fields to update.
-     * @param body 
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<UpdateWebhookResponse>} - The async response
      */
-    public CompletableFuture<UpdateWebhookResponse> update(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable String updateMask, @Nonnull WebhookUpdate body,
-            @Nullable Options options) {
-        UpdateWebhookRequest request = new UpdateWebhookRequest(
-                apiVersion, id, updateMask,
-                body);
+    public CompletableFuture<UpdateWebhookResponse> update(@Nonnull UpdateWebhookRequest request, @Nullable Options options) {
         AsyncRequestOperation<UpdateWebhookRequest, UpdateWebhookResponse> operation
               = new UpdateWebhook.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -306,29 +269,22 @@ public class AsyncWebhooks {
     /**
      * Sends a ping event to a Webhook.
      * 
-     * @param id Required. The ID of the webhook to ping.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<PingWebhookResponse>} - The async response
      */
-    public CompletableFuture<PingWebhookResponse> ping(@Nonnull String id) {
-        return ping(
-                null, id, null,
-                null);
+    public CompletableFuture<PingWebhookResponse> ping(@Nonnull PingWebhookRequest request) {
+        return ping(request, null);
     }
 
     /**
      * Sends a ping event to a Webhook.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The ID of the webhook to ping.
-     * @param body Request for pinging a webhook.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<PingWebhookResponse>} - The async response
      */
-    public CompletableFuture<PingWebhookResponse> ping(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable PingWebhookRequest body, @Nullable Options options) {
-        com.google.genai.gaos.models.operations.PingWebhookRequest request = new com.google.genai.gaos.models.operations.PingWebhookRequest(apiVersion, id, body);
-        AsyncRequestOperation<com.google.genai.gaos.models.operations.PingWebhookRequest, PingWebhookResponse> operation
+    public CompletableFuture<PingWebhookResponse> ping(@Nonnull PingWebhookRequest request, @Nullable Options options) {
+        AsyncRequestOperation<PingWebhookRequest, PingWebhookResponse> operation
               = new PingWebhook.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
                                     _headers);
@@ -349,30 +305,22 @@ public class AsyncWebhooks {
     /**
      * Generates a new signing secret for a Webhook.
      * 
-     * @param id Required. The ID of the webhook for which to generate a signing secret.
-     * @param body Request for rotating a webhook's signing secret.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<RotateSigningSecretResponse>} - The async response
      */
-    public CompletableFuture<RotateSigningSecretResponse> rotateSigningSecret(@Nonnull String id, @Nonnull RotateSigningSecretRequest body) {
-        return rotateSigningSecret(
-                null, id, body,
-                null);
+    public CompletableFuture<RotateSigningSecretResponse> rotateSigningSecret(@Nonnull RotateSigningSecretRequest request) {
+        return rotateSigningSecret(request, null);
     }
 
     /**
      * Generates a new signing secret for a Webhook.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The ID of the webhook for which to generate a signing secret.
-     * @param body Request for rotating a webhook's signing secret.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<RotateSigningSecretResponse>} - The async response
      */
-    public CompletableFuture<RotateSigningSecretResponse> rotateSigningSecret(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nonnull RotateSigningSecretRequest body, @Nullable Options options) {
-        com.google.genai.gaos.models.operations.RotateSigningSecretRequest request = new com.google.genai.gaos.models.operations.RotateSigningSecretRequest(apiVersion, id, body);
-        AsyncRequestOperation<com.google.genai.gaos.models.operations.RotateSigningSecretRequest, RotateSigningSecretResponse> operation
+    public CompletableFuture<RotateSigningSecretResponse> rotateSigningSecret(@Nonnull RotateSigningSecretRequest request, @Nullable Options options) {
+        AsyncRequestOperation<RotateSigningSecretRequest, RotateSigningSecretResponse> operation
               = new RotateSigningSecret.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
                                     _headers);
@@ -380,4 +328,172 @@ public class AsyncWebhooks {
             operation::handleResponse), operation);
     }
 
+    // Frozen v0 compatibility overloads.
+
+    /**
+     * @deprecated Use {@link #list(com.google.genai.gaos.models.operations.ListWebhooksRequest)} with {@link com.google.genai.gaos.models.operations.ListWebhooksRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.ListWebhooksResponse> listDirect() {
+        com.google.genai.gaos.models.operations.ListWebhooksRequest _compatRequest = com.google.genai.gaos.models.operations.ListWebhooksRequest.builder()
+                .build();
+        return this.list(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #list(com.google.genai.gaos.models.operations.ListWebhooksRequest)} with {@link com.google.genai.gaos.models.operations.ListWebhooksRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.ListWebhooksResponse> list(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.ListWebhooksRequest _compatRequest = com.google.genai.gaos.models.operations.ListWebhooksRequest.builder()
+                .apiVersion(apiVersion)
+                .pageSize(pageSize)
+                .pageToken(pageToken)
+                .build();
+        return this.list(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateWebhookRequest)} with {@link com.google.genai.gaos.models.operations.CreateWebhookRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.CreateWebhookResponse> create(@jakarta.annotation.Nonnull com.google.genai.gaos.models.webhooks.WebhookInput body) {
+        com.google.genai.gaos.models.operations.CreateWebhookRequest _compatRequest = com.google.genai.gaos.models.operations.CreateWebhookRequest.builder()
+                .body(body)
+                .build();
+        return this.create(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateWebhookRequest)} with {@link com.google.genai.gaos.models.operations.CreateWebhookRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.CreateWebhookResponse> create(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull com.google.genai.gaos.models.webhooks.WebhookInput body, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.CreateWebhookRequest _compatRequest = com.google.genai.gaos.models.operations.CreateWebhookRequest.builder()
+                .apiVersion(apiVersion)
+                .body(body)
+                .build();
+        return this.create(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #delete(com.google.genai.gaos.models.operations.DeleteWebhookRequest)} with {@link com.google.genai.gaos.models.operations.DeleteWebhookRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.DeleteWebhookResponse> delete(@jakarta.annotation.Nonnull String id) {
+        com.google.genai.gaos.models.operations.DeleteWebhookRequest _compatRequest = com.google.genai.gaos.models.operations.DeleteWebhookRequest.builder()
+                .id(id)
+                .build();
+        return this.delete(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #delete(com.google.genai.gaos.models.operations.DeleteWebhookRequest)} with {@link com.google.genai.gaos.models.operations.DeleteWebhookRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.DeleteWebhookResponse> delete(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.DeleteWebhookRequest _compatRequest = com.google.genai.gaos.models.operations.DeleteWebhookRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .build();
+        return this.delete(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #get(com.google.genai.gaos.models.operations.GetWebhookRequest)} with {@link com.google.genai.gaos.models.operations.GetWebhookRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.GetWebhookResponse> get(@jakarta.annotation.Nonnull String id) {
+        com.google.genai.gaos.models.operations.GetWebhookRequest _compatRequest = com.google.genai.gaos.models.operations.GetWebhookRequest.builder()
+                .id(id)
+                .build();
+        return this.get(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #get(com.google.genai.gaos.models.operations.GetWebhookRequest)} with {@link com.google.genai.gaos.models.operations.GetWebhookRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.GetWebhookResponse> get(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.GetWebhookRequest _compatRequest = com.google.genai.gaos.models.operations.GetWebhookRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .build();
+        return this.get(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #update(com.google.genai.gaos.models.operations.UpdateWebhookRequest)} with {@link com.google.genai.gaos.models.operations.UpdateWebhookRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.UpdateWebhookResponse> update(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull com.google.genai.gaos.models.webhooks.WebhookUpdate body) {
+        com.google.genai.gaos.models.operations.UpdateWebhookRequest _compatRequest = com.google.genai.gaos.models.operations.UpdateWebhookRequest.builder()
+                .id(id)
+                .body(body)
+                .build();
+        return this.update(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #update(com.google.genai.gaos.models.operations.UpdateWebhookRequest)} with {@link com.google.genai.gaos.models.operations.UpdateWebhookRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.UpdateWebhookResponse> update(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable String updateMask, @jakarta.annotation.Nonnull com.google.genai.gaos.models.webhooks.WebhookUpdate body, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.UpdateWebhookRequest _compatRequest = com.google.genai.gaos.models.operations.UpdateWebhookRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .updateMask(updateMask)
+                .body(body)
+                .build();
+        return this.update(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #ping(com.google.genai.gaos.models.operations.PingWebhookRequest)} with {@link com.google.genai.gaos.models.operations.PingWebhookRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.PingWebhookResponse> ping(@jakarta.annotation.Nonnull String id) {
+        com.google.genai.gaos.models.operations.PingWebhookRequest _compatRequest = com.google.genai.gaos.models.operations.PingWebhookRequest.builder()
+                .id(id)
+                .build();
+        return this.ping(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #ping(com.google.genai.gaos.models.operations.PingWebhookRequest)} with {@link com.google.genai.gaos.models.operations.PingWebhookRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.PingWebhookResponse> ping(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable com.google.genai.gaos.models.webhooks.PingWebhookRequest body, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.PingWebhookRequest _compatRequest = com.google.genai.gaos.models.operations.PingWebhookRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .body(body)
+                .build();
+        return this.ping(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #rotateSigningSecret(com.google.genai.gaos.models.operations.RotateSigningSecretRequest)} with {@link com.google.genai.gaos.models.operations.RotateSigningSecretRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.RotateSigningSecretResponse> rotateSigningSecret(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull com.google.genai.gaos.models.webhooks.RotateSigningSecretRequest body) {
+        com.google.genai.gaos.models.operations.RotateSigningSecretRequest _compatRequest = com.google.genai.gaos.models.operations.RotateSigningSecretRequest.builder()
+                .id(id)
+                .body(body)
+                .build();
+        return this.rotateSigningSecret(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #rotateSigningSecret(com.google.genai.gaos.models.operations.RotateSigningSecretRequest)} with {@link com.google.genai.gaos.models.operations.RotateSigningSecretRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.RotateSigningSecretResponse> rotateSigningSecret(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull com.google.genai.gaos.models.webhooks.RotateSigningSecretRequest body, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.RotateSigningSecretRequest _compatRequest = com.google.genai.gaos.models.operations.RotateSigningSecretRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .body(body)
+                .build();
+        return this.rotateSigningSecret(_compatRequest, options);
+    }
 }

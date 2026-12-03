@@ -28,33 +28,18 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 
 public class DeleteVoiceRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final DeleteVoiceRequest.Builder pojoBuilder;
     private DeleteVoiceRequest request;
+    private com.google.genai.gaos.models.operations.DeleteVoiceRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.DeleteVoiceRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public DeleteVoiceRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = DeleteVoiceRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public DeleteVoiceRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public DeleteVoiceRequestBuilder id(@Nonnull String id) {
-        this.pojoBuilder.id(id);
-        this._setterCalled = true;
-        return this;
     }
 
     public DeleteVoiceRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -62,11 +47,40 @@ public class DeleteVoiceRequestBuilder {
         return this;
     }
 
+    public DeleteVoiceRequestBuilder request(@Nonnull DeleteVoiceRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.DeleteVoiceRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private DeleteVoiceRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.DeleteVoiceRequest)} with {@link com.google.genai.gaos.models.operations.DeleteVoiceRequest#builder()} instead.
+     */
+    @Deprecated
+    public DeleteVoiceRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.DeleteVoiceRequest)} with {@link com.google.genai.gaos.models.operations.DeleteVoiceRequest#builder()} instead.
+     */
+    @Deprecated
+    public DeleteVoiceRequestBuilder id(@jakarta.annotation.Nonnull String id) {
+        this.request = null;
+        this._compatBuilder.id(id);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public DeleteVoiceRequestBuilder header(String name, String value) {

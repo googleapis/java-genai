@@ -22,46 +22,24 @@ package com.google.genai.gaos.models.operations;
 import static com.google.genai.gaos.operations.Operations.RequestOperation;
 
 import com.google.genai.gaos.SDKConfiguration;
-import com.google.genai.gaos.models.triggers.TriggerUpdate;
 import com.google.genai.gaos.operations.UpdateTrigger;
 import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 
 public class UpdateTriggerRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final UpdateTriggerRequest.Builder pojoBuilder;
     private UpdateTriggerRequest request;
+    private com.google.genai.gaos.models.operations.UpdateTriggerRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.UpdateTriggerRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public UpdateTriggerRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = UpdateTriggerRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public UpdateTriggerRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public UpdateTriggerRequestBuilder id(@Nonnull String id) {
-        this.pojoBuilder.id(id);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public UpdateTriggerRequestBuilder body(@Nonnull TriggerUpdate body) {
-        this.pojoBuilder.body(body);
-        this._setterCalled = true;
-        return this;
     }
 
     public UpdateTriggerRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -69,11 +47,51 @@ public class UpdateTriggerRequestBuilder {
         return this;
     }
 
+    public UpdateTriggerRequestBuilder request(@Nonnull UpdateTriggerRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.UpdateTriggerRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private UpdateTriggerRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.UpdateTriggerRequest)} with {@link com.google.genai.gaos.models.operations.UpdateTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public UpdateTriggerRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.UpdateTriggerRequest)} with {@link com.google.genai.gaos.models.operations.UpdateTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public UpdateTriggerRequestBuilder id(@jakarta.annotation.Nonnull String id) {
+        this.request = null;
+        this._compatBuilder.id(id);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.UpdateTriggerRequest)} with {@link com.google.genai.gaos.models.operations.UpdateTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public UpdateTriggerRequestBuilder body(@jakarta.annotation.Nonnull com.google.genai.gaos.models.triggers.TriggerUpdate body) {
+        this.request = null;
+        this._compatBuilder.body(body);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public UpdateTriggerRequestBuilder header(String name, String value) {

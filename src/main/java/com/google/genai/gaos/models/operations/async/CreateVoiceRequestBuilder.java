@@ -30,34 +30,19 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 import java.util.concurrent.CompletableFuture;
 
 public class CreateVoiceRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final CreateVoiceRequest.Builder pojoBuilder;
     private CreateVoiceRequest request;
+    private com.google.genai.gaos.models.operations.CreateVoiceRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.CreateVoiceRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public CreateVoiceRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = CreateVoiceRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public CreateVoiceRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public CreateVoiceRequestBuilder body(@Nonnull com.google.genai.gaos.models.voices.CreateVoiceRequest body) {
-        this.pojoBuilder.body(body);
-        this._setterCalled = true;
-        return this;
     }
 
     public CreateVoiceRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -65,11 +50,40 @@ public class CreateVoiceRequestBuilder {
         return this;
     }
 
+    public CreateVoiceRequestBuilder request(@Nonnull CreateVoiceRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.CreateVoiceRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private CreateVoiceRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.CreateVoiceRequest)} with {@link com.google.genai.gaos.models.operations.CreateVoiceRequest#builder()} instead.
+     */
+    @Deprecated
+    public CreateVoiceRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.CreateVoiceRequest)} with {@link com.google.genai.gaos.models.operations.CreateVoiceRequest#builder()} instead.
+     */
+    @Deprecated
+    public CreateVoiceRequestBuilder body(@jakarta.annotation.Nonnull com.google.genai.gaos.models.voices.CreateVoiceRequest body) {
+        this.request = null;
+        this._compatBuilder.body(body);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public CreateVoiceRequestBuilder header(String name, String value) {

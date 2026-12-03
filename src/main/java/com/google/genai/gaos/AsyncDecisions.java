@@ -21,7 +21,7 @@ package com.google.genai.gaos;
 
 import static com.google.genai.gaos.operations.Operations.AsyncRequestOperation;
 
-import com.google.genai.gaos.models.decisions.CreateDecisionRequest;
+import com.google.genai.gaos.models.operations.CreateDecisionRequest;
 import com.google.genai.gaos.models.operations.async.CreateDecisionRequestBuilder;
 import com.google.genai.gaos.models.operations.async.CreateDecisionResponse;
 import com.google.genai.gaos.operations.CreateDecision;
@@ -30,7 +30,6 @@ import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
-import java.lang.String;
 import java.util.concurrent.CompletableFuture;
 
 
@@ -68,33 +67,23 @@ public class AsyncDecisions {
      * Evaluates a batch of structured decision questions against a shared
      * context state.
      * 
-     * @param body Request message for `CreateDecision`.
-     *         
-     *         Evaluates one or more structured decision questions (Noul, Choice, or Score)
-     *         against a shared `input`.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<CreateDecisionResponse>} - The async response
      */
-    public CompletableFuture<CreateDecisionResponse> create(@Nonnull CreateDecisionRequest body) {
-        return create(null, body, null);
+    public CompletableFuture<CreateDecisionResponse> create(@Nonnull CreateDecisionRequest request) {
+        return create(request, null);
     }
 
     /**
      * Evaluates a batch of structured decision questions against a shared
      * context state.
      * 
-     * @param apiVersion API version for request routing.
-     * @param body Request message for `CreateDecision`.
-     *         
-     *         Evaluates one or more structured decision questions (Noul, Choice, or Score)
-     *         against a shared `input`.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<CreateDecisionResponse>} - The async response
      */
-    public CompletableFuture<CreateDecisionResponse> create(
-            @Nullable String apiVersion, @Nonnull CreateDecisionRequest body,
-            @Nullable Options options) {
-        com.google.genai.gaos.models.operations.CreateDecisionRequest request = new com.google.genai.gaos.models.operations.CreateDecisionRequest(apiVersion, body);
-        AsyncRequestOperation<com.google.genai.gaos.models.operations.CreateDecisionRequest, CreateDecisionResponse> operation
+    public CompletableFuture<CreateDecisionResponse> create(@Nonnull CreateDecisionRequest request, @Nullable Options options) {
+        AsyncRequestOperation<CreateDecisionRequest, CreateDecisionResponse> operation
               = new CreateDecision.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
                                     _headers);
@@ -102,4 +91,28 @@ public class AsyncDecisions {
             operation::handleResponse), operation);
     }
 
+    // Frozen v0 compatibility overloads.
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateDecisionRequest)} with {@link com.google.genai.gaos.models.operations.CreateDecisionRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.CreateDecisionResponse> create(@jakarta.annotation.Nonnull com.google.genai.gaos.models.decisions.CreateDecisionRequest body) {
+        com.google.genai.gaos.models.operations.CreateDecisionRequest _compatRequest = com.google.genai.gaos.models.operations.CreateDecisionRequest.builder()
+                .body(body)
+                .build();
+        return this.create(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateDecisionRequest)} with {@link com.google.genai.gaos.models.operations.CreateDecisionRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.CreateDecisionResponse> create(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull com.google.genai.gaos.models.decisions.CreateDecisionRequest body, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.CreateDecisionRequest _compatRequest = com.google.genai.gaos.models.operations.CreateDecisionRequest.builder()
+                .apiVersion(apiVersion)
+                .body(body)
+                .build();
+        return this.create(_compatRequest, options);
+    }
 }

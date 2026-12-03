@@ -21,8 +21,7 @@ package com.google.genai.gaos;
 
 import static com.google.genai.gaos.operations.Operations.AsyncRequestOperation;
 
-import com.google.genai.gaos.models.environments.CreateEnvironmentRequest;
-import com.google.genai.gaos.models.interactions.EnvironmentMode;
+import com.google.genai.gaos.models.operations.CreateEnvironmentRequest;
 import com.google.genai.gaos.models.operations.DeleteEnvironmentRequest;
 import com.google.genai.gaos.models.operations.GetEnvironmentRequest;
 import com.google.genai.gaos.models.operations.ListEnvironmentsRequest;
@@ -43,8 +42,6 @@ import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
-import java.lang.Integer;
-import java.lang.String;
 import java.util.concurrent.CompletableFuture;
 
 
@@ -92,57 +89,27 @@ public class AsyncEnvironments {
     /**
      * Lists environments.
      * 
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<ListEnvironmentsResponse>} - The async response
      */
-    public CompletableFuture<ListEnvironmentsResponse> listEnvironmentsDirect() {
-        return listEnvironments(
-                null, null, null,
-                null, null);
+    public CompletableFuture<ListEnvironmentsResponse> listEnvironments(@Nonnull ListEnvironmentsRequest request) {
+        return listEnvironments(request, null);
     }
 
     /**
      * Lists environments.
      * 
-     * @param apiVersion API version for request routing.
-     * @param mode The compute lifecycle mode for an environment.
-     * @param pageSize Optional. Maximum number of environments to return.
-     *         If unspecified, defaults to 50. Maximum is 1000.
-     * @param pageToken Optional. Pagination token.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<ListEnvironmentsResponse>} - The async response
      */
-    public CompletableFuture<ListEnvironmentsResponse> listEnvironments(
-            @Nullable String apiVersion, @Nullable EnvironmentMode mode,
-            @Nullable Integer pageSize, @Nullable String pageToken,
-            @Nullable Options options) {
-        ListEnvironmentsRequest request = new ListEnvironmentsRequest(
-                apiVersion, mode, pageSize,
-                pageToken);
+    public CompletableFuture<ListEnvironmentsResponse> listEnvironments(@Nonnull ListEnvironmentsRequest request, @Nullable Options options) {
         AsyncRequestOperation<ListEnvironmentsRequest, ListEnvironmentsResponse> operation
               = new ListEnvironments.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
                                     _headers);
         return Operations.relayCancel(Operations.applyBodyReadAsync(operation.doRequest(request),
             operation::handleResponse), operation);
-    }
-
-    /**
-     * Lists environments.
-     *
-     * @param apiVersion API version for request routing.
-     * @param pageSize Optional. Maximum number of environments to return.
-     *         If unspecified, defaults to 50. Maximum is 1000.
-     * @param pageToken Optional. Pagination token.
-     * @param options additional options
-     * @return {@code CompletableFuture<ListEnvironmentsResponse>} - The async response
-     * @deprecated Use {@link #listEnvironments()} (the request builder) or
-     *     {@link #listEnvironments(String, EnvironmentMode, Integer, String, Options)}.
-     */
-    @Deprecated
-    public CompletableFuture<ListEnvironmentsResponse> listEnvironments(
-            @Nullable String apiVersion, @Nullable Integer pageSize,
-            @Nullable String pageToken, @Nullable Options options) {
-        return listEnvironments(apiVersion, null, pageSize, pageToken, options);
     }
 
 
@@ -158,26 +125,22 @@ public class AsyncEnvironments {
     /**
      * Creates an environment.
      * 
-     * @param body Request for creating an environment.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<CreateEnvironmentResponse>} - The async response
      */
-    public CompletableFuture<CreateEnvironmentResponse> createEnvironment(@Nonnull CreateEnvironmentRequest body) {
-        return createEnvironment(null, body, null);
+    public CompletableFuture<CreateEnvironmentResponse> createEnvironment(@Nonnull CreateEnvironmentRequest request) {
+        return createEnvironment(request, null);
     }
 
     /**
      * Creates an environment.
      * 
-     * @param apiVersion API version for request routing.
-     * @param body Request for creating an environment.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<CreateEnvironmentResponse>} - The async response
      */
-    public CompletableFuture<CreateEnvironmentResponse> createEnvironment(
-            @Nullable String apiVersion, @Nonnull CreateEnvironmentRequest body,
-            @Nullable Options options) {
-        com.google.genai.gaos.models.operations.CreateEnvironmentRequest request = new com.google.genai.gaos.models.operations.CreateEnvironmentRequest(apiVersion, body);
-        AsyncRequestOperation<com.google.genai.gaos.models.operations.CreateEnvironmentRequest, CreateEnvironmentResponse> operation
+    public CompletableFuture<CreateEnvironmentResponse> createEnvironment(@Nonnull CreateEnvironmentRequest request, @Nullable Options options) {
+        AsyncRequestOperation<CreateEnvironmentRequest, CreateEnvironmentResponse> operation
               = new CreateEnvironment.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
                                     _headers);
@@ -198,27 +161,21 @@ public class AsyncEnvironments {
     /**
      * Deletes an environment.
      * 
-     * @param id Required. Resource ID segment making up resource `name`. It identifies the resource
-     *         within its parent collection as described in https://google.aip.dev/122.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<DeleteEnvironmentResponse>} - The async response
      */
-    public CompletableFuture<DeleteEnvironmentResponse> deleteEnvironment(@Nonnull String id) {
-        return deleteEnvironment(null, id, null);
+    public CompletableFuture<DeleteEnvironmentResponse> deleteEnvironment(@Nonnull DeleteEnvironmentRequest request) {
+        return deleteEnvironment(request, null);
     }
 
     /**
      * Deletes an environment.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. Resource ID segment making up resource `name`. It identifies the resource
-     *         within its parent collection as described in https://google.aip.dev/122.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<DeleteEnvironmentResponse>} - The async response
      */
-    public CompletableFuture<DeleteEnvironmentResponse> deleteEnvironment(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        DeleteEnvironmentRequest request = new DeleteEnvironmentRequest(apiVersion, id);
+    public CompletableFuture<DeleteEnvironmentResponse> deleteEnvironment(@Nonnull DeleteEnvironmentRequest request, @Nullable Options options) {
         AsyncRequestOperation<DeleteEnvironmentRequest, DeleteEnvironmentResponse> operation
               = new DeleteEnvironment.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -240,27 +197,21 @@ public class AsyncEnvironments {
     /**
      * Gets an environment.
      * 
-     * @param id Required. Resource ID segment making up resource `name`. It identifies the resource
-     *         within its parent collection as described in https://google.aip.dev/122.
+     * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<GetEnvironmentResponse>} - The async response
      */
-    public CompletableFuture<GetEnvironmentResponse> getEnvironment(@Nonnull String id) {
-        return getEnvironment(null, id, null);
+    public CompletableFuture<GetEnvironmentResponse> getEnvironment(@Nonnull GetEnvironmentRequest request) {
+        return getEnvironment(request, null);
     }
 
     /**
      * Gets an environment.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. Resource ID segment making up resource `name`. It identifies the resource
-     *         within its parent collection as described in https://google.aip.dev/122.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return {@code CompletableFuture<GetEnvironmentResponse>} - The async response
      */
-    public CompletableFuture<GetEnvironmentResponse> getEnvironment(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        GetEnvironmentRequest request = new GetEnvironmentRequest(apiVersion, id);
+    public CompletableFuture<GetEnvironmentResponse> getEnvironment(@Nonnull GetEnvironmentRequest request, @Nullable Options options) {
         AsyncRequestOperation<GetEnvironmentRequest, GetEnvironmentResponse> operation
               = new GetEnvironment.Async(
                                     sdkConfiguration, options, sdkConfiguration.retryScheduler(),
@@ -269,4 +220,111 @@ public class AsyncEnvironments {
             operation::handleResponse), operation);
     }
 
+    // Frozen v0 compatibility overloads.
+
+    /**
+     * @deprecated Use {@link #listEnvironments(com.google.genai.gaos.models.operations.ListEnvironmentsRequest)} with {@link com.google.genai.gaos.models.operations.ListEnvironmentsRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.ListEnvironmentsResponse> listEnvironmentsDirect() {
+        com.google.genai.gaos.models.operations.ListEnvironmentsRequest _compatRequest = com.google.genai.gaos.models.operations.ListEnvironmentsRequest.builder()
+                .build();
+        return this.listEnvironments(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #listEnvironments(com.google.genai.gaos.models.operations.ListEnvironmentsRequest)} with {@link com.google.genai.gaos.models.operations.ListEnvironmentsRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.ListEnvironmentsResponse> listEnvironments(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.ListEnvironmentsRequest _compatRequest = com.google.genai.gaos.models.operations.ListEnvironmentsRequest.builder()
+                .apiVersion(apiVersion)
+                .pageSize(pageSize)
+                .pageToken(pageToken)
+                .build();
+        return this.listEnvironments(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #listEnvironments(com.google.genai.gaos.models.operations.ListEnvironmentsRequest)} with {@link com.google.genai.gaos.models.operations.ListEnvironmentsRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.ListEnvironmentsResponse> listEnvironments(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.EnvironmentMode mode, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.ListEnvironmentsRequest _compatRequest = com.google.genai.gaos.models.operations.ListEnvironmentsRequest.builder()
+                .apiVersion(apiVersion)
+                .mode(mode)
+                .pageSize(pageSize)
+                .pageToken(pageToken)
+                .build();
+        return this.listEnvironments(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #createEnvironment(com.google.genai.gaos.models.operations.CreateEnvironmentRequest)} with {@link com.google.genai.gaos.models.operations.CreateEnvironmentRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.CreateEnvironmentResponse> createEnvironment(@jakarta.annotation.Nonnull com.google.genai.gaos.models.environments.CreateEnvironmentRequest body) {
+        com.google.genai.gaos.models.operations.CreateEnvironmentRequest _compatRequest = com.google.genai.gaos.models.operations.CreateEnvironmentRequest.builder()
+                .body(body)
+                .build();
+        return this.createEnvironment(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #createEnvironment(com.google.genai.gaos.models.operations.CreateEnvironmentRequest)} with {@link com.google.genai.gaos.models.operations.CreateEnvironmentRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.CreateEnvironmentResponse> createEnvironment(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull com.google.genai.gaos.models.environments.CreateEnvironmentRequest body, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.CreateEnvironmentRequest _compatRequest = com.google.genai.gaos.models.operations.CreateEnvironmentRequest.builder()
+                .apiVersion(apiVersion)
+                .body(body)
+                .build();
+        return this.createEnvironment(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #deleteEnvironment(com.google.genai.gaos.models.operations.DeleteEnvironmentRequest)} with {@link com.google.genai.gaos.models.operations.DeleteEnvironmentRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.DeleteEnvironmentResponse> deleteEnvironment(@jakarta.annotation.Nonnull String id) {
+        com.google.genai.gaos.models.operations.DeleteEnvironmentRequest _compatRequest = com.google.genai.gaos.models.operations.DeleteEnvironmentRequest.builder()
+                .id(id)
+                .build();
+        return this.deleteEnvironment(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #deleteEnvironment(com.google.genai.gaos.models.operations.DeleteEnvironmentRequest)} with {@link com.google.genai.gaos.models.operations.DeleteEnvironmentRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.DeleteEnvironmentResponse> deleteEnvironment(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.DeleteEnvironmentRequest _compatRequest = com.google.genai.gaos.models.operations.DeleteEnvironmentRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .build();
+        return this.deleteEnvironment(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #getEnvironment(com.google.genai.gaos.models.operations.GetEnvironmentRequest)} with {@link com.google.genai.gaos.models.operations.GetEnvironmentRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.GetEnvironmentResponse> getEnvironment(@jakarta.annotation.Nonnull String id) {
+        com.google.genai.gaos.models.operations.GetEnvironmentRequest _compatRequest = com.google.genai.gaos.models.operations.GetEnvironmentRequest.builder()
+                .id(id)
+                .build();
+        return this.getEnvironment(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #getEnvironment(com.google.genai.gaos.models.operations.GetEnvironmentRequest)} with {@link com.google.genai.gaos.models.operations.GetEnvironmentRequest#builder()} instead.
+     */
+    @Deprecated
+    public java.util.concurrent.CompletableFuture<com.google.genai.gaos.models.operations.async.GetEnvironmentResponse> getEnvironment(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.GetEnvironmentRequest _compatRequest = com.google.genai.gaos.models.operations.GetEnvironmentRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .build();
+        return this.getEnvironment(_compatRequest, options);
+    }
 }

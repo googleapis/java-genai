@@ -28,33 +28,18 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 
 public class DeleteCredentialRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final DeleteCredentialRequest.Builder pojoBuilder;
     private DeleteCredentialRequest request;
+    private com.google.genai.gaos.models.operations.DeleteCredentialRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.DeleteCredentialRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public DeleteCredentialRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = DeleteCredentialRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public DeleteCredentialRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public DeleteCredentialRequestBuilder id(@Nonnull String id) {
-        this.pojoBuilder.id(id);
-        this._setterCalled = true;
-        return this;
     }
 
     public DeleteCredentialRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -62,11 +47,40 @@ public class DeleteCredentialRequestBuilder {
         return this;
     }
 
+    public DeleteCredentialRequestBuilder request(@Nonnull DeleteCredentialRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.DeleteCredentialRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private DeleteCredentialRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.DeleteCredentialRequest)} with {@link com.google.genai.gaos.models.operations.DeleteCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public DeleteCredentialRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.DeleteCredentialRequest)} with {@link com.google.genai.gaos.models.operations.DeleteCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public DeleteCredentialRequestBuilder id(@jakarta.annotation.Nonnull String id) {
+        this.request = null;
+        this._compatBuilder.id(id);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public DeleteCredentialRequestBuilder header(String name, String value) {

@@ -22,40 +22,24 @@ package com.google.genai.gaos.models.operations;
 import static com.google.genai.gaos.operations.Operations.RequestOperation;
 
 import com.google.genai.gaos.SDKConfiguration;
-import com.google.genai.gaos.models.credentials.CredentialCreateParams;
 import com.google.genai.gaos.operations.CreateCredential;
 import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 
 public class CreateCredentialRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final CreateCredentialRequest.Builder pojoBuilder;
     private CreateCredentialRequest request;
+    private com.google.genai.gaos.models.operations.CreateCredentialRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.CreateCredentialRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public CreateCredentialRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = CreateCredentialRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public CreateCredentialRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public CreateCredentialRequestBuilder body(@Nonnull CredentialCreateParams body) {
-        this.pojoBuilder.body(body);
-        this._setterCalled = true;
-        return this;
     }
 
     public CreateCredentialRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -63,11 +47,40 @@ public class CreateCredentialRequestBuilder {
         return this;
     }
 
+    public CreateCredentialRequestBuilder request(@Nonnull CreateCredentialRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.CreateCredentialRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private CreateCredentialRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.CreateCredentialRequest)} with {@link com.google.genai.gaos.models.operations.CreateCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public CreateCredentialRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.CreateCredentialRequest)} with {@link com.google.genai.gaos.models.operations.CreateCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public CreateCredentialRequestBuilder body(@jakarta.annotation.Nonnull com.google.genai.gaos.models.credentials.CredentialCreateParams body) {
+        this.request = null;
+        this._compatBuilder.body(body);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public CreateCredentialRequestBuilder header(String name, String value) {

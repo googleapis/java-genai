@@ -30,34 +30,19 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 import java.util.concurrent.CompletableFuture;
 
 public class CreateDecisionRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final CreateDecisionRequest.Builder pojoBuilder;
     private CreateDecisionRequest request;
+    private com.google.genai.gaos.models.operations.CreateDecisionRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.CreateDecisionRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public CreateDecisionRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = CreateDecisionRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public CreateDecisionRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public CreateDecisionRequestBuilder body(@Nonnull com.google.genai.gaos.models.decisions.CreateDecisionRequest body) {
-        this.pojoBuilder.body(body);
-        this._setterCalled = true;
-        return this;
     }
 
     public CreateDecisionRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -65,11 +50,40 @@ public class CreateDecisionRequestBuilder {
         return this;
     }
 
+    public CreateDecisionRequestBuilder request(@Nonnull CreateDecisionRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.CreateDecisionRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private CreateDecisionRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.CreateDecisionRequest)} with {@link com.google.genai.gaos.models.operations.CreateDecisionRequest#builder()} instead.
+     */
+    @Deprecated
+    public CreateDecisionRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.CreateDecisionRequest)} with {@link com.google.genai.gaos.models.operations.CreateDecisionRequest#builder()} instead.
+     */
+    @Deprecated
+    public CreateDecisionRequestBuilder body(@jakarta.annotation.Nonnull com.google.genai.gaos.models.decisions.CreateDecisionRequest body) {
+        this.request = null;
+        this._compatBuilder.body(body);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public CreateDecisionRequestBuilder header(String name, String value) {

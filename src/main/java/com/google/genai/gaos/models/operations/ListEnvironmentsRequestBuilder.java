@@ -22,52 +22,24 @@ package com.google.genai.gaos.models.operations;
 import static com.google.genai.gaos.operations.Operations.RequestOperation;
 
 import com.google.genai.gaos.SDKConfiguration;
-import com.google.genai.gaos.models.interactions.EnvironmentMode;
 import com.google.genai.gaos.operations.ListEnvironments;
 import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
-import jakarta.annotation.Nullable;
-import java.lang.Integer;
-import java.lang.String;
+import jakarta.annotation.Nonnull;
 
 public class ListEnvironmentsRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final ListEnvironmentsRequest.Builder pojoBuilder;
     private ListEnvironmentsRequest request;
+    private com.google.genai.gaos.models.operations.ListEnvironmentsRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.ListEnvironmentsRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public ListEnvironmentsRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = ListEnvironmentsRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public ListEnvironmentsRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public ListEnvironmentsRequestBuilder mode(@Nullable EnvironmentMode mode) {
-        this.pojoBuilder.mode(mode);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public ListEnvironmentsRequestBuilder pageSize(@Nullable Integer pageSize) {
-        this.pojoBuilder.pageSize(pageSize);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public ListEnvironmentsRequestBuilder pageToken(@Nullable String pageToken) {
-        this.pojoBuilder.pageToken(pageToken);
-        this._setterCalled = true;
-        return this;
     }
 
     public ListEnvironmentsRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -75,11 +47,62 @@ public class ListEnvironmentsRequestBuilder {
         return this;
     }
 
+    public ListEnvironmentsRequestBuilder request(@Nonnull ListEnvironmentsRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.ListEnvironmentsRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private ListEnvironmentsRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.ListEnvironmentsRequest)} with {@link com.google.genai.gaos.models.operations.ListEnvironmentsRequest#builder()} instead.
+     */
+    @Deprecated
+    public ListEnvironmentsRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.ListEnvironmentsRequest)} with {@link com.google.genai.gaos.models.operations.ListEnvironmentsRequest#builder()} instead.
+     */
+    @Deprecated
+    public ListEnvironmentsRequestBuilder mode(@jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.EnvironmentMode mode) {
+        this.request = null;
+        this._compatBuilder.mode(mode);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.ListEnvironmentsRequest)} with {@link com.google.genai.gaos.models.operations.ListEnvironmentsRequest#builder()} instead.
+     */
+    @Deprecated
+    public ListEnvironmentsRequestBuilder pageSize(@jakarta.annotation.Nullable Integer pageSize) {
+        this.request = null;
+        this._compatBuilder.pageSize(pageSize);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.ListEnvironmentsRequest)} with {@link com.google.genai.gaos.models.operations.ListEnvironmentsRequest#builder()} instead.
+     */
+    @Deprecated
+    public ListEnvironmentsRequestBuilder pageToken(@jakarta.annotation.Nullable String pageToken) {
+        this.request = null;
+        this._compatBuilder.pageToken(pageToken);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public ListEnvironmentsRequestBuilder header(String name, String value) {

@@ -29,41 +29,18 @@ import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
-import jakarta.annotation.Nullable;
-import java.lang.Integer;
-import java.lang.String;
+import jakarta.annotation.Nonnull;
 import java.util.concurrent.CompletableFuture;
 
 public class ListAgentTemplatesRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final ListAgentTemplatesRequest.Builder pojoBuilder;
     private ListAgentTemplatesRequest request;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public ListAgentTemplatesRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = ListAgentTemplatesRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public ListAgentTemplatesRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public ListAgentTemplatesRequestBuilder pageSize(@Nullable Integer pageSize) {
-        this.pojoBuilder.pageSize(pageSize);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public ListAgentTemplatesRequestBuilder pageToken(@Nullable String pageToken) {
-        this.pojoBuilder.pageToken(pageToken);
-        this._setterCalled = true;
-        return this;
     }
 
     public ListAgentTemplatesRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -71,10 +48,12 @@ public class ListAgentTemplatesRequestBuilder {
         return this;
     }
 
+    public ListAgentTemplatesRequestBuilder request(@Nonnull ListAgentTemplatesRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        return this;
+    }
+
     private ListAgentTemplatesRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
-        }
         return this.request;
     }
     

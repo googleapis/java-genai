@@ -23,62 +23,25 @@ import com.google.genai.gaos.InteractionContinuation;
 import com.google.genai.gaos.SDKConfiguration;
 import com.google.genai.gaos.models.interactions.InteractionSSEStreamEvent;
 import com.google.genai.gaos.models.operations.CreateInteractionRequest;
-import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
 import com.google.genai.gaos.utils.EventStream;
 import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
-import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 
 public class CreateInteractionRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final CreateInteractionRequest.Builder pojoBuilder;
     private CreateInteractionRequest request;
+    private com.google.genai.gaos.models.operations.CreateInteractionRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.CreateInteractionRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public CreateInteractionRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = CreateInteractionRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public CreateInteractionRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public CreateInteractionRequestBuilder body(@Nonnull CreateInteractionRequestBody body) {
-        this.pojoBuilder.body(body);
-        this._setterCalled = true;
-        return this;
-    }
-
-    /**
-     * Whether to automatically continue decoding across continuation hops (defaults to true).
-     * Client-side only, not sent to the API; see {@code Interactions.create}.
-     */
-    public CreateInteractionRequestBuilder automaticContinuation(boolean automaticContinuation) {
-        this.pojoBuilder.automaticContinuation(automaticContinuation);
-        this._setterCalled = true;
-        return this;
-    }
-
-    /**
-     * Wall-clock budget for the whole call, across all continuation hops. Client-side only, not
-     * sent to the API; see {@code Interactions.create}.
-     */
-    public CreateInteractionRequestBuilder timeout(@Nonnull Duration timeout) {
-        this.pojoBuilder.timeout(Utils.checkNotNull(timeout, "timeout"));
-        this._setterCalled = true;
-        return this;
     }
 
     public CreateInteractionRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -86,11 +49,62 @@ public class CreateInteractionRequestBuilder {
         return this;
     }
 
+    public CreateInteractionRequestBuilder request(@Nonnull CreateInteractionRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.CreateInteractionRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private CreateInteractionRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.CreateInteractionRequest)} with {@link com.google.genai.gaos.models.operations.CreateInteractionRequest#builder()} instead.
+     */
+    @Deprecated
+    public CreateInteractionRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.CreateInteractionRequest)} with {@link com.google.genai.gaos.models.operations.CreateInteractionRequest#builder()} instead.
+     */
+    @Deprecated
+    public CreateInteractionRequestBuilder body(@jakarta.annotation.Nonnull com.google.genai.gaos.models.operations.CreateInteractionRequestBody body) {
+        this.request = null;
+        this._compatBuilder.body(body);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.CreateInteractionRequest)} with {@link com.google.genai.gaos.models.operations.CreateInteractionRequest#builder()} instead.
+     */
+    @Deprecated
+    public CreateInteractionRequestBuilder automaticContinuation(boolean automaticContinuation) {
+        this.request = null;
+        this._compatBuilder.automaticContinuation(automaticContinuation);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.CreateInteractionRequest)} with {@link com.google.genai.gaos.models.operations.CreateInteractionRequest#builder()} instead.
+     */
+    @Deprecated
+    public CreateInteractionRequestBuilder timeout(@jakarta.annotation.Nonnull java.time.Duration timeout) {
+        this.request = null;
+        this._compatBuilder.timeout(Utils.checkNotNull(timeout, "timeout"));
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public CreateInteractionRequestBuilder header(String name, String value) {

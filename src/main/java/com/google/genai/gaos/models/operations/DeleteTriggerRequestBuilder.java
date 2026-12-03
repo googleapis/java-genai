@@ -28,33 +28,18 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 
 public class DeleteTriggerRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final DeleteTriggerRequest.Builder pojoBuilder;
     private DeleteTriggerRequest request;
+    private com.google.genai.gaos.models.operations.DeleteTriggerRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.DeleteTriggerRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public DeleteTriggerRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = DeleteTriggerRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public DeleteTriggerRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public DeleteTriggerRequestBuilder id(@Nonnull String id) {
-        this.pojoBuilder.id(id);
-        this._setterCalled = true;
-        return this;
     }
 
     public DeleteTriggerRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -62,11 +47,40 @@ public class DeleteTriggerRequestBuilder {
         return this;
     }
 
+    public DeleteTriggerRequestBuilder request(@Nonnull DeleteTriggerRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.DeleteTriggerRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private DeleteTriggerRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.DeleteTriggerRequest)} with {@link com.google.genai.gaos.models.operations.DeleteTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public DeleteTriggerRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.DeleteTriggerRequest)} with {@link com.google.genai.gaos.models.operations.DeleteTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public DeleteTriggerRequestBuilder id(@jakarta.annotation.Nonnull String id) {
+        this.request = null;
+        this._compatBuilder.id(id);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public DeleteTriggerRequestBuilder header(String name, String value) {

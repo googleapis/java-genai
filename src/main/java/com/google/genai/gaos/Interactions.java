@@ -41,7 +41,6 @@ import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
-import java.lang.String;
 
 
 public class Interactions {
@@ -76,17 +75,6 @@ public class Interactions {
      * Creates a new interaction.
      * 
      * @param body The request body.
-     * @return The response from the API call
-     * @throws RuntimeException subclass if the API call fails
-     */
-    public CreateInteractionResponse create(@Nonnull CreateInteractionRequestBody body) {
-        return create(null, body, null);
-    }
-
-    /**
-     * Creates a new interaction.
-     * 
-     * @param body The request body.
      * @param automaticContinuation Whether to automatically continue decoding across
      *     continuation hops; see {@link #create(CreateInteractionRequest, Options)}.
      * @return The response from the API call
@@ -95,22 +83,11 @@ public class Interactions {
     public CreateInteractionResponse create(
             @Nonnull CreateInteractionRequestBody body, boolean automaticContinuation) {
         return create(
-            new CreateInteractionRequest(null, body, automaticContinuation, null), null);
-    }
-
-    /**
-     * Creates a new interaction.
-     * 
-     * @param apiVersion API version for request routing.
-     * @param body The request body.
-     * @param options additional options
-     * @return The response from the API call
-     * @throws RuntimeException subclass if the API call fails
-     */
-    public CreateInteractionResponse create(
-            @Nullable String apiVersion, @Nonnull CreateInteractionRequestBody body,
-            @Nullable Options options) {
-        return create(new CreateInteractionRequest(apiVersion, body), options);
+            CreateInteractionRequest.builder()
+                .body(body)
+                .automaticContinuation(automaticContinuation)
+                .build(),
+            null);
     }
 
     /**
@@ -208,27 +185,23 @@ public class Interactions {
     /**
      * Deletes the interaction by id.
      * 
-     * @param id Required. The name of the interaction to delete.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public DeleteInteractionResponse delete(@Nonnull String id) {
-        return delete(null, id, null);
+    public DeleteInteractionResponse delete(@Nonnull DeleteInteractionRequest request) {
+        return delete(request, null);
     }
 
     /**
      * Deletes the interaction by id.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The name of the interaction to delete.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public DeleteInteractionResponse delete(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        DeleteInteractionRequest request = new DeleteInteractionRequest(apiVersion, id);
+    public DeleteInteractionResponse delete(@Nonnull DeleteInteractionRequest request, @Nullable Options options) {
         RequestOperation<DeleteInteractionRequest, DeleteInteractionResponse> operation
               = new DeleteInteraction.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -285,31 +258,97 @@ public class Interactions {
      * Cancels an interaction by id. This only applies to background interactions
      * that are still running.
      * 
-     * @param id Required. The name of the interaction to cancel.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CancelInteractionByIdResponse cancel(@Nonnull String id) {
-        return cancel(null, id, null);
+    public CancelInteractionByIdResponse cancel(@Nonnull CancelInteractionByIdRequest request) {
+        return cancel(request, null);
     }
 
     /**
      * Cancels an interaction by id. This only applies to background interactions
      * that are still running.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The name of the interaction to cancel.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CancelInteractionByIdResponse cancel(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        CancelInteractionByIdRequest request = new CancelInteractionByIdRequest(apiVersion, id);
+    public CancelInteractionByIdResponse cancel(@Nonnull CancelInteractionByIdRequest request, @Nullable Options options) {
         RequestOperation<CancelInteractionByIdRequest, CancelInteractionByIdResponse> operation
               = new CancelInteractionById.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
+    // Frozen v0 compatibility overloads.
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateInteractionRequest)} with {@link com.google.genai.gaos.models.operations.CreateInteractionRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.CreateInteractionResponse create(@jakarta.annotation.Nonnull com.google.genai.gaos.models.operations.CreateInteractionRequestBody body) {
+        com.google.genai.gaos.models.operations.CreateInteractionRequest _compatRequest = com.google.genai.gaos.models.operations.CreateInteractionRequest.builder()
+                .body(body)
+                .build();
+        return this.create(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateInteractionRequest)} with {@link com.google.genai.gaos.models.operations.CreateInteractionRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.CreateInteractionResponse create(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull com.google.genai.gaos.models.operations.CreateInteractionRequestBody body, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.CreateInteractionRequest _compatRequest = com.google.genai.gaos.models.operations.CreateInteractionRequest.builder()
+                .apiVersion(apiVersion)
+                .body(body)
+                .build();
+        return this.create(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #delete(com.google.genai.gaos.models.operations.DeleteInteractionRequest)} with {@link com.google.genai.gaos.models.operations.DeleteInteractionRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.DeleteInteractionResponse delete(@jakarta.annotation.Nonnull String id) {
+        com.google.genai.gaos.models.operations.DeleteInteractionRequest _compatRequest = com.google.genai.gaos.models.operations.DeleteInteractionRequest.builder()
+                .id(id)
+                .build();
+        return this.delete(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #delete(com.google.genai.gaos.models.operations.DeleteInteractionRequest)} with {@link com.google.genai.gaos.models.operations.DeleteInteractionRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.DeleteInteractionResponse delete(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.DeleteInteractionRequest _compatRequest = com.google.genai.gaos.models.operations.DeleteInteractionRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .build();
+        return this.delete(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #cancel(com.google.genai.gaos.models.operations.CancelInteractionByIdRequest)} with {@link com.google.genai.gaos.models.operations.CancelInteractionByIdRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.CancelInteractionByIdResponse cancel(@jakarta.annotation.Nonnull String id) {
+        com.google.genai.gaos.models.operations.CancelInteractionByIdRequest _compatRequest = com.google.genai.gaos.models.operations.CancelInteractionByIdRequest.builder()
+                .id(id)
+                .build();
+        return this.cancel(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #cancel(com.google.genai.gaos.models.operations.CancelInteractionByIdRequest)} with {@link com.google.genai.gaos.models.operations.CancelInteractionByIdRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.CancelInteractionByIdResponse cancel(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.CancelInteractionByIdRequest _compatRequest = com.google.genai.gaos.models.operations.CancelInteractionByIdRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .build();
+        return this.cancel(_compatRequest, options);
+    }
 }

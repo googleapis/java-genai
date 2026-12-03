@@ -21,8 +21,6 @@ package com.google.genai.gaos;
 
 import static com.google.genai.gaos.operations.Operations.RequestOperation;
 
-import com.google.genai.gaos.models.agents.Agent;
-import com.google.genai.gaos.models.agents.AgentUpdate;
 import com.google.genai.gaos.models.operations.CreateAgentRequest;
 import com.google.genai.gaos.models.operations.CreateAgentRequestBuilder;
 import com.google.genai.gaos.models.operations.CreateAgentResponse;
@@ -47,8 +45,6 @@ import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
-import java.lang.Integer;
-import java.lang.String;
 
 
 public class Agents {
@@ -88,34 +84,23 @@ public class Agents {
     /**
      * Lists all Agents.
      * 
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public ListAgentsResponse listDirect() {
-        return list(null, null, null,
-            null, null);
+    public ListAgentsResponse list(@Nonnull ListAgentsRequest request) {
+        return list(request, null);
     }
 
     /**
      * Lists all Agents.
      * 
-     * @param apiVersion API version for request routing.
-     * @param pageSize 
-     * @param pageToken 
-     * @param template Optional. Restricts results to agents instantiated from this template.
-     *         "{id}" matches any version, "{id}@v{version}" matches agents pinned to a
-     *         version, and "{id}@latest" matches agents that follow the latest version.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public ListAgentsResponse list(
-            @Nullable String apiVersion, @Nullable Integer pageSize,
-            @Nullable String pageToken, @Nullable String template,
-            @Nullable Options options) {
-        ListAgentsRequest request = new ListAgentsRequest(
-                apiVersion, pageSize, pageToken,
-                template);
+    public ListAgentsResponse list(@Nonnull ListAgentsRequest request, @Nullable Options options) {
         RequestOperation<ListAgentsRequest, ListAgentsResponse> operation
               = new ListAgents.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -133,45 +118,23 @@ public class Agents {
     /**
      * Creates a new Agent (Typed version for SDK).
      * 
-     * @param body An agent definition, used when creating an agent.
-     *         This message is the target for annotation-parser-based JSON parsing.
-     *         New format:
-     *           {
-     *             "id": "customer-sentinel",
-     *             "base_agent": "",
-     *             "system_instruction": "...",
-     *             "base_environment": { "type": "remote", "sources": [...] },
-     *             "tools": [ {"type": "code_execution"} ]
-     *           }
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CreateAgentResponse create(@Nonnull Agent body) {
-        return create(null, body, null);
+    public CreateAgentResponse create(@Nonnull CreateAgentRequest request) {
+        return create(request, null);
     }
 
     /**
      * Creates a new Agent (Typed version for SDK).
      * 
-     * @param apiVersion API version for request routing.
-     * @param body An agent definition, used when creating an agent.
-     *         This message is the target for annotation-parser-based JSON parsing.
-     *         New format:
-     *           {
-     *             "id": "customer-sentinel",
-     *             "base_agent": "",
-     *             "system_instruction": "...",
-     *             "base_environment": { "type": "remote", "sources": [...] },
-     *             "tools": [ {"type": "code_execution"} ]
-     *           }
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public CreateAgentResponse create(
-            @Nullable String apiVersion, @Nonnull Agent body,
-            @Nullable Options options) {
-        CreateAgentRequest request = new CreateAgentRequest(apiVersion, body);
+    public CreateAgentResponse create(@Nonnull CreateAgentRequest request, @Nullable Options options) {
         RequestOperation<CreateAgentRequest, CreateAgentResponse> operation
               = new CreateAgent.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -189,27 +152,23 @@ public class Agents {
     /**
      * Deletes an Agent.
      * 
-     * @param id Required. The name of the agent to delete.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public DeleteAgentResponse delete(@Nonnull String id) {
-        return delete(null, id, null);
+    public DeleteAgentResponse delete(@Nonnull DeleteAgentRequest request) {
+        return delete(request, null);
     }
 
     /**
      * Deletes an Agent.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The name of the agent to delete.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public DeleteAgentResponse delete(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        DeleteAgentRequest request = new DeleteAgentRequest(apiVersion, id);
+    public DeleteAgentResponse delete(@Nonnull DeleteAgentRequest request, @Nullable Options options) {
         RequestOperation<DeleteAgentRequest, DeleteAgentResponse> operation
               = new DeleteAgent.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -227,27 +186,23 @@ public class Agents {
     /**
      * Gets a specific Agent.
      * 
-     * @param id Required. The name of the agent to retrieve.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public GetAgentResponse get(@Nonnull String id) {
-        return get(null, id, null);
+    public GetAgentResponse get(@Nonnull GetAgentRequest request) {
+        return get(request, null);
     }
 
     /**
      * Gets a specific Agent.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The name of the agent to retrieve.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public GetAgentResponse get(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable Options options) {
-        GetAgentRequest request = new GetAgentRequest(apiVersion, id);
+    public GetAgentResponse get(@Nonnull GetAgentRequest request, @Nullable Options options) {
         RequestOperation<GetAgentRequest, GetAgentResponse> operation
               = new GetAgent.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
@@ -265,37 +220,120 @@ public class Agents {
     /**
      * Updates an existing Agent.
      * 
-     * @param id Required. The name of the agent to update.
-     * @param body Represents the fields of an Agent that can be updated.
+     * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public UpdateAgentResponse update(@Nonnull String id, @Nonnull AgentUpdate body) {
-        return update(null, id, null,
-            body, null);
+    public UpdateAgentResponse update(@Nonnull UpdateAgentRequest request) {
+        return update(request, null);
     }
 
     /**
      * Updates an existing Agent.
      * 
-     * @param apiVersion API version for request routing.
-     * @param id Required. The name of the agent to update.
-     * @param updateMask Optional. The list of fields to update.
-     * @param body Represents the fields of an Agent that can be updated.
+     * @param request The request object containing all the parameters for the API call.
      * @param options additional options
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
      */
-    public UpdateAgentResponse update(
-            @Nullable String apiVersion, @Nonnull String id,
-            @Nullable String updateMask, @Nonnull AgentUpdate body,
-            @Nullable Options options) {
-        UpdateAgentRequest request = new UpdateAgentRequest(
-                apiVersion, id, updateMask,
-                body);
+    public UpdateAgentResponse update(@Nonnull UpdateAgentRequest request, @Nullable Options options) {
         RequestOperation<UpdateAgentRequest, UpdateAgentResponse> operation
               = new UpdateAgent.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
+    // Frozen v0 compatibility overloads.
+
+    /**
+     * @deprecated Use {@link #list(com.google.genai.gaos.models.operations.ListAgentsRequest)} with {@link com.google.genai.gaos.models.operations.ListAgentsRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.ListAgentsResponse listDirect() {
+        com.google.genai.gaos.models.operations.ListAgentsRequest _compatRequest = com.google.genai.gaos.models.operations.ListAgentsRequest.builder()
+                .build();
+        return this.list(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #list(com.google.genai.gaos.models.operations.ListAgentsRequest)} with {@link com.google.genai.gaos.models.operations.ListAgentsRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.ListAgentsResponse list(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String pageToken, @jakarta.annotation.Nullable String template, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.ListAgentsRequest _compatRequest = com.google.genai.gaos.models.operations.ListAgentsRequest.builder()
+                .apiVersion(apiVersion)
+                .pageSize(pageSize)
+                .pageToken(pageToken)
+                .template(template)
+                .build();
+        return this.list(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateAgentRequest)} with {@link com.google.genai.gaos.models.operations.CreateAgentRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.CreateAgentResponse create(@jakarta.annotation.Nonnull com.google.genai.gaos.models.agents.Agent body) {
+        com.google.genai.gaos.models.operations.CreateAgentRequest _compatRequest = com.google.genai.gaos.models.operations.CreateAgentRequest.builder()
+                .body(body)
+                .build();
+        return this.create(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #create(com.google.genai.gaos.models.operations.CreateAgentRequest)} with {@link com.google.genai.gaos.models.operations.CreateAgentRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.CreateAgentResponse create(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull com.google.genai.gaos.models.agents.Agent body, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.CreateAgentRequest _compatRequest = com.google.genai.gaos.models.operations.CreateAgentRequest.builder()
+                .apiVersion(apiVersion)
+                .body(body)
+                .build();
+        return this.create(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #delete(com.google.genai.gaos.models.operations.DeleteAgentRequest)} with {@link com.google.genai.gaos.models.operations.DeleteAgentRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.DeleteAgentResponse delete(@jakarta.annotation.Nonnull String id) {
+        com.google.genai.gaos.models.operations.DeleteAgentRequest _compatRequest = com.google.genai.gaos.models.operations.DeleteAgentRequest.builder()
+                .id(id)
+                .build();
+        return this.delete(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #delete(com.google.genai.gaos.models.operations.DeleteAgentRequest)} with {@link com.google.genai.gaos.models.operations.DeleteAgentRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.DeleteAgentResponse delete(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.DeleteAgentRequest _compatRequest = com.google.genai.gaos.models.operations.DeleteAgentRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .build();
+        return this.delete(_compatRequest, options);
+    }
+
+    /**
+     * @deprecated Use {@link #get(com.google.genai.gaos.models.operations.GetAgentRequest)} with {@link com.google.genai.gaos.models.operations.GetAgentRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.GetAgentResponse get(@jakarta.annotation.Nonnull String id) {
+        com.google.genai.gaos.models.operations.GetAgentRequest _compatRequest = com.google.genai.gaos.models.operations.GetAgentRequest.builder()
+                .id(id)
+                .build();
+        return this.get(_compatRequest);
+    }
+
+    /**
+     * @deprecated Use {@link #get(com.google.genai.gaos.models.operations.GetAgentRequest)} with {@link com.google.genai.gaos.models.operations.GetAgentRequest#builder()} instead.
+     */
+    @Deprecated
+    public com.google.genai.gaos.models.operations.GetAgentResponse get(@jakarta.annotation.Nullable String apiVersion, @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nullable com.google.genai.gaos.utils.Options options) {
+        com.google.genai.gaos.models.operations.GetAgentRequest _compatRequest = com.google.genai.gaos.models.operations.GetAgentRequest.builder()
+                .apiVersion(apiVersion)
+                .id(id)
+                .build();
+        return this.get(_compatRequest, options);
+    }
 }

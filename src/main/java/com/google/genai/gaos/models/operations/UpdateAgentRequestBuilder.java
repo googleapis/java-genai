@@ -22,52 +22,22 @@ package com.google.genai.gaos.models.operations;
 import static com.google.genai.gaos.operations.Operations.RequestOperation;
 
 import com.google.genai.gaos.SDKConfiguration;
-import com.google.genai.gaos.models.agents.AgentUpdate;
 import com.google.genai.gaos.operations.UpdateAgent;
 import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 
 public class UpdateAgentRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final UpdateAgentRequest.Builder pojoBuilder;
     private UpdateAgentRequest request;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public UpdateAgentRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = UpdateAgentRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public UpdateAgentRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public UpdateAgentRequestBuilder id(@Nonnull String id) {
-        this.pojoBuilder.id(id);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public UpdateAgentRequestBuilder updateMask(@Nullable String updateMask) {
-        this.pojoBuilder.updateMask(updateMask);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public UpdateAgentRequestBuilder body(@Nonnull AgentUpdate body) {
-        this.pojoBuilder.body(body);
-        this._setterCalled = true;
-        return this;
     }
 
     public UpdateAgentRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -75,10 +45,12 @@ public class UpdateAgentRequestBuilder {
         return this;
     }
 
+    public UpdateAgentRequestBuilder request(@Nonnull UpdateAgentRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        return this;
+    }
+
     private UpdateAgentRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
-        }
         return this.request;
     }
     

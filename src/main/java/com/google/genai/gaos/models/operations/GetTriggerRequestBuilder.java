@@ -28,33 +28,18 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 
 public class GetTriggerRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final GetTriggerRequest.Builder pojoBuilder;
     private GetTriggerRequest request;
+    private com.google.genai.gaos.models.operations.GetTriggerRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.GetTriggerRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public GetTriggerRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = GetTriggerRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public GetTriggerRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public GetTriggerRequestBuilder id(@Nonnull String id) {
-        this.pojoBuilder.id(id);
-        this._setterCalled = true;
-        return this;
     }
 
     public GetTriggerRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -62,11 +47,40 @@ public class GetTriggerRequestBuilder {
         return this;
     }
 
+    public GetTriggerRequestBuilder request(@Nonnull GetTriggerRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.GetTriggerRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private GetTriggerRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.GetTriggerRequest)} with {@link com.google.genai.gaos.models.operations.GetTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public GetTriggerRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.GetTriggerRequest)} with {@link com.google.genai.gaos.models.operations.GetTriggerRequest#builder()} instead.
+     */
+    @Deprecated
+    public GetTriggerRequestBuilder id(@jakarta.annotation.Nonnull String id) {
+        this.request = null;
+        this._compatBuilder.id(id);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public GetTriggerRequestBuilder header(String name, String value) {

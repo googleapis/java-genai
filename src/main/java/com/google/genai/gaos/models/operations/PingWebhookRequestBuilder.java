@@ -28,39 +28,18 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 
 public class PingWebhookRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final PingWebhookRequest.Builder pojoBuilder;
     private PingWebhookRequest request;
+    private com.google.genai.gaos.models.operations.PingWebhookRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.PingWebhookRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public PingWebhookRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = PingWebhookRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public PingWebhookRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public PingWebhookRequestBuilder id(@Nonnull String id) {
-        this.pojoBuilder.id(id);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public PingWebhookRequestBuilder body(@Nullable com.google.genai.gaos.models.webhooks.PingWebhookRequest body) {
-        this.pojoBuilder.body(body);
-        this._setterCalled = true;
-        return this;
     }
 
     public PingWebhookRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -68,11 +47,51 @@ public class PingWebhookRequestBuilder {
         return this;
     }
 
+    public PingWebhookRequestBuilder request(@Nonnull PingWebhookRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.PingWebhookRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private PingWebhookRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.PingWebhookRequest)} with {@link com.google.genai.gaos.models.operations.PingWebhookRequest#builder()} instead.
+     */
+    @Deprecated
+    public PingWebhookRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.PingWebhookRequest)} with {@link com.google.genai.gaos.models.operations.PingWebhookRequest#builder()} instead.
+     */
+    @Deprecated
+    public PingWebhookRequestBuilder id(@jakarta.annotation.Nonnull String id) {
+        this.request = null;
+        this._compatBuilder.id(id);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.PingWebhookRequest)} with {@link com.google.genai.gaos.models.operations.PingWebhookRequest#builder()} instead.
+     */
+    @Deprecated
+    public PingWebhookRequestBuilder body(@jakarta.annotation.Nullable com.google.genai.gaos.models.webhooks.PingWebhookRequest body) {
+        this.request = null;
+        this._compatBuilder.body(body);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public PingWebhookRequestBuilder header(String name, String value) {

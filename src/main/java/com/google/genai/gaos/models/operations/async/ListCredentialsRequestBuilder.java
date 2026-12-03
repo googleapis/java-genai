@@ -29,41 +29,20 @@ import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
-import jakarta.annotation.Nullable;
-import java.lang.Integer;
-import java.lang.String;
+import jakarta.annotation.Nonnull;
 import java.util.concurrent.CompletableFuture;
 
 public class ListCredentialsRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final ListCredentialsRequest.Builder pojoBuilder;
     private ListCredentialsRequest request;
+    private com.google.genai.gaos.models.operations.ListCredentialsRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.ListCredentialsRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public ListCredentialsRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = ListCredentialsRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public ListCredentialsRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public ListCredentialsRequestBuilder pageSize(@Nullable Integer pageSize) {
-        this.pojoBuilder.pageSize(pageSize);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public ListCredentialsRequestBuilder pageToken(@Nullable String pageToken) {
-        this.pojoBuilder.pageToken(pageToken);
-        this._setterCalled = true;
-        return this;
     }
 
     public ListCredentialsRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -71,11 +50,51 @@ public class ListCredentialsRequestBuilder {
         return this;
     }
 
+    public ListCredentialsRequestBuilder request(@Nonnull ListCredentialsRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.ListCredentialsRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private ListCredentialsRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.ListCredentialsRequest)} with {@link com.google.genai.gaos.models.operations.ListCredentialsRequest#builder()} instead.
+     */
+    @Deprecated
+    public ListCredentialsRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.ListCredentialsRequest)} with {@link com.google.genai.gaos.models.operations.ListCredentialsRequest#builder()} instead.
+     */
+    @Deprecated
+    public ListCredentialsRequestBuilder pageSize(@jakarta.annotation.Nullable Integer pageSize) {
+        this.request = null;
+        this._compatBuilder.pageSize(pageSize);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.ListCredentialsRequest)} with {@link com.google.genai.gaos.models.operations.ListCredentialsRequest#builder()} instead.
+     */
+    @Deprecated
+    public ListCredentialsRequestBuilder pageToken(@jakarta.annotation.Nullable String pageToken) {
+        this.request = null;
+        this._compatBuilder.pageToken(pageToken);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public ListCredentialsRequestBuilder header(String name, String value) {

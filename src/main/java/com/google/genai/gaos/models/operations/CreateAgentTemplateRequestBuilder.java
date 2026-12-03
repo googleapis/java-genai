@@ -22,40 +22,22 @@ package com.google.genai.gaos.models.operations;
 import static com.google.genai.gaos.operations.Operations.RequestOperation;
 
 import com.google.genai.gaos.SDKConfiguration;
-import com.google.genai.gaos.models.agents.AgentTemplateCreateParams;
 import com.google.genai.gaos.operations.CreateAgentTemplate;
 import com.google.genai.gaos.utils.Headers;
 import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 
 public class CreateAgentTemplateRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final CreateAgentTemplateRequest.Builder pojoBuilder;
     private CreateAgentTemplateRequest request;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public CreateAgentTemplateRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = CreateAgentTemplateRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public CreateAgentTemplateRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public CreateAgentTemplateRequestBuilder body(@Nonnull AgentTemplateCreateParams body) {
-        this.pojoBuilder.body(body);
-        this._setterCalled = true;
-        return this;
     }
 
     public CreateAgentTemplateRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -63,10 +45,12 @@ public class CreateAgentTemplateRequestBuilder {
         return this;
     }
 
+    public CreateAgentTemplateRequestBuilder request(@Nonnull CreateAgentTemplateRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        return this;
+    }
+
     private CreateAgentTemplateRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
-        }
         return this.request;
     }
     

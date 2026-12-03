@@ -22,7 +22,6 @@ package com.google.genai.gaos.models.operations.async;
 import static com.google.genai.gaos.operations.Operations.AsyncRequestOperation;
 
 import com.google.genai.gaos.SDKConfiguration;
-import com.google.genai.gaos.models.credentials.CredentialUpdate;
 import com.google.genai.gaos.models.operations.UpdateCredentialRequest;
 import com.google.genai.gaos.operations.Operations;
 import com.google.genai.gaos.operations.UpdateCredential;
@@ -31,46 +30,19 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
-import java.lang.String;
 import java.util.concurrent.CompletableFuture;
 
 public class UpdateCredentialRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers();
-    private final UpdateCredentialRequest.Builder pojoBuilder;
     private UpdateCredentialRequest request;
+    private com.google.genai.gaos.models.operations.UpdateCredentialRequest.Builder _compatBuilder = com.google.genai.gaos.models.operations.UpdateCredentialRequest.builder();
+    private boolean _compatSetterCalled;
     private final Options.Builder optionsBuilder;
-    private boolean _setterCalled;
 
     public UpdateCredentialRequestBuilder(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
-        this.pojoBuilder = UpdateCredentialRequest.builder();
         this.optionsBuilder = Options.builder();
-    }
-
-    public UpdateCredentialRequestBuilder apiVersion(@Nullable String apiVersion) {
-        this.pojoBuilder.apiVersion(apiVersion);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public UpdateCredentialRequestBuilder id(@Nonnull String id) {
-        this.pojoBuilder.id(id);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public UpdateCredentialRequestBuilder updateMask(@Nullable String updateMask) {
-        this.pojoBuilder.updateMask(updateMask);
-        this._setterCalled = true;
-        return this;
-    }
-
-    public UpdateCredentialRequestBuilder body(@Nonnull CredentialUpdate body) {
-        this.pojoBuilder.body(body);
-        this._setterCalled = true;
-        return this;
     }
 
     public UpdateCredentialRequestBuilder retryConfig(RetryConfig retryConfig) {
@@ -78,11 +50,62 @@ public class UpdateCredentialRequestBuilder {
         return this;
     }
 
+    public UpdateCredentialRequestBuilder request(@Nonnull UpdateCredentialRequest request) {
+        this.request = Utils.checkNotNull(request, "request");
+        this._compatBuilder = com.google.genai.gaos.models.operations.UpdateCredentialRequest.builder();
+        this._compatSetterCalled = false;
+        return this;
+    }
+
     private UpdateCredentialRequest _buildRequest() {
-        if (this._setterCalled) {
-            this.request = this.pojoBuilder.build();
+        if (this.request == null && this._compatSetterCalled) {
+            return this._compatBuilder.build();
         }
         return this.request;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.UpdateCredentialRequest)} with {@link com.google.genai.gaos.models.operations.UpdateCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public UpdateCredentialRequestBuilder apiVersion(@jakarta.annotation.Nullable String apiVersion) {
+        this.request = null;
+        this._compatBuilder.apiVersion(apiVersion);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.UpdateCredentialRequest)} with {@link com.google.genai.gaos.models.operations.UpdateCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public UpdateCredentialRequestBuilder id(@jakarta.annotation.Nonnull String id) {
+        this.request = null;
+        this._compatBuilder.id(id);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.UpdateCredentialRequest)} with {@link com.google.genai.gaos.models.operations.UpdateCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public UpdateCredentialRequestBuilder updateMask(@jakarta.annotation.Nullable String updateMask) {
+        this.request = null;
+        this._compatBuilder.updateMask(updateMask);
+        this._compatSetterCalled = true;
+        return this;
+    }
+
+    /**
+     * @deprecated Use {@link #request(com.google.genai.gaos.models.operations.UpdateCredentialRequest)} with {@link com.google.genai.gaos.models.operations.UpdateCredentialRequest#builder()} instead.
+     */
+    @Deprecated
+    public UpdateCredentialRequestBuilder body(@jakarta.annotation.Nonnull com.google.genai.gaos.models.credentials.CredentialUpdate body) {
+        this.request = null;
+        this._compatBuilder.body(body);
+        this._compatSetterCalled = true;
+        return this;
     }
     
     public UpdateCredentialRequestBuilder header(String name, String value) {
