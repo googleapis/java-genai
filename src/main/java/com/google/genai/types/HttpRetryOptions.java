@@ -64,8 +64,8 @@ public abstract class HttpRetryOptions extends JsonSerializable {
   public abstract Optional<Double> jitter();
 
   /**
-   * List of HTTP status codes that should trigger a retry. If not specified, a default set of
-   * retryable codes (408, 429, and 5xx) may be used.
+   * List of HTTP status codes that should trigger a retry. If not specified, the default retryable
+   * codes are 408, 429, 500, 502, 503, 504, and 529.
    */
   @JsonProperty("httpStatusCodes")
   public abstract Optional<List<Integer>> httpStatusCodes();
@@ -186,7 +186,7 @@ public abstract class HttpRetryOptions extends JsonSerializable {
      * Setter for httpStatusCodes.
      *
      * <p>httpStatusCodes: List of HTTP status codes that should trigger a retry. If not specified,
-     * a default set of retryable codes (408, 429, and 5xx) may be used.
+     * the default retryable codes are 408, 429, 500, 502, 503, 504, and 529.
      */
     @JsonProperty("httpStatusCodes")
     public abstract Builder httpStatusCodes(List<Integer> httpStatusCodes);
@@ -195,7 +195,7 @@ public abstract class HttpRetryOptions extends JsonSerializable {
      * Setter for httpStatusCodes.
      *
      * <p>httpStatusCodes: List of HTTP status codes that should trigger a retry. If not specified,
-     * a default set of retryable codes (408, 429, and 5xx) may be used.
+     * the default retryable codes are 408, 429, 500, 502, 503, 504, and 529.
      */
     @CanIgnoreReturnValue
     public Builder httpStatusCodes(Integer... httpStatusCodes) {

@@ -201,7 +201,7 @@ class RetryInterceptorTest {
   @Test
   void testIntercept_defaultHttpStatusCodes_retriesWithDefaultCodes() throws Exception {
     HttpRetryOptions defaultRetryOptions =
-        HttpRetryOptions.builder().attempts(7).initialDelay(0.0).build();
+        HttpRetryOptions.builder().attempts(8).initialDelay(0.0).build();
     RetryInterceptor interceptorSpy = spy(new RetryInterceptor(defaultRetryOptions));
     when(chain.proceed(baseRequest))
         .thenReturn(createMockResponse(408))
@@ -210,11 +210,12 @@ class RetryInterceptorTest {
         .thenReturn(createMockResponse(502))
         .thenReturn(createMockResponse(503))
         .thenReturn(createMockResponse(504))
+        .thenReturn(createMockResponse(529))
         .thenReturn(successResponse);
 
     Response response = interceptorSpy.intercept(chain);
 
-    verify(chain, times(7)).proceed(baseRequest);
+    verify(chain, times(8)).proceed(baseRequest);
     assertEquals(200, response.code());
   }
 

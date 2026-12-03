@@ -205,6 +205,11 @@ HttpOptions httpOptions = HttpOptions.builder()
   .build();
 ```
 
+If `httpStatusCodes` is not set, the SDK retries 408, 429, 500, 502, 503, 504,
+and 529. A 529 (overloaded) response that still fails after the last attempt is
+thrown as a `ServerException`, like other 5xx statuses, not as a
+`ClientException`.
+
 Since HttpRetryOptions is part of HttpOptions, it supports being set at the
 client level (as shown) or on a per-request basis. Note that Providing
 `HttpRetryOptions` for a specific request will completely override any default
