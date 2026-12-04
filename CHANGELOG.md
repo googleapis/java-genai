@@ -6,7 +6,7 @@
 ### Features
 
 * **java:** add request-object overloads across GAOS SDK and deprecate positional overloads ([8f2f499](https://github.com/googleapis/java-genai/commit/8f2f499ec46ce6d25251a88c5fea4161de895f58))
-* retry HTTP 529 by default; 529 is raised as a server error, and 429 is still retried ([127b85c](https://github.com/googleapis/java-genai/commit/127b85ceb5cf9dcd5038fa44f43a756a3f90d22d))
+* retry HTTP 529 by default; 529 is raised as a server error, and 429 is still retried ([127b85c](https://github.com/googleapis/java-genai/commit/127b85ceb5cf9dcd5038fa44f43a756a3f90d22d)) (this feature will be ready after Jan 15 2027)
 
 
 ### Bug Fixes
