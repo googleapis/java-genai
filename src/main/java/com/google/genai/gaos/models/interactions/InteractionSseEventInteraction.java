@@ -112,6 +112,11 @@ public class InteractionSseEventInteraction {
     @JsonProperty("usage")
     private Usage usage;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public InteractionSseEventInteraction(
             @JsonProperty("agent") @Nullable String agent,
@@ -140,6 +145,11 @@ public class InteractionSseEventInteraction {
         this.usage = usage;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public InteractionSseEventInteraction(
             @Nonnull String id,
             @Nonnull InteractionSseEventInteractionStatus status) {

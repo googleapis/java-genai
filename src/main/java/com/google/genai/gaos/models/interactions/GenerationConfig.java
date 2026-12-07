@@ -137,6 +137,11 @@ public class GenerationConfig {
     @JsonProperty("video_config")
     private VideoConfig videoConfig;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GenerationConfig(
             @JsonProperty("image_config") @Nullable ImageConfig imageConfig,
@@ -165,6 +170,53 @@ public class GenerationConfig {
         this.topP = topP;
         this.transcriptionConfig = transcriptionConfig;
         this.videoConfig = videoConfig;
+    }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public GenerationConfig(
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.ImageConfig imageConfig,
+            @jakarta.annotation.Nullable Integer maxOutputTokens,
+            @jakarta.annotation.Nullable Integer seed,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.SpeechConfigUnion speechConfig,
+            @jakarta.annotation.Nullable java.util.List<String> stopSequences,
+            @jakarta.annotation.Nullable Float temperature,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.ThinkingLevel thinkingLevel,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.ThinkingSummaries thinkingSummaries,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.ToolChoice toolChoice,
+            @jakarta.annotation.Nullable Float topP,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.TranscriptionConfig transcriptionConfig,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.VideoConfig videoConfig) {
+        GenerationConfig _built = GenerationConfig.builder()
+                .imageConfig(imageConfig)
+                .maxOutputTokens(maxOutputTokens)
+                .seed(seed)
+                .speechConfig(speechConfig)
+                .stopSequences(stopSequences)
+                .temperature(temperature)
+                .thinkingLevel(thinkingLevel)
+                .thinkingSummaries(thinkingSummaries)
+                .toolChoice(toolChoice)
+                .topP(topP)
+                .transcriptionConfig(transcriptionConfig)
+                .videoConfig(videoConfig)
+                .build();
+        this.imageConfig = _built.imageConfig;
+        this.maxOutputTokens = _built.maxOutputTokens;
+        this.seed = _built.seed;
+        this.speechConfig = _built.speechConfig;
+        this.stopSequences = _built.stopSequences;
+        this.streamFunctionCallArguments = _built.streamFunctionCallArguments;
+        this.temperature = _built.temperature;
+        this.thinkingLevel = _built.thinkingLevel;
+        this.thinkingSummaries = _built.thinkingSummaries;
+        this.toolChoice = _built.toolChoice;
+        this.topP = _built.topP;
+        this.transcriptionConfig = _built.transcriptionConfig;
+        this.videoConfig = _built.videoConfig;
     }
     
     public GenerationConfig() {

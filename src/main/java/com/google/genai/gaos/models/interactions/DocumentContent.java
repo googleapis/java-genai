@@ -75,6 +75,11 @@ public class DocumentContent implements Content, FunctionResultSubcontent, Decis
     @JsonProperty("uri")
     private String uri;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public DocumentContent(
             @JsonProperty("data") @Nullable String data,
@@ -89,22 +94,32 @@ public class DocumentContent implements Content, FunctionResultSubcontent, Decis
         this.type = Builder._SINGLETON_VALUE_Type.value();
         this.uri = uri;
     }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public DocumentContent(
+            @jakarta.annotation.Nullable String data,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.DocumentContentMimeType mimeType,
+            @jakarta.annotation.Nullable String uri) {
+        DocumentContent _built = DocumentContent.builder()
+                .data(data)
+                .mimeType(mimeType)
+                .uri(uri)
+                .build();
+        this.data = _built.data;
+        this.mimeType = _built.mimeType;
+        this.processing = _built.processing;
+        this.resolution = _built.resolution;
+        this.type = _built.type;
+        this.uri = _built.uri;
+    }
     
     public DocumentContent() {
         this(null, null, null,
             null, null);
-    }
-
-    /**
-     * Retained for source and binary compatibility with SDK versions that predate
-     * {@code processing} and {@code resolution}. Prefer {@link #builder()}.
-     */
-    public DocumentContent(
-            @Nullable String data,
-            @Nullable DocumentContentMimeType mimeType,
-            @Nullable String uri) {
-        this(data, mimeType, null,
-            null, uri);
     }
 
     /**

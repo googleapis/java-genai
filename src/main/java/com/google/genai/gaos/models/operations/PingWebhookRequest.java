@@ -48,6 +48,11 @@ public class PingWebhookRequest {
     @SpeakeasyMetadata("request:mediaType=application/json")
     private com.google.genai.gaos.models.webhooks.PingWebhookRequest body;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public PingWebhookRequest(
             @Nullable String apiVersion,
@@ -59,6 +64,11 @@ public class PingWebhookRequest {
         this.body = body;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public PingWebhookRequest(
             @Nonnull String id) {
         this(null, id, null);

@@ -68,6 +68,11 @@ public class GoogleSearchCallStep implements Step {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GoogleSearchCallStep(
             @JsonProperty("arguments") @Nonnull GoogleSearchCallArguments arguments,
@@ -83,6 +88,11 @@ public class GoogleSearchCallStep implements Step {
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public GoogleSearchCallStep(
             @Nonnull GoogleSearchCallArguments arguments,
             @Nonnull String id) {

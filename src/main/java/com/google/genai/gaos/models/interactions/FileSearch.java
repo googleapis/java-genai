@@ -64,6 +64,11 @@ public class FileSearch implements Tool {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public FileSearch(
             @JsonProperty("file_search_store_names") @Nullable List<String> fileSearchStoreNames,

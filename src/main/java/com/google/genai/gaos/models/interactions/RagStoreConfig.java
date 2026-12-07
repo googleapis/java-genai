@@ -73,6 +73,11 @@ public class RagStoreConfig {
     @Deprecated
     private Double vectorDistanceThreshold;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public RagStoreConfig(
             @JsonProperty("rag_resources") @Nullable List<RagResource> ragResources,

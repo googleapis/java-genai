@@ -46,6 +46,11 @@ public class GoogleMapsResult {
     @JsonProperty("widget_context_token")
     private String widgetContextToken;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GoogleMapsResult(
             @JsonProperty("places") @Nullable List<GoogleMapsResultPlaces> places,

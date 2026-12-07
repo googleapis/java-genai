@@ -60,6 +60,11 @@ public class SpreadsheetProcessingOptions {
     @JsonProperty("visible_cells")
     private String visibleCells;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public SpreadsheetProcessingOptions(
             @JsonProperty("content_layers") @Nullable List<SpreadsheetProcessingOptionsContentLayer> contentLayers,

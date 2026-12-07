@@ -62,6 +62,11 @@ public class GoogleMapsCallStep implements Step {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GoogleMapsCallStep(
             @JsonProperty("arguments") @Nullable GoogleMapsCallArguments arguments,
@@ -74,6 +79,11 @@ public class GoogleMapsCallStep implements Step {
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public GoogleMapsCallStep(
             @Nonnull String id) {
         this(null, id, null);

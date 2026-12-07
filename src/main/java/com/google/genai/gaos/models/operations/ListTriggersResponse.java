@@ -52,6 +52,11 @@ public class ListTriggersResponse implements Response {
      */
     private com.google.genai.gaos.models.triggers.ListTriggersResponse listTriggersResponse;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ListTriggersResponse(
             @Nonnull String contentType,
@@ -66,6 +71,11 @@ public class ListTriggersResponse implements Response {
         this.listTriggersResponse = listTriggersResponse;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public ListTriggersResponse(
             @Nonnull String contentType,
             int statusCode,

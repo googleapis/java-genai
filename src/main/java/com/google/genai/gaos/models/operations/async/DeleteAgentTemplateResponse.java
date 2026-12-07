@@ -53,6 +53,11 @@ public class DeleteAgentTemplateResponse implements AsyncResponse {
      */
     private Empty empty;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public DeleteAgentTemplateResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class DeleteAgentTemplateResponse implements AsyncResponse {
         this.empty = empty;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public DeleteAgentTemplateResponse(
             @Nonnull String contentType,
             int statusCode,

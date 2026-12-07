@@ -89,6 +89,11 @@ public class Environment {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public Environment(
             @JsonProperty("custom_config") @Nullable Map<String, Object> customConfig,
@@ -104,6 +109,31 @@ public class Environment {
         this.network = network;
         this.sources = sources;
         this.type = Builder._SINGLETON_VALUE_Type.value();
+    }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public Environment(
+            @jakarta.annotation.Nullable java.util.Map<String, com.google.genai.gaos.models.interactions.Env> env,
+            @jakarta.annotation.Nullable String environmentId,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.Network network,
+            @jakarta.annotation.Nullable java.util.List<com.google.genai.gaos.models.interactions.Source> sources) {
+        Environment _built = Environment.builder()
+                .env(env)
+                .environmentId(environmentId)
+                .network(network)
+                .sources(sources)
+                .build();
+        this.customConfig = _built.customConfig;
+        this.env = _built.env;
+        this.environmentId = _built.environmentId;
+        this.mode = _built.mode;
+        this.network = _built.network;
+        this.sources = _built.sources;
+        this.type = _built.type;
     }
     
     public Environment() {

@@ -68,6 +68,11 @@ public class GetEnvironmentFilesRequest {
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=recursive")
     private Boolean recursive;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GetEnvironmentFilesRequest(
             @Nullable String apiVersion,
@@ -86,6 +91,11 @@ public class GetEnvironmentFilesRequest {
         this.recursive = recursive;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public GetEnvironmentFilesRequest(
             @Nonnull String environment,
             @Nonnull String path) {

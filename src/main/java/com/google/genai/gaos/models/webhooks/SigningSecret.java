@@ -50,6 +50,11 @@ public class SigningSecret {
     @JsonProperty("truncated_secret")
     private String truncatedSecret;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public SigningSecret(
             @JsonProperty("expire_time") @Nullable OffsetDateTime expireTime,

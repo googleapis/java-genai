@@ -69,6 +69,11 @@ public class InteractionStatusUpdate implements InteractionSSEEvent {
     @JsonProperty("usage")
     private Usage usage;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public InteractionStatusUpdate(
             @JsonProperty("continuation_token") @Nullable String continuationToken,
@@ -86,6 +91,11 @@ public class InteractionStatusUpdate implements InteractionSSEEvent {
         this.usage = usage;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public InteractionStatusUpdate(
             @Nonnull String interactionId,
             @Nonnull InteractionStatusUpdateStatus status) {

@@ -72,6 +72,11 @@ public class EnvironmentVariableConfig implements CredentialCreateParams {
     @JsonProperty("value")
     private String value;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public EnvironmentVariableConfig(
             @JsonProperty("id") @Nonnull String id,
@@ -88,6 +93,11 @@ public class EnvironmentVariableConfig implements CredentialCreateParams {
             .orElseThrow(() -> new IllegalArgumentException("value cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public EnvironmentVariableConfig(
             @Nonnull String id,
             @Nonnull EnvironmentVariableConfigInjectionLocation injectionLocation,

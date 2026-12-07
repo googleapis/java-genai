@@ -334,7 +334,7 @@ public final class InteractionContinuation {
       } else {
         hopBody = body;
       }
-      return new CreateInteractionRequest(request.apiVersion().orElse(null), hopBody);
+      return CreateInteractionRequest.builder().apiVersion(request.apiVersion().orElse(null)).body(hopBody).build();
     }
   }
 

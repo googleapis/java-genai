@@ -51,6 +51,11 @@ public class ListTriggerExecutionsResponse {
     @JsonProperty("trigger_executions")
     private List<TriggerExecution> triggerExecutions;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ListTriggerExecutionsResponse(
             @JsonProperty("next_page_token") @Nullable String nextPageToken,

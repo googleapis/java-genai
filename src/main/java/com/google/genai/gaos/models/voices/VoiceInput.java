@@ -144,6 +144,11 @@ public class VoiceInput {
     @JsonProperty("type")
     private VoiceType type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public VoiceInput(
             @JsonProperty("accent") @Nullable String accent,
@@ -177,6 +182,11 @@ public class VoiceInput {
             .orElseThrow(() -> new IllegalArgumentException("type cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public VoiceInput(
             @Nonnull VoiceType type) {
         this(null, null, null,

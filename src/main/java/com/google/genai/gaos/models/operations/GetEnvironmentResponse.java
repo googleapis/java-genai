@@ -53,6 +53,11 @@ public class GetEnvironmentResponse implements Response {
      */
     private Environment environment;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GetEnvironmentResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class GetEnvironmentResponse implements Response {
         this.environment = environment;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public GetEnvironmentResponse(
             @Nonnull String contentType,
             int statusCode,

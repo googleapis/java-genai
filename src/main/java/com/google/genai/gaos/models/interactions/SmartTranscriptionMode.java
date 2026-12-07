@@ -50,6 +50,11 @@ public class SmartTranscriptionMode implements TranscriptionMode {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public SmartTranscriptionMode(
             @JsonProperty("source_text") @Nullable String sourceText) {

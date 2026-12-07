@@ -60,6 +60,11 @@ public class PageProcessingOptions {
     @JsonProperty("start_page")
     private Integer startPage;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public PageProcessingOptions(
             @JsonProperty("content_layers") @Nullable List<PageProcessingOptionsContentLayer> contentLayers,

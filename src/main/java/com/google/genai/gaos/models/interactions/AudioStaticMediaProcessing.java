@@ -56,6 +56,11 @@ public class AudioStaticMediaProcessing {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public AudioStaticMediaProcessing(
             @JsonProperty("end_offset") @Nullable String endOffset,

@@ -57,6 +57,11 @@ public class ReviewSnippet {
     @JsonProperty("url")
     private String url;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ReviewSnippet(
             @JsonProperty("review_id") @Nullable String reviewId,

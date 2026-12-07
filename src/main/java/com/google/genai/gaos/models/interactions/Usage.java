@@ -122,6 +122,11 @@ public class Usage {
     @JsonProperty("total_tool_use_tokens")
     private Integer totalToolUseTokens;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public Usage(
             @JsonProperty("cached_tokens_by_modality") @Nullable List<ModalityTokens> cachedTokensByModality,

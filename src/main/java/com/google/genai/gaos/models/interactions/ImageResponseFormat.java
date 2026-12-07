@@ -69,6 +69,11 @@ public class ImageResponseFormat {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ImageResponseFormat(
             @JsonProperty("aspect_ratio") @Nullable ImageResponseFormatAspectRatio aspectRatio,

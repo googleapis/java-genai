@@ -56,6 +56,11 @@ public class ProcessingCallStep implements Step {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ProcessingCallStep(
             @JsonProperty("id") @Nonnull String id,
@@ -66,6 +71,11 @@ public class ProcessingCallStep implements Step {
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public ProcessingCallStep(
             @Nonnull String id) {
         this(id, null);

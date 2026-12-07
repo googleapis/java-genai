@@ -56,6 +56,11 @@ public class UpdateCredentialRequest {
     @SpeakeasyMetadata("request:mediaType=application/json")
     private CredentialUpdate body;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public UpdateCredentialRequest(
             @Nullable String apiVersion,
@@ -70,6 +75,11 @@ public class UpdateCredentialRequest {
             .orElseThrow(() -> new IllegalArgumentException("body cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public UpdateCredentialRequest(
             @Nonnull String id,
             @Nonnull CredentialUpdate body) {

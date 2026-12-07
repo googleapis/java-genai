@@ -46,6 +46,11 @@ public class AgentTemplateListResponse {
     @JsonProperty("next_page_token")
     private String nextPageToken;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public AgentTemplateListResponse(
             @JsonProperty("agent_templates") @Nullable List<AgentTemplate> agentTemplates,

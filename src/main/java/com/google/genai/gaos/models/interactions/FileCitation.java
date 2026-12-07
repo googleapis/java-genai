@@ -102,6 +102,11 @@ public class FileCitation implements Annotation {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public FileCitation(
             @JsonProperty("custom_metadata") @Nullable Map<String, Object> customMetadata,

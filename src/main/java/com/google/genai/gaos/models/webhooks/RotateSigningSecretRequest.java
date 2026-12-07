@@ -42,6 +42,11 @@ public class RotateSigningSecretRequest {
     @JsonProperty("revocation_behavior")
     private RevocationBehavior revocationBehavior;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public RotateSigningSecretRequest(
             @JsonProperty("revocation_behavior") @Nullable RevocationBehavior revocationBehavior) {

@@ -64,6 +64,11 @@ public class RagRetrievalConfig {
     @JsonProperty("top_k")
     private Integer topK;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public RagRetrievalConfig(
             @JsonProperty("filter") @Nullable Filter filter,

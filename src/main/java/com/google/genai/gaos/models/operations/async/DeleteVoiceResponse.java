@@ -52,6 +52,11 @@ public class DeleteVoiceResponse implements AsyncResponse {
      */
     private com.google.genai.gaos.models.voices.DeleteVoiceResponse deleteVoiceResponse;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public DeleteVoiceResponse(
             @Nonnull String contentType,
@@ -66,6 +71,11 @@ public class DeleteVoiceResponse implements AsyncResponse {
         this.deleteVoiceResponse = deleteVoiceResponse;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public DeleteVoiceResponse(
             @Nonnull String contentType,
             int statusCode,

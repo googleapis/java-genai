@@ -52,6 +52,11 @@ public class GoogleMapsResultDelta implements StepDeltaData {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GoogleMapsResultDelta(
             @JsonProperty("result") @Nullable List<GoogleMapsResult> result,

@@ -46,6 +46,11 @@ public class AudioData {
     @JsonProperty("mime_type")
     private String mimeType;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public AudioData(
             @JsonProperty("data") @Nonnull String data,

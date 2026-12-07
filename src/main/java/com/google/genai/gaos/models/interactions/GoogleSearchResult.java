@@ -42,6 +42,11 @@ public class GoogleSearchResult {
     @JsonProperty("search_suggestions")
     private String searchSuggestions;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GoogleSearchResult(
             @JsonProperty("search_suggestions") @Nullable String searchSuggestions) {

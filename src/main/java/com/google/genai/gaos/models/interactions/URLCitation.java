@@ -72,6 +72,11 @@ public class URLCitation implements Annotation {
     @JsonProperty("url")
     private String url;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public URLCitation(
             @JsonProperty("end_index") @Nullable Integer endIndex,

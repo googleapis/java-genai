@@ -43,6 +43,11 @@ public class CreateTriggerRequest {
     @SpeakeasyMetadata("request:mediaType=application/json")
     private TriggerCreateParams body;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateTriggerRequest(
             @Nullable String apiVersion,
@@ -52,6 +57,11 @@ public class CreateTriggerRequest {
             .orElseThrow(() -> new IllegalArgumentException("body cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CreateTriggerRequest(
             @Nonnull TriggerCreateParams body) {
         this(null, body);

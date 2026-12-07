@@ -78,6 +78,11 @@ public class AudioDelta implements StepDeltaData {
     @JsonProperty("uri")
     private String uri;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public AudioDelta(
             @JsonProperty("channels") @Nullable Integer channels,

@@ -56,6 +56,11 @@ public class ListEnvironmentsRequest {
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=page_token")
     private String pageToken;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ListEnvironmentsRequest(
             @Nullable String apiVersion,
@@ -69,15 +74,23 @@ public class ListEnvironmentsRequest {
     }
 
     /**
-     * @deprecated Use {@link #builder()} or
-     *     {@link #ListEnvironmentsRequest(String, EnvironmentMode, Integer, String)}.
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
      */
     @Deprecated
     public ListEnvironmentsRequest(
-            @Nullable String apiVersion,
-            @Nullable Integer pageSize,
-            @Nullable String pageToken) {
-        this(apiVersion, null, pageSize, pageToken);
+            @jakarta.annotation.Nullable String apiVersion,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageToken) {
+        ListEnvironmentsRequest _built = ListEnvironmentsRequest.builder()
+                .apiVersion(apiVersion)
+                .pageSize(pageSize)
+                .pageToken(pageToken)
+                .build();
+        this.apiVersion = _built.apiVersion;
+        this.mode = _built.mode;
+        this.pageSize = _built.pageSize;
+        this.pageToken = _built.pageToken;
     }
     
     public ListEnvironmentsRequest() {

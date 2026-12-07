@@ -39,6 +39,11 @@ public class ToolSearchCallStepArguments {
     @JsonProperty("function_names")
     private List<String> functionNames;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ToolSearchCallStepArguments(
             @JsonProperty("function_names") @Nullable List<String> functionNames) {

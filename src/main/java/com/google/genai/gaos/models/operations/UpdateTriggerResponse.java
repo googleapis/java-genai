@@ -53,6 +53,11 @@ public class UpdateTriggerResponse implements Response {
      */
     private Trigger trigger;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public UpdateTriggerResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class UpdateTriggerResponse implements Response {
         this.trigger = trigger;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public UpdateTriggerResponse(
             @Nonnull String contentType,
             int statusCode,

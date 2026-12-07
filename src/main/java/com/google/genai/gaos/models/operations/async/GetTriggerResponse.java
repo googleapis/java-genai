@@ -53,6 +53,11 @@ public class GetTriggerResponse implements AsyncResponse {
      */
     private Trigger trigger;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GetTriggerResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class GetTriggerResponse implements AsyncResponse {
         this.trigger = trigger;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public GetTriggerResponse(
             @Nonnull String contentType,
             int statusCode,

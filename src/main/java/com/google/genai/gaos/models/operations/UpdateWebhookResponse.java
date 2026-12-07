@@ -53,6 +53,11 @@ public class UpdateWebhookResponse implements Response {
      */
     private Webhook webhook;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public UpdateWebhookResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class UpdateWebhookResponse implements Response {
         this.webhook = webhook;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public UpdateWebhookResponse(
             @Nonnull String contentType,
             int statusCode,

@@ -55,6 +55,11 @@ public class UpdateAgentRequest {
     @SpeakeasyMetadata("request:mediaType=application/json")
     private AgentUpdate body;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public UpdateAgentRequest(
             @Nullable String apiVersion,
@@ -69,6 +74,11 @@ public class UpdateAgentRequest {
             .orElseThrow(() -> new IllegalArgumentException("body cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public UpdateAgentRequest(
             @Nonnull String id,
             @Nonnull AgentUpdate body) {

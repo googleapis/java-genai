@@ -70,6 +70,11 @@ public class ScoreAnswer implements Answer {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ScoreAnswer(
             @JsonProperty("confidence") double confidence,

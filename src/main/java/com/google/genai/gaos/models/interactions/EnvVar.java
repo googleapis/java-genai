@@ -49,6 +49,11 @@ public class EnvVar {
     @JsonProperty("value")
     private String value;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public EnvVar(
             @JsonProperty("credential") @Nullable String credential,

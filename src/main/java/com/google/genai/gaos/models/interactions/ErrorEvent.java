@@ -52,6 +52,11 @@ public class ErrorEvent implements InteractionSSEEvent {
     @JsonProperty("event_type")
     private String eventType;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ErrorEvent(
             @JsonProperty("error") @Nullable Error error,

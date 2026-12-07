@@ -42,6 +42,11 @@ public class WebhookRotateSigningSecretResponse {
     @JsonProperty("secret")
     private String secret;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public WebhookRotateSigningSecretResponse(
             @JsonProperty("secret") @Nullable String secret) {

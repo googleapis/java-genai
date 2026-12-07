@@ -55,6 +55,11 @@ public class CreateInteractionRequest {
      */
     private Duration timeout;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateInteractionRequest(
             @Nullable String apiVersion,
@@ -62,6 +67,11 @@ public class CreateInteractionRequest {
         this(apiVersion, body, null, null);
     }
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional parameters do not shift positional
+     *     constructor arguments.
+     */
+    @Deprecated
     public CreateInteractionRequest(
             @Nullable String apiVersion,
             @Nonnull CreateInteractionRequestBody body,
@@ -74,6 +84,11 @@ public class CreateInteractionRequest {
         this.timeout = timeout;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CreateInteractionRequest(
             @Nonnull CreateInteractionRequestBody body) {
         this(null, body);

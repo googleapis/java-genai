@@ -50,6 +50,11 @@ public class SpeakerConfig {
     @JsonProperty("text_normalization")
     private TextNormalization textNormalization;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public SpeakerConfig(
             @JsonProperty("speakers") @Nullable List<SpeechConfig> speakers,
@@ -57,17 +62,23 @@ public class SpeakerConfig {
         this.speakers = speakers;
         this.textNormalization = textNormalization;
     }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public SpeakerConfig(
+            @jakarta.annotation.Nullable java.util.List<com.google.genai.gaos.models.interactions.SpeechConfig> speakers) {
+        SpeakerConfig _built = SpeakerConfig.builder()
+                .speakers(speakers)
+                .build();
+        this.speakers = _built.speakers;
+        this.textNormalization = _built.textNormalization;
+    }
     
     public SpeakerConfig() {
         this(null, null);
-    }
-
-    /**
-     * Retained for source and binary compatibility with SDK versions that predate
-     * {@code text_normalization}. Prefer {@link #builder()}.
-     */
-    public SpeakerConfig(@Nullable List<SpeechConfig> speakers) {
-        this(speakers, null);
     }
 
     /**

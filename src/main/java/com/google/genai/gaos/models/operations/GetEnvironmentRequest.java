@@ -43,6 +43,11 @@ public class GetEnvironmentRequest {
     @SpeakeasyMetadata("pathParam:style=simple,explode=false,name=id")
     private String id;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GetEnvironmentRequest(
             @Nullable String apiVersion,
@@ -52,6 +57,11 @@ public class GetEnvironmentRequest {
             .orElseThrow(() -> new IllegalArgumentException("id cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public GetEnvironmentRequest(
             @Nonnull String id) {
         this(null, id);

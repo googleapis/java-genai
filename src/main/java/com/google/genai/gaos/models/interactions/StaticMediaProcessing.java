@@ -70,6 +70,11 @@ public class StaticMediaProcessing {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public StaticMediaProcessing(
             @JsonProperty("content_layers") @Nullable List<StaticMediaProcessingContentLayer> contentLayers,
@@ -82,22 +87,31 @@ public class StaticMediaProcessing {
         this.startOffset = startOffset;
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public StaticMediaProcessing(
+            @jakarta.annotation.Nullable String endOffset,
+            @jakarta.annotation.Nullable Double fps,
+            @jakarta.annotation.Nullable String startOffset) {
+        StaticMediaProcessing _built = StaticMediaProcessing.builder()
+                .endOffset(endOffset)
+                .fps(fps)
+                .startOffset(startOffset)
+                .build();
+        this.contentLayers = _built.contentLayers;
+        this.endOffset = _built.endOffset;
+        this.fps = _built.fps;
+        this.startOffset = _built.startOffset;
+        this.type = _built.type;
+    }
     
     public StaticMediaProcessing() {
         this(null, null, null,
             null);
-    }
-
-    /**
-     * Retained for source and binary compatibility with SDK versions that predate
-     * {@code content_layers}. Prefer {@link #builder()}.
-     */
-    public StaticMediaProcessing(
-            @Nullable String endOffset,
-            @Nullable Double fps,
-            @Nullable String startOffset) {
-        this(null, endOffset, fps,
-            startOffset);
     }
 
     /**

@@ -53,6 +53,11 @@ public class CreateEnvironmentResponse implements AsyncResponse {
      */
     private Environment environment;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateEnvironmentResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class CreateEnvironmentResponse implements AsyncResponse {
         this.environment = environment;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CreateEnvironmentResponse(
             @Nonnull String contentType,
             int statusCode,

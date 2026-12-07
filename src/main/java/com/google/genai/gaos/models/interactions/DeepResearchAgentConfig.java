@@ -71,6 +71,11 @@ public class DeepResearchAgentConfig implements InteractionAgentConfig, CreateAg
     @JsonProperty("visualization")
     private Visualization visualization;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public DeepResearchAgentConfig(
             @JsonProperty("collaborative_planning") @Nullable Boolean collaborativePlanning,

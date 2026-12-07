@@ -54,6 +54,11 @@ public class WebhookConfig {
     @JsonProperty("user_metadata")
     private Map<String, Object> userMetadata;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public WebhookConfig(
             @JsonProperty("uris") @Nullable List<String> uris,

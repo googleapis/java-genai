@@ -19,20 +19,37 @@ package com.google.genai.gaos;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.genai.Client;
 import com.google.genai.gaos.models.environments.CreateEnvironmentRequest;
+import com.google.genai.gaos.models.environments.Environment;
+import com.google.genai.gaos.models.interactions.AudioContent;
+import com.google.genai.gaos.models.interactions.AudioContentMimeType;
+import com.google.genai.gaos.models.interactions.Empty;
 import com.google.genai.gaos.models.interactions.EnvironmentMode;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.TextDelta;
+import com.google.genai.gaos.models.interactions.ToolSearch;
+import com.google.genai.gaos.models.interactions.ToolSearchCallStep;
+import com.google.genai.gaos.models.interactions.ToolSearchResultStep;
+import com.google.genai.gaos.models.operations.CreateInteractionRequest;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
 import com.google.genai.gaos.models.operations.GetEnvironmentResponse;
 import com.google.genai.gaos.models.operations.ListEnvironmentsRequest;
 import com.google.genai.gaos.models.operations.ListEnvironmentsRequestBuilder;
 import com.google.genai.gaos.models.operations.ListEnvironmentsResponse;
+import com.google.genai.gaos.testmodels.SimulatedShiftedModel;
 import com.google.genai.gaos.utils.Options;
+import com.google.genai.gaos.utils.Utils;
 import com.google.genai.types.ClientOptions;
 import com.google.genai.types.HttpOptions;
 import com.google.genai.types.HttpRetryOptions;
+import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Executors;
@@ -301,5 +318,122 @@ public final class GaosV0CompatShimsTest {
             String.class,
             Options.class);
     assertTrue(deprecatedAsyncListWithMode.isAnnotationPresent(Deprecated.class));
+
+    // All frozen v0 non-0-arg POJO constructors (both @JsonCreator and secondary required-only)
+    // are @Deprecated while 0-arg constructors remain non-deprecated.
+    Constructor<AudioContent> audioAllArgs =
+        AudioContent.class.getConstructor(
+            Integer.class, String.class, AudioContentMimeType.class, Integer.class, String.class);
+    assertTrue(audioAllArgs.isAnnotationPresent(Deprecated.class));
+    assertFalse(AudioContent.class.getConstructor().isAnnotationPresent(Deprecated.class));
+
+    assertTrue(
+        Environment.class.getConstructor(String.class).isAnnotationPresent(Deprecated.class));
+    assertTrue(TextDelta.class.getConstructor(String.class).isAnnotationPresent(Deprecated.class));
+    assertFalse(Empty.class.getConstructor().isAnnotationPresent(Deprecated.class));
+
+    // CreateInteractionRequest's frozen v0 constructors (4-arg patched and 1-arg body-only) are
+    // both @Deprecated.
+    Constructor<CreateInteractionRequest> createIntFourArg =
+        CreateInteractionRequest.class.getConstructor(
+            String.class,
+            CreateInteractionRequestBody.class,
+            Boolean.class,
+            java.time.Duration.class);
+    assertTrue(createIntFourArg.isAnnotationPresent(Deprecated.class));
+    assertTrue(
+        CreateInteractionRequest.class
+            .getConstructor(CreateInteractionRequestBody.class)
+            .isAnnotationPresent(Deprecated.class));
+
+    // Live Case-2 & Case-3 verification on real SDK models:
+    // - AudioContent gained `processing` in v2.4.0: both the legacy 5-arg constructor (preserved
+    //   via a generated compatibility shim) and the shipped 6-arg @JsonCreator are public
+    //   @Deprecated, while 0-arg AudioContent() remains public non-deprecated.
+    assertEquals(3, AudioContent.class.getConstructors().length);
+    // - Function gained `deferLoading` and `shortDescription` in v2.4.0: both the legacy 3-arg
+    //   constructor (preserved via a generated compatibility shim) and the shipped 5-arg
+    //   @JsonCreator are public @Deprecated, alongside 0-arg Function().
+    Constructor<Function> fnV0 =
+        Function.class.getConstructor(String.class, String.class, Object.class);
+    assertTrue(fnV0.isAnnotationPresent(Deprecated.class));
+    assertEquals(3, Function.class.getConstructors().length);
+    // - ToolSearch, ToolSearchCallStep, and ToolSearchResultStep shipped in v2.4.0/v2.5.0: their
+    //   non-0-arg constructors are preserved as @Deprecated public while 0-arg constructors remain
+    //   non-deprecated.
+    assertEquals(2, ToolSearch.class.getConstructors().length);
+    for (Constructor<?> ctor : ToolSearchCallStep.class.getConstructors()) {
+      assertTrue(ctor.isAnnotationPresent(Deprecated.class));
+    }
+    for (Constructor<?> ctor : ToolSearchResultStep.class.getConstructors()) {
+      assertTrue(ctor.isAnnotationPresent(Deprecated.class));
+    }
+  }
+
+  @Test
+  // Deliberately exercising @Deprecated v0 POJO constructors alongside Jackson and Builder.
+  @SuppressWarnings("deprecation")
+  public void pojoConstructorsAndPackagePrivateJsonCreatorSupportJacksonAndBuilder()
+      throws Exception {
+    // 1. Existing v0 @Deprecated @JsonCreator POJO deserializes via Jackson and populates
+    // Interaction.outputText() via populateOutputProperties().
+    Interaction parsedInteraction =
+        Utils.mapper()
+            .readValue(
+                "{\"id\":\"int-1\",\"status\":\"completed\",\"steps\":"
+                    + "[{\"type\":\"model_output\",\"content\":"
+                    + "[{\"type\":\"text\",\"text\":\"Hello from Jackson\"}]}]}",
+                Interaction.class);
+    assertEquals("Hello from Jackson", parsedInteraction.outputText().orElse(null));
+
+    AudioContent legacyAudio =
+        new AudioContent(2, "ZGF0YQ==", AudioContentMimeType.AUDIO_WAV, 44100, "gs://b/a.wav");
+    assertEquals(Integer.valueOf(2), legacyAudio.channels().orElse(null));
+    assertEquals("audio", legacyAudio.type());
+
+    // 2. Simulated Case-2 POJO in another package: shifted 3-arg @JsonCreator is package-private,
+    // while frozen 2-arg v0 @Deprecated constructor is public.
+    Constructor<?>[] publicCtors = SimulatedShiftedModel.class.getConstructors();
+    assertEquals(1, publicCtors.length);
+    assertEquals(2, publicCtors[0].getParameterCount());
+    assertTrue(publicCtors[0].isAnnotationPresent(Deprecated.class));
+
+    Constructor<?>[] declaredCtors = SimulatedShiftedModel.class.getDeclaredConstructors();
+    boolean sawPkgPrivateThreeArg = false;
+    for (Constructor<?> ctor : declaredCtors) {
+      if (ctor.getParameterCount() == 3) {
+        assertFalse(Modifier.isPublic(ctor.getModifiers()));
+        sawPkgPrivateThreeArg = true;
+      }
+    }
+    assertTrue(sawPkgPrivateThreeArg);
+
+    // Jackson deserializes JSON (including the newly added `mode` field) across packages through
+    // the package-private @JsonCreator constructor and runs post-init hooks.
+    SimulatedShiftedModel fromJson =
+        Utils.mapper()
+            .readValue(
+                "{\"id\":\"m-json\",\"label\":\"lbl\",\"mode\":\"byos\"}",
+                SimulatedShiftedModel.class);
+    assertEquals("m-json", fromJson.id());
+    assertEquals("lbl", fromJson.label().orElse(null));
+    assertEquals("byos", fromJson.mode());
+    assertEquals("m-json:lbl:byos", fromJson.derivedSummary());
+
+    // Frozen v0 2-arg constructor delegates through Builder.build(), preserving defaults,
+    // post-init hooks, and @Nonnull precondition checks.
+    SimulatedShiftedModel fromV0Shim = new SimulatedShiftedModel("m-v0", "legacy");
+    assertEquals("m-v0", fromV0Shim.id());
+    assertEquals("hosted_default", fromV0Shim.mode());
+    assertEquals("m-v0:legacy:hosted_default", fromV0Shim.derivedSummary());
+
+    assertThrows(
+        IllegalArgumentException.class, () -> new SimulatedShiftedModel(null, "bad-null-id"));
+
+    // Builder sets the newly added field cleanly.
+    SimulatedShiftedModel fromBuilder =
+        SimulatedShiftedModel.builder().id("m-builder").mode("custom").build();
+    assertEquals("custom", fromBuilder.mode());
+    assertEquals("m-builder::custom", fromBuilder.derivedSummary());
   }
 }

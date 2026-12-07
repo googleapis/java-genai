@@ -499,13 +499,13 @@ public class Files {
                     JsonNode fileNode = node.get("file");
                     normalizeSizeBytes(fileNode);
                     EnvironmentFile file = mapper.treeToValue(fileNode, EnvironmentFile.class);
-                    files = new com.google.genai.gaos.models.environments.GetEnvironmentFilesResponse(
-                            Arrays.asList(file), null);
+                    files = com.google.genai.gaos.models.environments.GetEnvironmentFilesResponse
+                            .builder().files(Arrays.asList(file)).build();
                 } else if (node.has("name") || node.has("path") || node.has("mime_type")) {
                     normalizeSizeBytes(node);
                     EnvironmentFile file = mapper.treeToValue(node, EnvironmentFile.class);
-                    files = new com.google.genai.gaos.models.environments.GetEnvironmentFilesResponse(
-                            Arrays.asList(file), null);
+                    files = com.google.genai.gaos.models.environments.GetEnvironmentFilesResponse
+                            .builder().files(Arrays.asList(file)).build();
                 }
             }
         } catch (Exception ignored) {

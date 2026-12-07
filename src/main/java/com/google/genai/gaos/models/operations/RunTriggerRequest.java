@@ -42,6 +42,11 @@ public class RunTriggerRequest {
     @SpeakeasyMetadata("pathParam:style=simple,explode=false,name=triggerId")
     private String triggerId;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public RunTriggerRequest(
             @Nullable String apiVersion,
@@ -51,6 +56,11 @@ public class RunTriggerRequest {
             .orElseThrow(() -> new IllegalArgumentException("triggerId cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public RunTriggerRequest(
             @Nonnull String triggerId) {
         this(null, triggerId);

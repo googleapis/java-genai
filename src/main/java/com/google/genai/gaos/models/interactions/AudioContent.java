@@ -85,6 +85,11 @@ public class AudioContent implements Content, FunctionResultSubcontent, Decision
     @JsonProperty("uri")
     private String uri;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public AudioContent(
             @JsonProperty("channels") @Nullable Integer channels,
@@ -101,24 +106,37 @@ public class AudioContent implements Content, FunctionResultSubcontent, Decision
         this.type = Builder._SINGLETON_VALUE_Type.value();
         this.uri = uri;
     }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public AudioContent(
+            @jakarta.annotation.Nullable Integer channels,
+            @jakarta.annotation.Nullable String data,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.AudioContentMimeType mimeType,
+            @jakarta.annotation.Nullable Integer sampleRate,
+            @jakarta.annotation.Nullable String uri) {
+        AudioContent _built = AudioContent.builder()
+                .channels(channels)
+                .data(data)
+                .mimeType(mimeType)
+                .sampleRate(sampleRate)
+                .uri(uri)
+                .build();
+        this.channels = _built.channels;
+        this.data = _built.data;
+        this.mimeType = _built.mimeType;
+        this.processing = _built.processing;
+        this.sampleRate = _built.sampleRate;
+        this.type = _built.type;
+        this.uri = _built.uri;
+    }
     
     public AudioContent() {
         this(null, null, null,
             null, null, null);
-    }
-
-    /**
-     * Retained for source and binary compatibility with SDK versions that predate
-     * {@code processing}. Prefer {@link #builder()}.
-     */
-    public AudioContent(
-            @Nullable Integer channels,
-            @Nullable String data,
-            @Nullable AudioContentMimeType mimeType,
-            @Nullable Integer sampleRate,
-            @Nullable String uri) {
-        this(channels, data, mimeType,
-            null, sampleRate, uri);
     }
 
     /**

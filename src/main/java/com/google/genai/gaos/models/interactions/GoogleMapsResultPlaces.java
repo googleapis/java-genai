@@ -52,6 +52,11 @@ public class GoogleMapsResultPlaces {
     @JsonProperty("url")
     private String url;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GoogleMapsResultPlaces(
             @JsonProperty("name") @Nullable String name,

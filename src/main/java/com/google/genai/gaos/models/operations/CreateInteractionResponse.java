@@ -56,6 +56,11 @@ public class CreateInteractionResponse implements Response {
      */
     private Interaction interaction;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateInteractionResponse(
             @Nonnull String contentType,
@@ -70,6 +75,11 @@ public class CreateInteractionResponse implements Response {
         this.interaction = interaction;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CreateInteractionResponse(
             @Nonnull String contentType,
             int statusCode,

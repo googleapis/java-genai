@@ -53,6 +53,11 @@ public class RunTriggerResponse implements AsyncResponse {
      */
     private TriggerExecution triggerExecution;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public RunTriggerResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class RunTriggerResponse implements AsyncResponse {
         this.triggerExecution = triggerExecution;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public RunTriggerResponse(
             @Nonnull String contentType,
             int statusCode,

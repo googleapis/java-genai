@@ -51,6 +51,11 @@ public class WebhookListResponse {
     @JsonProperty("webhooks")
     private List<Webhook> webhooks;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public WebhookListResponse(
             @JsonProperty("next_page_token") @Nullable String nextPageToken,

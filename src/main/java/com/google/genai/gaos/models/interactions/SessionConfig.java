@@ -44,6 +44,11 @@ public class SessionConfig {
     @JsonProperty("max_rounds")
     private Integer maxRounds;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public SessionConfig(
             @JsonProperty("max_rounds") @Nullable Integer maxRounds) {

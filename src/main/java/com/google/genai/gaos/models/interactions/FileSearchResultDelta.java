@@ -50,6 +50,11 @@ public class FileSearchResultDelta implements StepDeltaData {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public FileSearchResultDelta(
             @JsonProperty("result") @Nonnull List<FileSearchResult> result,
@@ -60,6 +65,11 @@ public class FileSearchResultDelta implements StepDeltaData {
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public FileSearchResultDelta(
             @Nonnull List<FileSearchResult> result) {
         this(result, null);

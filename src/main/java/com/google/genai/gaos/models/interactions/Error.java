@@ -49,6 +49,11 @@ public class Error {
     @JsonProperty("message")
     private String message;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public Error(
             @JsonProperty("code") @Nullable String code,

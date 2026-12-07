@@ -53,6 +53,11 @@ public class ListWebhooksResponse implements Response {
      */
     private WebhookListResponse webhookListResponse;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ListWebhooksResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class ListWebhooksResponse implements Response {
         this.webhookListResponse = webhookListResponse;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public ListWebhooksResponse(
             @Nonnull String contentType,
             int statusCode,

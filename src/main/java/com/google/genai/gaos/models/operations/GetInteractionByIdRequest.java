@@ -62,6 +62,11 @@ public class GetInteractionByIdRequest {
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=stream")
     private Boolean stream;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GetInteractionByIdRequest(
             @Nullable String apiVersion,
@@ -77,6 +82,11 @@ public class GetInteractionByIdRequest {
         this.stream = stream;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public GetInteractionByIdRequest(
             @Nonnull String id) {
         this(null, null, id,

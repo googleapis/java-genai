@@ -195,6 +195,11 @@ public class CreateModelInteraction {
     @JsonProperty("webhook_config")
     private WebhookConfig webhookConfig;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateModelInteraction(
             @JsonProperty("background") @Nullable Boolean background,
@@ -238,6 +243,11 @@ public class CreateModelInteraction {
         this.webhookConfig = webhookConfig;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CreateModelInteraction(
             @Nonnull Model model) {
         this(null, null, null,

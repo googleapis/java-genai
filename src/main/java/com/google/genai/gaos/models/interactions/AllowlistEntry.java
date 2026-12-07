@@ -58,6 +58,11 @@ public class AllowlistEntry {
     @JsonProperty("transform")
     private Transform transform;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public AllowlistEntry(
             @JsonProperty("credential") @Nullable String credential,
@@ -69,6 +74,11 @@ public class AllowlistEntry {
         this.transform = transform;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public AllowlistEntry(
             @Nonnull String domain) {
         this(null, domain, null);

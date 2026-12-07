@@ -86,6 +86,11 @@ public class TriggerCreateParams {
     @JsonProperty("time_zone")
     private String timeZone;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public TriggerCreateParams(
             @JsonProperty("display_name") @Nullable String displayName,
@@ -107,6 +112,11 @@ public class TriggerCreateParams {
             .orElseThrow(() -> new IllegalArgumentException("timeZone cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public TriggerCreateParams(
             @Nonnull CreateAgentInteraction interaction,
             @Nonnull String schedule,

@@ -102,6 +102,11 @@ public class TranscriptionConfig {
     @Deprecated
     private List<String> timestampGranularities;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public TranscriptionConfig(
             @JsonProperty("adaptation_phrases") @Nullable List<String> adaptationPhrases,

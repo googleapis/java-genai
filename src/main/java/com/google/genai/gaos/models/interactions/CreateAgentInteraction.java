@@ -180,6 +180,11 @@ public class CreateAgentInteraction {
     @JsonProperty("webhook_config")
     private WebhookConfig webhookConfig;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateAgentInteraction(
             @JsonProperty("agent") @Nonnull AgentOption agent,
@@ -221,6 +226,11 @@ public class CreateAgentInteraction {
         this.webhookConfig = webhookConfig;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CreateAgentInteraction(
             @Nonnull AgentOption agent) {
         this(agent, null, null,

@@ -55,6 +55,11 @@ public class Ranking {
     @JsonProperty("ranking_config")
     private String rankingConfig;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public Ranking(
             @JsonProperty("model_name") @Nullable String modelName,

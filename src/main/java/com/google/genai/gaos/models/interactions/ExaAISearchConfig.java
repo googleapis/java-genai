@@ -51,6 +51,11 @@ public class ExaAISearchConfig {
     @JsonProperty("custom_config")
     private Map<String, Object> customConfig;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ExaAISearchConfig(
             @JsonProperty("api_key") @Nonnull String apiKey,
@@ -60,6 +65,11 @@ public class ExaAISearchConfig {
         this.customConfig = customConfig;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public ExaAISearchConfig(
             @Nonnull String apiKey) {
         this(apiKey, null);

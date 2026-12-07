@@ -53,6 +53,11 @@ public class ListAgentTemplatesResponse implements AsyncResponse {
      */
     private AgentTemplateListResponse agentTemplateListResponse;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ListAgentTemplatesResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class ListAgentTemplatesResponse implements AsyncResponse {
         this.agentTemplateListResponse = agentTemplateListResponse;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public ListAgentTemplatesResponse(
             @Nonnull String contentType,
             int statusCode,

@@ -82,6 +82,11 @@ public class OAuth2Config implements CredentialCreateParams {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public OAuth2Config(
             @JsonProperty("client_id") @Nonnull String clientId,
@@ -104,6 +109,11 @@ public class OAuth2Config implements CredentialCreateParams {
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public OAuth2Config(
             @Nonnull String clientId,
             @Nonnull String clientSecret,

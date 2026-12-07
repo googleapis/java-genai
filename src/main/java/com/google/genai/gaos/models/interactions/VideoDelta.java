@@ -57,6 +57,11 @@ public class VideoDelta implements StepDeltaData {
     @JsonProperty("uri")
     private String uri;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public VideoDelta(
             @JsonProperty("data") @Nullable String data,

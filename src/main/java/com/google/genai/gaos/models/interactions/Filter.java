@@ -59,6 +59,11 @@ public class Filter {
     @JsonProperty("vector_similarity_threshold")
     private Double vectorSimilarityThreshold;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public Filter(
             @JsonProperty("metadata_filter") @Nullable String metadataFilter,

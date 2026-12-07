@@ -77,6 +77,11 @@ public class Retrieval implements Tool {
     @JsonProperty("vertex_ai_search_config")
     private VertexAISearchConfig vertexAiSearchConfig;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public Retrieval(
             @JsonProperty("exa_ai_search_config") @Nullable ExaAISearchConfig exaAiSearchConfig,

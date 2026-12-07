@@ -53,6 +53,11 @@ public class PingWebhookResponse implements Response {
      */
     private WebhookPingResponse webhookPingResponse;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public PingWebhookResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class PingWebhookResponse implements Response {
         this.webhookPingResponse = webhookPingResponse;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public PingWebhookResponse(
             @Nonnull String contentType,
             int statusCode,

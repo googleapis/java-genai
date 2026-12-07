@@ -43,6 +43,11 @@ public class URLContextCallArguments {
     @JsonProperty("urls")
     private List<String> urls;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public URLContextCallArguments(
             @JsonProperty("urls") @Nullable List<String> urls) {

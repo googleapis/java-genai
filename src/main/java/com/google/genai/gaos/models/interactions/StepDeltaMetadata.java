@@ -42,6 +42,11 @@ public class StepDeltaMetadata {
     @JsonProperty("total_usage")
     private Usage totalUsage;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public StepDeltaMetadata(
             @JsonProperty("total_usage") @Nullable Usage totalUsage) {

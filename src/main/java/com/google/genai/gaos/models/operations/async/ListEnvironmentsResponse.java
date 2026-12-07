@@ -52,6 +52,11 @@ public class ListEnvironmentsResponse implements AsyncResponse {
      */
     private com.google.genai.gaos.models.environments.ListEnvironmentsResponse listEnvironmentsResponse;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ListEnvironmentsResponse(
             @Nonnull String contentType,
@@ -66,6 +71,11 @@ public class ListEnvironmentsResponse implements AsyncResponse {
         this.listEnvironmentsResponse = listEnvironmentsResponse;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public ListEnvironmentsResponse(
             @Nonnull String contentType,
             int statusCode,

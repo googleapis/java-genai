@@ -86,6 +86,11 @@ public class AgentUpdate {
     @JsonProperty("tools")
     private List<AgentTool> tools;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public AgentUpdate(
             @JsonProperty("agent_config") @Nullable AgentConfig agentConfig,

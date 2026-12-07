@@ -72,6 +72,11 @@ public class HttpBearerConfig implements CredentialCreateParams {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public HttpBearerConfig(
             @JsonProperty("header_name") @Nullable String headerName,
@@ -87,6 +92,11 @@ public class HttpBearerConfig implements CredentialCreateParams {
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public HttpBearerConfig(
             @Nonnull String id,
             @Nonnull String token) {

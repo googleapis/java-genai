@@ -60,6 +60,11 @@ public class InteractionCompletedEvent implements InteractionSSEEvent {
     @JsonProperty("interaction")
     private InteractionSseEventInteraction interaction;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public InteractionCompletedEvent(
             @JsonProperty("event_id") @Nullable String eventId,
@@ -70,6 +75,11 @@ public class InteractionCompletedEvent implements InteractionSSEEvent {
             .orElseThrow(() -> new IllegalArgumentException("interaction cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public InteractionCompletedEvent(
             @Nonnull InteractionSseEventInteraction interaction) {
         this(null, interaction);

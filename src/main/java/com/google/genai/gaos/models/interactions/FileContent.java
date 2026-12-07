@@ -49,6 +49,11 @@ public class FileContent {
     @JsonProperty("path")
     private String path;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public FileContent(
             @JsonProperty("content") @Nullable String content,

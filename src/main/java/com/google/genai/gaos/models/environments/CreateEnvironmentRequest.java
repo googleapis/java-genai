@@ -95,6 +95,11 @@ public class CreateEnvironmentRequest {
     @JsonProperty("system_instruction")
     private String systemInstruction;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateEnvironmentRequest(
             @JsonProperty("custom_config") @Nullable Map<String, Object> customConfig,
@@ -111,6 +116,29 @@ public class CreateEnvironmentRequest {
         this.network = network;
         this.sources = sources;
         this.systemInstruction = systemInstruction;
+    }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public CreateEnvironmentRequest(
+            @jakarta.annotation.Nullable String fromEnvironment,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.environments.CreateEnvironmentRequestNetworkUnion network,
+            @jakarta.annotation.Nullable java.util.List<com.google.genai.gaos.models.interactions.Source> sources) {
+        CreateEnvironmentRequest _built = CreateEnvironmentRequest.builder()
+                .fromEnvironment(fromEnvironment)
+                .network(network)
+                .sources(sources)
+                .build();
+        this.customConfig = _built.customConfig;
+        this.env = _built.env;
+        this.fromEnvironment = _built.fromEnvironment;
+        this.mode = _built.mode;
+        this.network = _built.network;
+        this.sources = _built.sources;
+        this.systemInstruction = _built.systemInstruction;
     }
     
     public CreateEnvironmentRequest() {

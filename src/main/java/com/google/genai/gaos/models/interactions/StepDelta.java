@@ -62,6 +62,11 @@ public class StepDelta implements InteractionSSEEvent {
     @JsonProperty("metadata")
     private StepDeltaMetadata metadata;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public StepDelta(
             @JsonProperty("delta") @Nonnull StepDeltaData delta,
@@ -76,6 +81,11 @@ public class StepDelta implements InteractionSSEEvent {
         this.metadata = metadata;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public StepDelta(
             @Nonnull StepDeltaData delta,
             int index) {

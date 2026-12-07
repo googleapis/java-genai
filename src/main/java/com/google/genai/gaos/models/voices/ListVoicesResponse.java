@@ -51,6 +51,11 @@ public class ListVoicesResponse {
     @JsonProperty("voices")
     private List<VoiceOutput> voices;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ListVoicesResponse(
             @JsonProperty("next_page_token") @Nullable String nextPageToken,

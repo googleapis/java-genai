@@ -50,6 +50,11 @@ public class VertexAISearchConfig {
     @JsonProperty("engine")
     private String engine;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public VertexAISearchConfig(
             @JsonProperty("datastores") @Nullable List<String> datastores,

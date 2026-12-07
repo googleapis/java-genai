@@ -43,6 +43,11 @@ public class CreateWebhookRequest {
     @SpeakeasyMetadata("request:mediaType=application/json")
     private WebhookInput body;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateWebhookRequest(
             @Nullable String apiVersion,
@@ -52,6 +57,11 @@ public class CreateWebhookRequest {
             .orElseThrow(() -> new IllegalArgumentException("body cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CreateWebhookRequest(
             @Nonnull WebhookInput body) {
         this(null, body);

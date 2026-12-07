@@ -102,6 +102,11 @@ public class TriggerExecution {
     @JsonProperty("trigger_id")
     private String triggerId;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public TriggerExecution(
             @JsonProperty("end_time") @Nullable OffsetDateTime endTime,
@@ -126,6 +131,11 @@ public class TriggerExecution {
             .orElseThrow(() -> new IllegalArgumentException("triggerId cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public TriggerExecution(
             @Nonnull String id,
             @Nonnull String triggerId) {

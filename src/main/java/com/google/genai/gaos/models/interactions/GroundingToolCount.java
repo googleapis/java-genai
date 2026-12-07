@@ -50,6 +50,11 @@ public class GroundingToolCount {
     @JsonProperty("type")
     private GroundingToolCountType type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GroundingToolCount(
             @JsonProperty("count") @Nullable Integer count,

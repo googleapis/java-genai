@@ -42,6 +42,11 @@ public class GetWebhookRequest {
     @SpeakeasyMetadata("pathParam:style=simple,explode=false,name=id")
     private String id;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GetWebhookRequest(
             @Nullable String apiVersion,
@@ -51,6 +56,11 @@ public class GetWebhookRequest {
             .orElseThrow(() -> new IllegalArgumentException("id cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public GetWebhookRequest(
             @Nonnull String id) {
         this(null, id);

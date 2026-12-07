@@ -65,6 +65,11 @@ public class CreateVoiceRequest {
     @JsonProperty("voice")
     private VoiceInput voice;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateVoiceRequest(
             @JsonProperty("store") @Nullable Boolean store,
@@ -74,6 +79,11 @@ public class CreateVoiceRequest {
             .orElseThrow(() -> new IllegalArgumentException("voice cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CreateVoiceRequest(
             @Nonnull VoiceInput voice) {
         this(null, voice);

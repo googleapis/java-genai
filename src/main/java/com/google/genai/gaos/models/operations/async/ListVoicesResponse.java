@@ -52,6 +52,11 @@ public class ListVoicesResponse implements AsyncResponse {
      */
     private com.google.genai.gaos.models.voices.ListVoicesResponse listVoicesResponse;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ListVoicesResponse(
             @Nonnull String contentType,
@@ -66,6 +71,11 @@ public class ListVoicesResponse implements AsyncResponse {
         this.listVoicesResponse = listVoicesResponse;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public ListVoicesResponse(
             @Nonnull String contentType,
             int statusCode,

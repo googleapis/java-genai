@@ -48,6 +48,11 @@ public class RotateSigningSecretRequest {
     @SpeakeasyMetadata("request:mediaType=application/json")
     private com.google.genai.gaos.models.webhooks.RotateSigningSecretRequest body;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public RotateSigningSecretRequest(
             @Nullable String apiVersion,
@@ -60,6 +65,11 @@ public class RotateSigningSecretRequest {
             .orElseThrow(() -> new IllegalArgumentException("body cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public RotateSigningSecretRequest(
             @Nonnull String id,
             @Nonnull com.google.genai.gaos.models.webhooks.RotateSigningSecretRequest body) {

@@ -63,6 +63,11 @@ public class RetrievalCallDelta implements StepDeltaData {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public RetrievalCallDelta(
             @JsonProperty("arguments") @Nonnull RetrievalCallArguments arguments,
@@ -75,6 +80,11 @@ public class RetrievalCallDelta implements StepDeltaData {
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public RetrievalCallDelta(
             @Nonnull RetrievalCallArguments arguments) {
         this(arguments, null, null);

@@ -52,6 +52,11 @@ public class CreateDecisionResponse implements Response {
      */
     private com.google.genai.gaos.models.decisions.CreateDecisionResponse createDecisionResponse;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateDecisionResponse(
             @Nonnull String contentType,
@@ -66,6 +71,11 @@ public class CreateDecisionResponse implements Response {
         this.createDecisionResponse = createDecisionResponse;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CreateDecisionResponse(
             @Nonnull String contentType,
             int statusCode,

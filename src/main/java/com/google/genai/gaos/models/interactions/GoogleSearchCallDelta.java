@@ -51,6 +51,11 @@ public class GoogleSearchCallDelta implements StepDeltaData {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GoogleSearchCallDelta(
             @JsonProperty("arguments") @Nonnull GoogleSearchCallArguments arguments,
@@ -61,6 +66,11 @@ public class GoogleSearchCallDelta implements StepDeltaData {
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public GoogleSearchCallDelta(
             @Nonnull GoogleSearchCallArguments arguments) {
         this(arguments, null);

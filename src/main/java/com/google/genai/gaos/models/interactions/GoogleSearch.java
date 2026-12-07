@@ -50,6 +50,11 @@ public class GoogleSearch implements Tool, AgentTool {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GoogleSearch(
             @JsonProperty("search_types") @Nullable List<GoogleSearchSearchType> searchTypes) {

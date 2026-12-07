@@ -53,6 +53,11 @@ public class CancelInteractionByIdResponse implements AsyncResponse {
      */
     private Interaction interaction;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CancelInteractionByIdResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class CancelInteractionByIdResponse implements AsyncResponse {
         this.interaction = interaction;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CancelInteractionByIdResponse(
             @Nonnull String contentType,
             int statusCode,

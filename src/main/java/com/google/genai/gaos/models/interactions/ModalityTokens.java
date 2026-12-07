@@ -48,6 +48,11 @@ public class ModalityTokens {
     @JsonProperty("tokens")
     private Integer tokens;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ModalityTokens(
             @JsonProperty("modality") @Nullable ResponseModality modality,

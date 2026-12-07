@@ -182,6 +182,11 @@ public class VoiceOutput {
     @JsonProperty("usage")
     private Usage usage;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public VoiceOutput(
             @JsonProperty("accent") @Nullable String accent,
@@ -221,6 +226,11 @@ public class VoiceOutput {
         this.usage = usage;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public VoiceOutput(
             @Nonnull VoiceType type) {
         this(null, null, null,

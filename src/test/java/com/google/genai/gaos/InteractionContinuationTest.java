@@ -603,7 +603,10 @@ public final class InteractionContinuationTest {
     try {
       CreateModelInteraction body = modelBody().build();
       CreateInteractionRequest request =
-          new CreateInteractionRequest(null, CreateInteractionRequestBody.of(body), false, null);
+          CreateInteractionRequest.builder()
+              .body(CreateInteractionRequestBody.of(body))
+              .automaticContinuation(false)
+              .build();
       Interaction result = client.interactions.create(request).interaction().get();
       assertEquals(1, fake.requests.size());
       assertFalse(fake.requests.get(0).has("generation_config"), fake.requests.get(0).toString());

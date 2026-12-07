@@ -42,6 +42,11 @@ public class CreateDecisionRequest {
     @SpeakeasyMetadata("request:mediaType=application/json")
     private com.google.genai.gaos.models.decisions.CreateDecisionRequest body;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateDecisionRequest(
             @Nullable String apiVersion,
@@ -51,6 +56,11 @@ public class CreateDecisionRequest {
             .orElseThrow(() -> new IllegalArgumentException("body cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CreateDecisionRequest(
             @Nonnull com.google.genai.gaos.models.decisions.CreateDecisionRequest body) {
         this(null, body);

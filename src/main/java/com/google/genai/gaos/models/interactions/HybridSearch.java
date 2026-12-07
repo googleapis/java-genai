@@ -44,6 +44,11 @@ public class HybridSearch {
     @JsonProperty("alpha")
     private Float alpha;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public HybridSearch(
             @JsonProperty("alpha") @Nullable Float alpha) {

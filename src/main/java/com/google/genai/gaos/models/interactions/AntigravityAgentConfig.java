@@ -57,6 +57,11 @@ public class AntigravityAgentConfig implements InteractionAgentConfig, CreateAge
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public AntigravityAgentConfig(
             @JsonProperty("max_total_tokens") @Nullable String maxTotalTokens,

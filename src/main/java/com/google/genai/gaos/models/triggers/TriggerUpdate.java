@@ -49,6 +49,11 @@ public class TriggerUpdate {
     @JsonProperty("status")
     private TriggerUpdateStatus status;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public TriggerUpdate(
             @JsonProperty("display_name") @Nullable String displayName,

@@ -46,6 +46,11 @@ public class DeleteInteractionResponse implements Response {
      */
     private HttpResponse<InputStream> rawResponse;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public DeleteInteractionResponse(
             @Nonnull String contentType,

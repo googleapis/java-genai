@@ -42,6 +42,11 @@ public class CreateEnvironmentRequest {
     @SpeakeasyMetadata("request:mediaType=application/json")
     private com.google.genai.gaos.models.environments.CreateEnvironmentRequest body;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateEnvironmentRequest(
             @Nullable String apiVersion,
@@ -51,6 +56,11 @@ public class CreateEnvironmentRequest {
             .orElseThrow(() -> new IllegalArgumentException("body cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CreateEnvironmentRequest(
             @Nonnull com.google.genai.gaos.models.environments.CreateEnvironmentRequest body) {
         this(null, body);

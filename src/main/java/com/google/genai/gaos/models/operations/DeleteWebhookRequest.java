@@ -42,6 +42,11 @@ public class DeleteWebhookRequest {
     @SpeakeasyMetadata("pathParam:style=simple,explode=false,name=id")
     private String id;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public DeleteWebhookRequest(
             @Nullable String apiVersion,
@@ -51,6 +56,11 @@ public class DeleteWebhookRequest {
             .orElseThrow(() -> new IllegalArgumentException("id cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public DeleteWebhookRequest(
             @Nonnull String id) {
         this(null, id);

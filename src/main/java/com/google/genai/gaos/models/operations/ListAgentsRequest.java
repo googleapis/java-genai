@@ -52,6 +52,11 @@ public class ListAgentsRequest {
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=template")
     private String template;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ListAgentsRequest(
             @Nullable String apiVersion,

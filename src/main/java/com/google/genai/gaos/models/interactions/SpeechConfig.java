@@ -56,6 +56,11 @@ public class SpeechConfig {
     @JsonProperty("voice")
     private String voice;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public SpeechConfig(
             @JsonProperty("language") @Nullable String language,

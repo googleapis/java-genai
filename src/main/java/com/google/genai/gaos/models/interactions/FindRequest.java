@@ -68,6 +68,11 @@ public class FindRequest {
     @JsonProperty("source_files")
     private List<FileContent> sourceFiles;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public FindRequest(
             @JsonProperty("description") @Nullable String description,

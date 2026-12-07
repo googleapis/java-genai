@@ -89,6 +89,11 @@ public class EnvironmentFile {
     @JsonProperty("type")
     private Type type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public EnvironmentFile(
             @JsonProperty("created") @Nullable OffsetDateTime created,

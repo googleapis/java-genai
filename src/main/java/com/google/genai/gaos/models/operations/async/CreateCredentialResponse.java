@@ -53,6 +53,11 @@ public class CreateCredentialResponse implements AsyncResponse {
      */
     private Credential credential;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateCredentialResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class CreateCredentialResponse implements AsyncResponse {
         this.credential = credential;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CreateCredentialResponse(
             @Nonnull String contentType,
             int statusCode,

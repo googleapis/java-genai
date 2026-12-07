@@ -57,6 +57,11 @@ public class StepStart implements InteractionSSEEvent {
     @JsonProperty("step")
     private Step step;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public StepStart(
             @JsonProperty("event_id") @Nullable String eventId,
@@ -69,6 +74,11 @@ public class StepStart implements InteractionSSEEvent {
             .orElseThrow(() -> new IllegalArgumentException("step cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public StepStart(
             int index,
             @Nonnull Step step) {

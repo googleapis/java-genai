@@ -53,6 +53,11 @@ public class RotateSigningSecretResponse implements AsyncResponse {
      */
     private WebhookRotateSigningSecretResponse webhookRotateSigningSecretResponse;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public RotateSigningSecretResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class RotateSigningSecretResponse implements AsyncResponse {
         this.webhookRotateSigningSecretResponse = webhookRotateSigningSecretResponse;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public RotateSigningSecretResponse(
             @Nonnull String contentType,
             int statusCode,

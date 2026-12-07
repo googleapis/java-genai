@@ -53,6 +53,11 @@ public class CreateVoiceResponse implements AsyncResponse {
      */
     private VoiceOutput voice;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateVoiceResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class CreateVoiceResponse implements AsyncResponse {
         this.voice = voice;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CreateVoiceResponse(
             @Nonnull String contentType,
             int statusCode,

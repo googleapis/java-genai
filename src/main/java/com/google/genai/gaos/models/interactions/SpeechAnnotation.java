@@ -72,6 +72,11 @@ public class SpeechAnnotation implements Annotation {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public SpeechAnnotation(
             @JsonProperty("end_index") @Nullable Integer endIndex,

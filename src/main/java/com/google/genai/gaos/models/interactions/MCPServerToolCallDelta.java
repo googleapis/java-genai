@@ -49,6 +49,11 @@ public class MCPServerToolCallDelta implements StepDeltaData {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public MCPServerToolCallDelta(
             @JsonProperty("arguments") @Nonnull Map<String, Object> arguments,

@@ -131,6 +131,11 @@ public class ListVoicesRequest {
     @SpeakeasyMetadata("queryParam:style=form,explode=true,name=type")
     private List<String> type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ListVoicesRequest(
             @Nullable String apiVersion,

@@ -61,6 +61,11 @@ public class FixRequest {
     @JsonProperty("source_files")
     private List<FileContent> sourceFiles;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public FixRequest(
             @JsonProperty("description") @Nullable String description,

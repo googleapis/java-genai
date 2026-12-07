@@ -51,6 +51,11 @@ public class RagResource {
     @JsonProperty("rag_file_ids")
     private List<String> ragFileIds;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public RagResource(
             @JsonProperty("rag_corpus") @Nullable String ragCorpus,

@@ -49,6 +49,11 @@ public class CodeExecutionCallArguments {
     @JsonProperty("language")
     private Language language;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CodeExecutionCallArguments(
             @JsonProperty("code") @Nullable String code,

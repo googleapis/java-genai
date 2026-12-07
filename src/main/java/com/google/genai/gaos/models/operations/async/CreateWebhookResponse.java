@@ -53,6 +53,11 @@ public class CreateWebhookResponse implements AsyncResponse {
      */
     private Webhook webhook;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateWebhookResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class CreateWebhookResponse implements AsyncResponse {
         this.webhook = webhook;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CreateWebhookResponse(
             @Nonnull String contentType,
             int statusCode,

@@ -70,6 +70,11 @@ public class Source {
     @JsonProperty("type")
     private SourceType type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public Source(
             @JsonProperty("content") @Nullable String content,

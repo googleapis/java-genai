@@ -51,6 +51,11 @@ public class ParallelAISearchConfig {
     @JsonProperty("custom_config")
     private Map<String, Object> customConfig;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ParallelAISearchConfig(
             @JsonProperty("api_key") @Nullable String apiKey,

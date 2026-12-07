@@ -88,6 +88,11 @@ public class StartEnvironmentFileUploadRequest {
     @SpeakeasyMetadata("header:style=simple,explode=false,name=X-Goog-Upload-Protocol")
     private String xGoogUploadProtocol;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public StartEnvironmentFileUploadRequest(
             @Nullable String apiVersion,
@@ -111,6 +116,11 @@ public class StartEnvironmentFileUploadRequest {
         this.xGoogUploadProtocol = Builder._SINGLETON_VALUE_XGoogUploadProtocol.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public StartEnvironmentFileUploadRequest(
             @Nonnull String environment,
             @Nonnull String path,

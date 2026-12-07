@@ -53,6 +53,11 @@ public class CreateAgentResponse implements Response {
      */
     private Agent agent;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateAgentResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class CreateAgentResponse implements Response {
         this.agent = agent;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CreateAgentResponse(
             @Nonnull String contentType,
             int statusCode,

@@ -70,6 +70,11 @@ public class RetrievalCallStep implements Step {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public RetrievalCallStep(
             @JsonProperty("arguments") @Nonnull RetrievalCallArguments arguments,
@@ -85,6 +90,11 @@ public class RetrievalCallStep implements Step {
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public RetrievalCallStep(
             @Nonnull RetrievalCallArguments arguments,
             @Nonnull String id) {

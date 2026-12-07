@@ -51,6 +51,11 @@ public class StartEnvironmentFileUploadResponse implements AsyncResponse {
 
     private Map<String, List<String>> headers;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public StartEnvironmentFileUploadResponse(
             @Nonnull String contentType,

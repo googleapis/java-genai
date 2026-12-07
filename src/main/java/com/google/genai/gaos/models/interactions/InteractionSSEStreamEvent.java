@@ -33,6 +33,11 @@ public class InteractionSSEStreamEvent {
     @JsonProperty("data")
     private InteractionSSEEvent data;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public InteractionSSEStreamEvent(
             @JsonProperty("data") @Nonnull InteractionSSEEvent data) {

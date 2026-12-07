@@ -53,9 +53,14 @@ public final class ListEnvironmentsCompatTest {
   }
 
   @Test
-  public void newRequestConstructor_setsMode() {
+  public void requestBuilder_setsMode() {
     ListEnvironmentsRequest request =
-        new ListEnvironmentsRequest("v1beta", EnvironmentMode.SELF_HOSTED, 10, "tok");
+        ListEnvironmentsRequest.builder()
+            .apiVersion("v1beta")
+            .mode(EnvironmentMode.SELF_HOSTED)
+            .pageSize(10)
+            .pageToken("tok")
+            .build();
 
     assertEquals(Optional.of(EnvironmentMode.SELF_HOSTED), request.mode());
   }

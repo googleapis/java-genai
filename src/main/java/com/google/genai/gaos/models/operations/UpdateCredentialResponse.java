@@ -53,6 +53,11 @@ public class UpdateCredentialResponse implements Response {
      */
     private Credential credential;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public UpdateCredentialResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class UpdateCredentialResponse implements Response {
         this.credential = credential;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public UpdateCredentialResponse(
             @Nonnull String contentType,
             int statusCode,

@@ -73,6 +73,11 @@ public class Credential {
     @JsonProperty("update_time")
     private OffsetDateTime updateTime;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public Credential(
             @JsonProperty("create_time") @Nullable OffsetDateTime createTime,
@@ -88,6 +93,11 @@ public class Credential {
         this.updateTime = updateTime;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public Credential(
             @Nonnull String id) {
         this(null, id, null,

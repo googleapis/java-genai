@@ -73,6 +73,11 @@ public class ToolSearch implements Tool {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ToolSearch(
             @JsonProperty("description") @Nullable String description,

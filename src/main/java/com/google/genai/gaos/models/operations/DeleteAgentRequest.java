@@ -42,6 +42,11 @@ public class DeleteAgentRequest {
     @SpeakeasyMetadata("pathParam:style=simple,explode=false,name=agentsId")
     private String id;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public DeleteAgentRequest(
             @Nullable String apiVersion,
@@ -51,6 +56,11 @@ public class DeleteAgentRequest {
             .orElseThrow(() -> new IllegalArgumentException("id cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public DeleteAgentRequest(
             @Nonnull String id) {
         this(null, id);

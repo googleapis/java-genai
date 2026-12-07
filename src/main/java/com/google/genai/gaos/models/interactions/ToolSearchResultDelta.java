@@ -50,6 +50,11 @@ public class ToolSearchResultDelta implements StepDeltaData {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ToolSearchResultDelta(
             @JsonProperty("result") @Nullable List<Function> result,

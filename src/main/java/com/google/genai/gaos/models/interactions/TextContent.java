@@ -58,6 +58,11 @@ public class TextContent implements Content, FunctionResultSubcontent, ThoughtSu
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public TextContent(
             @JsonProperty("annotations") @Nullable List<Annotation> annotations,
@@ -68,6 +73,11 @@ public class TextContent implements Content, FunctionResultSubcontent, ThoughtSu
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public TextContent(
             @Nonnull String text) {
         this(null, text);

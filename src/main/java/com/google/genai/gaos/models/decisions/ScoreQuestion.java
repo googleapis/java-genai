@@ -55,6 +55,11 @@ public class ScoreQuestion implements Question {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ScoreQuestion(
             @JsonProperty("criteria") @Nonnull List<String> criteria,

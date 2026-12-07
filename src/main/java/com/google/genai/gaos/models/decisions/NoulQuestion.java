@@ -56,6 +56,11 @@ public class NoulQuestion implements Question {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public NoulQuestion(
             @JsonProperty("criteria") @Nullable NoulCriteria criteria,
@@ -66,6 +71,11 @@ public class NoulQuestion implements Question {
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public NoulQuestion(
             @Nonnull NoulQuestionInstructions instructions) {
         this(null, instructions);

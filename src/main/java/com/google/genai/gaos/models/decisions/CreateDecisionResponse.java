@@ -59,6 +59,11 @@ public class CreateDecisionResponse {
     @JsonProperty("usage")
     private Usage usage;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CreateDecisionResponse(
             @JsonProperty("answers") @Nullable Map<String, Answer> answers,

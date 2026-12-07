@@ -64,6 +64,11 @@ public class StepStop implements InteractionSSEEvent {
     @JsonProperty("usage")
     private Usage usage;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public StepStop(
             @JsonProperty("event_id") @Nullable String eventId,
@@ -77,6 +82,11 @@ public class StepStop implements InteractionSSEEvent {
         this.usage = usage;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public StepStop(
             int index) {
         this(null, index, null,

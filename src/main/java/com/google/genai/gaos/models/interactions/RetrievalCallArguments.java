@@ -43,6 +43,11 @@ public class RetrievalCallArguments {
     @JsonProperty("queries")
     private List<String> queries;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public RetrievalCallArguments(
             @JsonProperty("queries") @Nullable List<String> queries) {

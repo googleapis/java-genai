@@ -70,6 +70,11 @@ public class URLContextResultStep implements Step {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public URLContextResultStep(
             @JsonProperty("call_id") @Nonnull String callId,
@@ -85,6 +90,11 @@ public class URLContextResultStep implements Step {
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public URLContextResultStep(
             @Nonnull String callId,
             @Nonnull List<URLContextResult> result) {

@@ -52,6 +52,11 @@ public class GetEnvironmentFilesResponse implements Response {
      */
     private com.google.genai.gaos.models.environments.GetEnvironmentFilesResponse getEnvironmentFilesResponse;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public GetEnvironmentFilesResponse(
             @Nonnull String contentType,
@@ -66,6 +71,11 @@ public class GetEnvironmentFilesResponse implements Response {
         this.getEnvironmentFilesResponse = getEnvironmentFilesResponse;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public GetEnvironmentFilesResponse(
             @Nonnull String contentType,
             int statusCode,

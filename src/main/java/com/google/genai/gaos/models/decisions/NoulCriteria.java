@@ -49,6 +49,11 @@ public class NoulCriteria {
     @JsonProperty("true_description")
     private String trueDescription;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public NoulCriteria(
             @JsonProperty("false_description") @Nullable String falseDescription,

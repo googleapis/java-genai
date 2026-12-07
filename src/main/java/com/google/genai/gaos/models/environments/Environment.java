@@ -132,6 +132,11 @@ public class Environment {
     @JsonProperty("updated")
     private String updated;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public Environment(
             @JsonProperty("created") @Nullable String created,
@@ -160,7 +165,52 @@ public class Environment {
         this.status = status;
         this.updated = updated;
     }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public Environment(
+            @jakarta.annotation.Nullable String created,
+            @jakarta.annotation.Nullable String fileCount,
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String lastAccessed,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.environments.EnvironmentNetworkUnion network,
+            @jakarta.annotation.Nullable String sizeBytes,
+            @jakarta.annotation.Nullable java.util.List<com.google.genai.gaos.models.interactions.Source> sources,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.environments.Status status,
+            @jakarta.annotation.Nullable String updated) {
+        Environment _built = Environment.builder()
+                .created(created)
+                .fileCount(fileCount)
+                .id(id)
+                .lastAccessed(lastAccessed)
+                .network(network)
+                .sizeBytes(sizeBytes)
+                .sources(sources)
+                .status(status)
+                .updated(updated)
+                .build();
+        this.created = _built.created;
+        this.customConfig = _built.customConfig;
+        this.environmentKey = _built.environmentKey;
+        this.fileCount = _built.fileCount;
+        this.id = _built.id;
+        this.lastAccessed = _built.lastAccessed;
+        this.mode = _built.mode;
+        this.network = _built.network;
+        this.sizeBytes = _built.sizeBytes;
+        this.sources = _built.sources;
+        this.status = _built.status;
+        this.updated = _built.updated;
+    }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public Environment(
             @Nonnull String id) {
         this(null, null, null,

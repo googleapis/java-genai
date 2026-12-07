@@ -52,6 +52,11 @@ public class ListTriggerExecutionsResponse implements AsyncResponse {
      */
     private com.google.genai.gaos.models.triggers.ListTriggerExecutionsResponse listTriggerExecutionsResponse;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ListTriggerExecutionsResponse(
             @Nonnull String contentType,
@@ -66,6 +71,11 @@ public class ListTriggerExecutionsResponse implements AsyncResponse {
         this.listTriggerExecutionsResponse = listTriggerExecutionsResponse;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public ListTriggerExecutionsResponse(
             @Nonnull String contentType,
             int statusCode,

@@ -53,6 +53,11 @@ public class DeleteTriggerResponse implements Response {
      */
     private Empty empty;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public DeleteTriggerResponse(
             @Nonnull String contentType,
@@ -67,6 +72,11 @@ public class DeleteTriggerResponse implements Response {
         this.empty = empty;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public DeleteTriggerResponse(
             @Nonnull String contentType,
             int statusCode,

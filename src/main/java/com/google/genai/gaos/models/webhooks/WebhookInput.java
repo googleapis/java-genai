@@ -64,6 +64,11 @@ public class WebhookInput {
     @JsonProperty("uri")
     private String uri;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public WebhookInput(
             @JsonProperty("name") @Nullable String name,
@@ -76,6 +81,11 @@ public class WebhookInput {
             .orElseThrow(() -> new IllegalArgumentException("uri cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public WebhookInput(
             @Nonnull List<WebhookSubscribedEvent> subscribedEvents,
             @Nonnull String uri) {

@@ -60,6 +60,11 @@ public class SafetySetting {
     @JsonProperty("type")
     private HarmCategory type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public SafetySetting(
             @JsonProperty("method") @Nullable Method method,
@@ -72,6 +77,11 @@ public class SafetySetting {
             .orElseThrow(() -> new IllegalArgumentException("type cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public SafetySetting(
             @Nonnull Threshold threshold,
             @Nonnull HarmCategory type) {

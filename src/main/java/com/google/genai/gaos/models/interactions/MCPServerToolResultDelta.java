@@ -52,6 +52,11 @@ public class MCPServerToolResultDelta implements StepDeltaData {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public MCPServerToolResultDelta(
             @JsonProperty("name") @Nullable String name,
@@ -64,6 +69,11 @@ public class MCPServerToolResultDelta implements StepDeltaData {
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public MCPServerToolResultDelta(
             @Nonnull MCPServerToolResultDeltaResultUnion result) {
         this(null, result, null);

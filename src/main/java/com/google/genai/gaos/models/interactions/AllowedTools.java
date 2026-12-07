@@ -48,6 +48,11 @@ public class AllowedTools {
     @JsonProperty("tools")
     private List<String> tools;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public AllowedTools(
             @JsonProperty("mode") @Nullable ToolChoiceType mode,

@@ -55,6 +55,11 @@ public class CodeExecutionResultDelta implements StepDeltaData {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public CodeExecutionResultDelta(
             @JsonProperty("is_error") @Nullable Boolean isError,
@@ -67,6 +72,11 @@ public class CodeExecutionResultDelta implements StepDeltaData {
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public CodeExecutionResultDelta(
             @Nonnull String result) {
         this(null, result, null);

@@ -58,6 +58,11 @@ public class ImageConfig {
     @JsonProperty("image_size")
     private ImageConfigImageSize imageSize;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public ImageConfig(
             @JsonProperty("aspect_ratio") @Nullable ImageConfigAspectRatio aspectRatio,

@@ -81,6 +81,11 @@ public class MCPServer implements Tool, AgentTool {
     @JsonProperty("url")
     private String url;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public MCPServer(
             @JsonProperty("allowed_tools") @Nullable List<AllowedTools> allowedTools,
@@ -95,23 +100,34 @@ public class MCPServer implements Tool, AgentTool {
         this.type = Builder._SINGLETON_VALUE_Type.value();
         this.url = url;
     }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public MCPServer(
+            @jakarta.annotation.Nullable java.util.List<com.google.genai.gaos.models.interactions.AllowedTools> allowedTools,
+            @jakarta.annotation.Nullable java.util.Map<String, String> headers,
+            @jakarta.annotation.Nullable String name,
+            @jakarta.annotation.Nullable String url) {
+        MCPServer _built = MCPServer.builder()
+                .allowedTools(allowedTools)
+                .headers(headers)
+                .name(name)
+                .url(url)
+                .build();
+        this.allowedTools = _built.allowedTools;
+        this.deferLoading = _built.deferLoading;
+        this.headers = _built.headers;
+        this.name = _built.name;
+        this.type = _built.type;
+        this.url = _built.url;
+    }
     
     public MCPServer() {
         this(null, null, null,
             null, null);
-    }
-
-    /**
-     * Retained for source and binary compatibility with SDK versions that predate
-     * {@code defer_loading}. Prefer {@link #builder()}.
-     */
-    public MCPServer(
-            @Nullable List<AllowedTools> allowedTools,
-            @Nullable Map<String, String> headers,
-            @Nullable String name,
-            @Nullable String url) {
-        this(allowedTools, null, headers,
-            name, url);
     }
 
     /**

@@ -107,6 +107,11 @@ public class Webhook {
     @JsonProperty("uri")
     private String uri;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public Webhook(
             @JsonProperty("create_time") @Nullable OffsetDateTime createTime,
@@ -131,6 +136,11 @@ public class Webhook {
             .orElseThrow(() -> new IllegalArgumentException("uri cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public Webhook(
             @Nonnull List<WebhookSubscribedEvent> subscribedEvents,
             @Nonnull String uri) {

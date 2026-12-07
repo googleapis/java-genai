@@ -91,6 +91,11 @@ public class Function implements FunctionResultSubcontent, Tool, AgentTool {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public Function(
             @JsonProperty("defer_loading") @Nullable Boolean deferLoading,
@@ -105,22 +110,32 @@ public class Function implements FunctionResultSubcontent, Tool, AgentTool {
         this.shortDescription = shortDescription;
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public Function(
+            @jakarta.annotation.Nullable String description,
+            @jakarta.annotation.Nullable String name,
+            @jakarta.annotation.Nullable Object parameters) {
+        Function _built = Function.builder()
+                .description(description)
+                .name(name)
+                .parameters(parameters)
+                .build();
+        this.deferLoading = _built.deferLoading;
+        this.description = _built.description;
+        this.name = _built.name;
+        this.parameters = _built.parameters;
+        this.shortDescription = _built.shortDescription;
+        this.type = _built.type;
+    }
     
     public Function() {
         this(null, null, null,
             null, null);
-    }
-
-    /**
-     * Retained for source and binary compatibility with SDK versions that predate
-     * {@code defer_loading} and {@code short_description}. Prefer {@link #builder()}.
-     */
-    public Function(
-            @Nullable String description,
-            @Nullable String name,
-            @Nullable Object parameters) {
-        this(null, description, name,
-            parameters, null);
     }
 
     /**

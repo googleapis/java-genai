@@ -83,6 +83,11 @@ public class VideoContent implements Content, FunctionResultSubcontent, Decision
     @JsonProperty("uri")
     private String uri;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public VideoContent(
             @JsonProperty("data") @Nullable String data,

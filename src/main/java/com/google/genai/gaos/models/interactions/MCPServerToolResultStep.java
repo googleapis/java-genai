@@ -68,6 +68,11 @@ public class MCPServerToolResultStep implements Step {
     @JsonProperty("type")
     private String type;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public MCPServerToolResultStep(
             @JsonProperty("call_id") @Nonnull String callId,
@@ -83,6 +88,11 @@ public class MCPServerToolResultStep implements Step {
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public MCPServerToolResultStep(
             @Nonnull String callId,
             @Nonnull MCPServerToolResultStepResultUnion result) {

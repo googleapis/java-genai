@@ -159,6 +159,11 @@ public class Trigger {
     @JsonProperty("update_time")
     private OffsetDateTime updateTime;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public Trigger(
             @JsonProperty("consecutive_failure_count") @Nullable Integer consecutiveFailureCount,
@@ -201,6 +206,11 @@ public class Trigger {
         this.updateTime = updateTime;
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public Trigger(
             @Nonnull String id,
             @Nonnull CreateAgentInteraction interaction,

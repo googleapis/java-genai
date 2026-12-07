@@ -102,6 +102,11 @@ public class Agent {
     @JsonProperty("tools")
     private List<AgentTool> tools;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public Agent(
             @JsonProperty("agent_config") @Nullable AgentConfig agentConfig,
@@ -120,6 +125,38 @@ public class Agent {
         this.systemInstruction = systemInstruction;
         this.template = template;
         this.tools = tools;
+    }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public Agent(
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.agents.AgentConfig agentConfig,
+            @jakarta.annotation.Nullable String baseAgent,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.agents.BaseEnvironment baseEnvironment,
+            @jakarta.annotation.Nullable String description,
+            @jakarta.annotation.Nullable String id,
+            @jakarta.annotation.Nullable String systemInstruction,
+            @jakarta.annotation.Nullable java.util.List<com.google.genai.gaos.models.agents.AgentTool> tools) {
+        Agent _built = Agent.builder()
+                .agentConfig(agentConfig)
+                .baseAgent(baseAgent)
+                .baseEnvironment(baseEnvironment)
+                .description(description)
+                .id(id)
+                .systemInstruction(systemInstruction)
+                .tools(tools)
+                .build();
+        this.agentConfig = _built.agentConfig;
+        this.baseAgent = _built.baseAgent;
+        this.baseEnvironment = _built.baseEnvironment;
+        this.description = _built.description;
+        this.id = _built.id;
+        this.systemInstruction = _built.systemInstruction;
+        this.template = _built.template;
+        this.tools = _built.tools;
     }
     
     public Agent() {

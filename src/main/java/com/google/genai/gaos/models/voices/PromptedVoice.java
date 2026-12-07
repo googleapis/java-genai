@@ -57,6 +57,11 @@ public class PromptedVoice {
     @JsonProperty("input")
     private String input;
 
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     @JsonCreator
     public PromptedVoice(
             @JsonProperty("base_voice") @Nullable String baseVoice,
@@ -66,6 +71,11 @@ public class PromptedVoice {
             .orElseThrow(() -> new IllegalArgumentException("input cannot be null"));
     }
     
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
     public PromptedVoice(
             @Nonnull String input) {
         this(null, input);
