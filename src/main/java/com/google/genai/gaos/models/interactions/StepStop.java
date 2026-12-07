@@ -46,7 +46,9 @@ public class StepStop implements InteractionSSEEvent {
     @JsonProperty("event_type")
     private String eventType;
 
-
+    /**
+     * Required. The 0-based index of the step that stopped.
+     */
     @JsonProperty("index")
     private int index;
 
@@ -106,6 +108,9 @@ public class StepStop implements InteractionSSEEvent {
         return Utils.discriminatorToString(eventType);
     }
 
+    /**
+     * Required. The 0-based index of the step that stopped.
+     */
     public Optional<Integer> index() {
         return Optional.ofNullable(this.index);
     }
@@ -139,6 +144,9 @@ public class StepStop implements InteractionSSEEvent {
     }
 
 
+    /**
+     * Required. The 0-based index of the step that stopped.
+     */
     public StepStop withIndex(int index) {
         this.index = index;
         return this;
@@ -221,6 +229,9 @@ public class StepStop implements InteractionSSEEvent {
             return this;
         }
 
+        /**
+         * Required. The 0-based index of the step that stopped.
+         */
         public Builder index(int index) {
             this.index = index;
             return this;
