@@ -1624,6 +1624,20 @@ public final class Batches {
               + " not in Gemini Developer API mode.");
     }
 
+    if (Common.getValueByPath(fromObject, new String[] {"background"}) != null) {
+      Common.setValueByPath(
+          toObject,
+          new String[] {"background"},
+          Common.getValueByPath(fromObject, new String[] {"background"}));
+    }
+
+    if (Common.getValueByPath(fromObject, new String[] {"task"}) != null) {
+      Common.setValueByPath(
+          toObject,
+          new String[] {"task"},
+          Common.getValueByPath(fromObject, new String[] {"task"}));
+    }
+
     return toObject;
   }
 
@@ -1998,6 +2012,13 @@ public final class Batches {
           toObject,
           new String[] {"audioMetadata"},
           Common.getValueByPath(fromObject, new String[] {"audioMetadata"}));
+    }
+
+    if (Common.getValueByPath(fromObject, new String[] {"imageMetadata"}) != null) {
+      Common.setValueByPath(
+          toObject,
+          new String[] {"imageMetadata"},
+          Common.getValueByPath(fromObject, new String[] {"imageMetadata"}));
     }
 
     return toObject;

@@ -31,15 +31,18 @@ import java.util.Optional;
 @JsonDeserialize(builder = ImageConfig.Builder.class)
 public abstract class ImageConfig extends JsonSerializable {
   /**
-   * Aspect ratio of the generated images. Supported values are "1:1", "2:3", "3:2", "3:4", "4:3",
-   * "9:16", "16:9", and "21:9".
+   * Aspect ratio of the generated images. Supported values depend on the model and include "1:1",
+   * "1:4", "4:1", "1:8", "8:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", and
+   * "21:9". Cannot be specified when `image_size` is set to custom pixel dimensions.
    */
   @JsonProperty("aspectRatio")
   public abstract Optional<String> aspectRatio();
 
   /**
-   * Optional. Specifies the size of generated images. Supported values are `1K`, `2K`, `4K`. If not
-   * specified, the model will use default value `1K`.
+   * Optional. Specifies the size of generated images. Supported values depend on the model and
+   * include `512`, `1K`, `2K`, `4K`, `8K`, or custom pixel dimensions in
+   * `&lt;width&gt;x&lt;height&gt;` format (for example, `1024x1024`). Custom pixel dimensions
+   * cannot be combined with `aspect_ratio`. If not specified, the model uses its default size.
    */
   @JsonProperty("imageSize")
   public abstract Optional<String> imageSize();
@@ -77,6 +80,17 @@ public abstract class ImageConfig extends JsonSerializable {
   @JsonProperty("imageOutputOptions")
   public abstract Optional<ImageConfigImageOutputOptions> imageOutputOptions();
 
+  /** Optional. Background transparency mode for generated images. */
+  @JsonProperty("background")
+  public abstract Optional<Background> background();
+
+  /**
+   * Optional. Optional image task. If not set, the model decides what to do from the prompt and
+   * input images.
+   */
+  @JsonProperty("task")
+  public abstract Optional<ImageTask> task();
+
   /** Instantiates a builder for ImageConfig. */
   @ExcludeFromGeneratedCoverageReport
   public static Builder builder() {
@@ -98,8 +112,10 @@ public abstract class ImageConfig extends JsonSerializable {
     /**
      * Setter for aspectRatio.
      *
-     * <p>aspectRatio: Aspect ratio of the generated images. Supported values are "1:1", "2:3",
-     * "3:2", "3:4", "4:3", "9:16", "16:9", and "21:9".
+     * <p>aspectRatio: Aspect ratio of the generated images. Supported values depend on the model
+     * and include "1:1", "1:4", "4:1", "1:8", "8:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4",
+     * "9:16", "16:9", and "21:9". Cannot be specified when `image_size` is set to custom pixel
+     * dimensions.
      */
     @JsonProperty("aspectRatio")
     public abstract Builder aspectRatio(String aspectRatio);
@@ -117,8 +133,10 @@ public abstract class ImageConfig extends JsonSerializable {
     /**
      * Setter for imageSize.
      *
-     * <p>imageSize: Optional. Specifies the size of generated images. Supported values are `1K`,
-     * `2K`, `4K`. If not specified, the model will use default value `1K`.
+     * <p>imageSize: Optional. Specifies the size of generated images. Supported values depend on
+     * the model and include `512`, `1K`, `2K`, `4K`, `8K`, or custom pixel dimensions in
+     * `&lt;width&gt;x&lt;height&gt;` format (for example, `1024x1024`). Custom pixel dimensions
+     * cannot be combined with `aspect_ratio`. If not specified, the model uses its default size.
      */
     @JsonProperty("imageSize")
     public abstract Builder imageSize(String imageSize);
@@ -269,6 +287,85 @@ public abstract class ImageConfig extends JsonSerializable {
     @CanIgnoreReturnValue
     public Builder clearImageOutputOptions() {
       return imageOutputOptions(Optional.empty());
+    }
+
+    /**
+     * Setter for background.
+     *
+     * <p>background: Optional. Background transparency mode for generated images.
+     */
+    @JsonProperty("background")
+    public abstract Builder background(Background background);
+
+    @ExcludeFromGeneratedCoverageReport
+    abstract Builder background(Optional<Background> background);
+
+    /** Clears the value of background field. */
+    @ExcludeFromGeneratedCoverageReport
+    @CanIgnoreReturnValue
+    public Builder clearBackground() {
+      return background(Optional.empty());
+    }
+
+    /**
+     * Setter for background given a known enum.
+     *
+     * <p>background: Optional. Background transparency mode for generated images.
+     */
+    @CanIgnoreReturnValue
+    public Builder background(Background.Known knownType) {
+      return background(new Background(knownType));
+    }
+
+    /**
+     * Setter for background given a string.
+     *
+     * <p>background: Optional. Background transparency mode for generated images.
+     */
+    @CanIgnoreReturnValue
+    public Builder background(String background) {
+      return background(new Background(background));
+    }
+
+    /**
+     * Setter for task.
+     *
+     * <p>task: Optional. Optional image task. If not set, the model decides what to do from the
+     * prompt and input images.
+     */
+    @JsonProperty("task")
+    public abstract Builder task(ImageTask task);
+
+    @ExcludeFromGeneratedCoverageReport
+    abstract Builder task(Optional<ImageTask> task);
+
+    /** Clears the value of task field. */
+    @ExcludeFromGeneratedCoverageReport
+    @CanIgnoreReturnValue
+    public Builder clearTask() {
+      return task(Optional.empty());
+    }
+
+    /**
+     * Setter for task given a known enum.
+     *
+     * <p>task: Optional. Optional image task. If not set, the model decides what to do from the
+     * prompt and input images.
+     */
+    @CanIgnoreReturnValue
+    public Builder task(ImageTask.Known knownType) {
+      return task(new ImageTask(knownType));
+    }
+
+    /**
+     * Setter for task given a string.
+     *
+     * <p>task: Optional. Optional image task. If not set, the model decides what to do from the
+     * prompt and input images.
+     */
+    @CanIgnoreReturnValue
+    public Builder task(String task) {
+      return task(new ImageTask(task));
     }
 
     public abstract ImageConfig build();

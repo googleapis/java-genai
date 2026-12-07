@@ -1858,6 +1858,13 @@ final class LiveConverters {
           Common.getValueByPath(fromObject, new String[] {"audioMetadata"}));
     }
 
+    if (Common.getValueByPath(fromObject, new String[] {"imageMetadata"}) != null) {
+      Common.setValueByPath(
+          toObject,
+          new String[] {"imageMetadata"},
+          Common.getValueByPath(fromObject, new String[] {"imageMetadata"}));
+    }
+
     return toObject;
   }
 
@@ -2007,6 +2014,13 @@ final class LiveConverters {
           toObject,
           new String[] {"audioMetadata"},
           Common.getValueByPath(fromObject, new String[] {"audioMetadata"}));
+    }
+
+    if (Common.getValueByPath(fromObject, new String[] {"imageMetadata"}) != null) {
+      Common.setValueByPath(
+          toObject,
+          new String[] {"imageMetadata"},
+          Common.getValueByPath(fromObject, new String[] {"imageMetadata"}));
     }
 
     return toObject;

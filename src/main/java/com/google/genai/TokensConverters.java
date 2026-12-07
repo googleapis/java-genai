@@ -637,6 +637,13 @@ final class TokensConverters {
           Common.getValueByPath(fromObject, new String[] {"audioMetadata"}));
     }
 
+    if (Common.getValueByPath(fromObject, new String[] {"imageMetadata"}) != null) {
+      Common.setValueByPath(
+          toObject,
+          new String[] {"imageMetadata"},
+          Common.getValueByPath(fromObject, new String[] {"imageMetadata"}));
+    }
+
     return toObject;
   }
 

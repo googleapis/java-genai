@@ -162,6 +162,13 @@ public abstract class Part extends JsonSerializable {
   @JsonProperty("audioMetadata")
   public abstract Optional<AudioMetadata> audioMetadata();
 
+  /**
+   * Optional. Metadata describing how the model uses an input image. Only valid on parts that
+   * contain an image.
+   */
+  @JsonProperty("imageMetadata")
+  public abstract Optional<ImageMetadata> imageMetadata();
+
   /** Instantiates a builder for Part. */
   @ExcludeFromGeneratedCoverageReport
   public static Builder builder() {
@@ -745,6 +752,36 @@ public abstract class Part extends JsonSerializable {
     @CanIgnoreReturnValue
     public Builder clearAudioMetadata() {
       return audioMetadata(Optional.empty());
+    }
+
+    /**
+     * Setter for imageMetadata.
+     *
+     * <p>imageMetadata: Optional. Metadata describing how the model uses an input image. Only valid
+     * on parts that contain an image.
+     */
+    @JsonProperty("imageMetadata")
+    public abstract Builder imageMetadata(ImageMetadata imageMetadata);
+
+    /**
+     * Setter for imageMetadata builder.
+     *
+     * <p>imageMetadata: Optional. Metadata describing how the model uses an input image. Only valid
+     * on parts that contain an image.
+     */
+    @CanIgnoreReturnValue
+    public Builder imageMetadata(ImageMetadata.Builder imageMetadataBuilder) {
+      return imageMetadata(imageMetadataBuilder.build());
+    }
+
+    @ExcludeFromGeneratedCoverageReport
+    abstract Builder imageMetadata(Optional<ImageMetadata> imageMetadata);
+
+    /** Clears the value of imageMetadata field. */
+    @ExcludeFromGeneratedCoverageReport
+    @CanIgnoreReturnValue
+    public Builder clearImageMetadata() {
+      return imageMetadata(Optional.empty());
     }
 
     public abstract Part build();

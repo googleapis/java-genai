@@ -872,6 +872,13 @@ public final class Caches {
           Common.getValueByPath(fromObject, new String[] {"audioMetadata"}));
     }
 
+    if (Common.getValueByPath(fromObject, new String[] {"imageMetadata"}) != null) {
+      Common.setValueByPath(
+          toObject,
+          new String[] {"imageMetadata"},
+          Common.getValueByPath(fromObject, new String[] {"imageMetadata"}));
+    }
+
     return toObject;
   }
 
@@ -1021,6 +1028,13 @@ public final class Caches {
           toObject,
           new String[] {"audioMetadata"},
           Common.getValueByPath(fromObject, new String[] {"audioMetadata"}));
+    }
+
+    if (Common.getValueByPath(fromObject, new String[] {"imageMetadata"}) != null) {
+      Common.setValueByPath(
+          toObject,
+          new String[] {"imageMetadata"},
+          Common.getValueByPath(fromObject, new String[] {"imageMetadata"}));
     }
 
     return toObject;
