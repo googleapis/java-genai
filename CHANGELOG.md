@@ -1,5 +1,28 @@
 # Changelog
 
+## [2.8.0](https://github.com/googleapis/java-genai/compare/v2.7.0...v2.8.0) (2026-12-08)
+
+
+### Features
+
+* Add `ImageConfig.background`, `ImageConfig.task` and `Part.image_metadata` ([4b4628c](https://github.com/googleapis/java-genai/commit/4b4628c424710975db0422eeea18d21c10784c91))
+* Add image config, metadata, and citation fields to Interactions API ([8c3cca4](https://github.com/googleapis/java-genai/commit/8c3cca49e8cc23466f8cecb59fd8b52cbdfa1877))
+* **java:** add request-object overloads across GAOS SDK and deprecate positional overloads ([8f2f499](https://github.com/googleapis/java-genai/commit/8f2f499ec46ce6d25251a88c5fea4161de895f58))
+* **java:** deprecate GAOS POJO positional constructors and hide future constructor shifts ([8d798ac](https://github.com/googleapis/java-genai/commit/8d798ace318b577104435b426129cc1427c9315e))
+* retry HTTP 529 by default; 529 is raised as a server error, and 429 is still retried (this feature will be ready after Jan 15 2027) ([127b85c](https://github.com/googleapis/java-genai/commit/127b85ceb5cf9dcd5038fa44f43a756a3f90d22d))
+
+
+### Bug Fixes
+
+* Close the HTTP response before the reader in ResponseStream.close() ([c8d6803](https://github.com/googleapis/java-genai/commit/c8d6803f8ba982d1846f09624ee434f342c06973)), refs [#1372](https://github.com/googleapis/java-genai/issues/1372)
+* expose service_tier on GenerateContentResponseUsageMetadata ([2144df9](https://github.com/googleapis/java-genai/commit/2144df9107b500e6dbd354f04c3bb28ab8ced8df))
+* surface backend error messages in Java and Go Interactions SDK errors ([f7f7437](https://github.com/googleapis/java-genai/commit/f7f743765c267831a65f4e71e9b10076357f46c4))
+
+
+### Documentation
+
+* document index fields on StepStart, StepDelta, and StepStop ([bc2071a](https://github.com/googleapis/java-genai/commit/bc2071a71c84aea22879f70b57c934ced8c7a6d1))
+
 ## [2.7.0](https://github.com/googleapis/java-genai/compare/v2.6.0...v2.7.0) (2026-12-02)
 
 
