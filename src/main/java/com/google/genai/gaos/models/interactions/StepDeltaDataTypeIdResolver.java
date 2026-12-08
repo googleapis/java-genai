@@ -47,6 +47,7 @@ public class StepDeltaDataTypeIdResolver extends GenericTypeIdResolver<StepDelta
         registerType("google_maps_result", GoogleMapsResultDelta.class);
         registerType("google_search_call", GoogleSearchCallDelta.class);
         registerType("google_search_result", GoogleSearchResultDelta.class);
+        registerType("image_annotation_delta", ImageAnnotationDelta.class);
         registerType("image", ImageDelta.class);
         registerType("mcp_server_tool_call", MCPServerToolCallDelta.class);
         registerType("mcp_server_tool_result", MCPServerToolResultDelta.class);

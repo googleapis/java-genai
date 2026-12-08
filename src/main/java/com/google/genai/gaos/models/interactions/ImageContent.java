@@ -30,6 +30,7 @@ import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nullable;
 import java.lang.Override;
 import java.lang.String;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -38,6 +39,13 @@ import java.util.Optional;
  * <p>An image content block.
  */
 public class ImageContent implements Content, FunctionResultSubcontent, ThoughtSummaryContent, DecisionInputContent {
+    /**
+     * Metadata and annotations for this image.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("annotations")
+    private List<ImageAnnotation> annotations;
+
     /**
      * The image content.
      */
@@ -68,27 +76,55 @@ public class ImageContent implements Content, FunctionResultSubcontent, ThoughtS
     @JsonProperty("uri")
     private String uri;
 
-    /**
-     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
-     *     positional constructor arguments.
-     */
-    @Deprecated
     @JsonCreator
-    public ImageContent(
+    ImageContent(
+            @JsonProperty("annotations") @Nullable List<ImageAnnotation> annotations,
             @JsonProperty("data") @Nullable String data,
             @JsonProperty("mime_type") @Nullable ImageContentMimeType mimeType,
             @JsonProperty("resolution") @Nullable MediaResolution resolution,
             @JsonProperty("uri") @Nullable String uri) {
+        this.annotations = annotations;
         this.data = data;
         this.mimeType = mimeType;
         this.resolution = resolution;
         this.type = Builder._SINGLETON_VALUE_Type.value();
         this.uri = uri;
     }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public ImageContent(
+            @jakarta.annotation.Nullable String data,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.ImageContentMimeType mimeType,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.MediaResolution resolution,
+            @jakarta.annotation.Nullable String uri) {
+        ImageContent _built = ImageContent.builder()
+                .data(data)
+                .mimeType(mimeType)
+                .resolution(resolution)
+                .uri(uri)
+                .build();
+        this.annotations = _built.annotations;
+        this.data = _built.data;
+        this.mimeType = _built.mimeType;
+        this.resolution = _built.resolution;
+        this.type = _built.type;
+        this.uri = _built.uri;
+    }
     
     public ImageContent() {
         this(null, null, null,
-            null);
+            null, null);
+    }
+
+    /**
+     * Metadata and annotations for this image.
+     */
+    public Optional<List<ImageAnnotation>> annotations() {
+        return Optional.ofNullable(this.annotations);
     }
 
     /**
@@ -123,6 +159,15 @@ public class ImageContent implements Content, FunctionResultSubcontent, ThoughtS
 
     public static Builder builder() {
         return new Builder();
+    }
+
+
+    /**
+     * Metadata and annotations for this image.
+     */
+    public ImageContent withAnnotations(@Nullable List<ImageAnnotation> annotations) {
+        this.annotations = annotations;
+        return this;
     }
 
 
@@ -169,6 +214,7 @@ public class ImageContent implements Content, FunctionResultSubcontent, ThoughtS
         }
         ImageContent other = (ImageContent) o;
         return 
+            Utils.enhancedDeepEquals(this.annotations, other.annotations) &&
             Utils.enhancedDeepEquals(this.data, other.data) &&
             Utils.enhancedDeepEquals(this.mimeType, other.mimeType) &&
             Utils.enhancedDeepEquals(this.resolution, other.resolution) &&
@@ -179,13 +225,14 @@ public class ImageContent implements Content, FunctionResultSubcontent, ThoughtS
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            data, mimeType, resolution,
-            type, uri);
+            annotations, data, mimeType,
+            resolution, type, uri);
     }
     
     @Override
     public String toString() {
         return Utils.toString(ImageContent.class,
+                "annotations", annotations,
                 "data", data,
                 "mimeType", mimeType,
                 "resolution", resolution,
@@ -195,6 +242,8 @@ public class ImageContent implements Content, FunctionResultSubcontent, ThoughtS
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
+
+        private List<ImageAnnotation> annotations;
 
         private String data;
 
@@ -206,6 +255,14 @@ public class ImageContent implements Content, FunctionResultSubcontent, ThoughtS
 
         private Builder() {
           // force use of static builder() method
+        }
+
+        /**
+         * Metadata and annotations for this image.
+         */
+        public Builder annotations(@Nullable List<ImageAnnotation> annotations) {
+            this.annotations = annotations;
+            return this;
         }
 
         /**
@@ -239,8 +296,8 @@ public class ImageContent implements Content, FunctionResultSubcontent, ThoughtS
 
         public ImageContent build() {
             return new ImageContent(
-                data, mimeType, resolution,
-                uri);
+                annotations, data, mimeType,
+                resolution, uri);
         }
 
 

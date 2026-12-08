@@ -46,6 +46,13 @@ public class URLCitation implements Annotation {
     private Integer endIndex;
 
     /**
+     * The URL of the image from the source used for grounding.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("image_url")
+    private String imageUrl;
+
+    /**
      * Start of segment of the response that is attributed to this source.
      * 
      * <p>Index indicates the start of the segment, measured in bytes.
@@ -72,27 +79,48 @@ public class URLCitation implements Annotation {
     @JsonProperty("url")
     private String url;
 
-    /**
-     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
-     *     positional constructor arguments.
-     */
-    @Deprecated
     @JsonCreator
-    public URLCitation(
+    URLCitation(
             @JsonProperty("end_index") @Nullable Integer endIndex,
+            @JsonProperty("image_url") @Nullable String imageUrl,
             @JsonProperty("start_index") @Nullable Integer startIndex,
             @JsonProperty("title") @Nullable String title,
             @JsonProperty("url") @Nullable String url) {
         this.endIndex = endIndex;
+        this.imageUrl = imageUrl;
         this.startIndex = startIndex;
         this.title = title;
         this.type = Builder._SINGLETON_VALUE_Type.value();
         this.url = url;
     }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public URLCitation(
+            @jakarta.annotation.Nullable Integer endIndex,
+            @jakarta.annotation.Nullable Integer startIndex,
+            @jakarta.annotation.Nullable String title,
+            @jakarta.annotation.Nullable String url) {
+        URLCitation _built = URLCitation.builder()
+                .endIndex(endIndex)
+                .startIndex(startIndex)
+                .title(title)
+                .url(url)
+                .build();
+        this.endIndex = _built.endIndex;
+        this.imageUrl = _built.imageUrl;
+        this.startIndex = _built.startIndex;
+        this.title = _built.title;
+        this.type = _built.type;
+        this.url = _built.url;
+    }
     
     public URLCitation() {
         this(null, null, null,
-            null);
+            null, null);
     }
 
     /**
@@ -100,6 +128,13 @@ public class URLCitation implements Annotation {
      */
     public Optional<Integer> endIndex() {
         return Optional.ofNullable(this.endIndex);
+    }
+
+    /**
+     * The URL of the image from the source used for grounding.
+     */
+    public Optional<String> imageUrl() {
+        return Optional.ofNullable(this.imageUrl);
     }
 
     /**
@@ -145,6 +180,15 @@ public class URLCitation implements Annotation {
 
 
     /**
+     * The URL of the image from the source used for grounding.
+     */
+    public URLCitation withImageUrl(@Nullable String imageUrl) {
+        this.imageUrl = imageUrl;
+        return this;
+    }
+
+
+    /**
      * Start of segment of the response that is attributed to this source.
      * 
      * <p>Index indicates the start of the segment, measured in bytes.
@@ -184,6 +228,7 @@ public class URLCitation implements Annotation {
         URLCitation other = (URLCitation) o;
         return 
             Utils.enhancedDeepEquals(this.endIndex, other.endIndex) &&
+            Utils.enhancedDeepEquals(this.imageUrl, other.imageUrl) &&
             Utils.enhancedDeepEquals(this.startIndex, other.startIndex) &&
             Utils.enhancedDeepEquals(this.title, other.title) &&
             Utils.enhancedDeepEquals(this.type, other.type) &&
@@ -193,14 +238,15 @@ public class URLCitation implements Annotation {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            endIndex, startIndex, title,
-            type, url);
+            endIndex, imageUrl, startIndex,
+            title, type, url);
     }
     
     @Override
     public String toString() {
         return Utils.toString(URLCitation.class,
                 "endIndex", endIndex,
+                "imageUrl", imageUrl,
                 "startIndex", startIndex,
                 "title", title,
                 "type", type,
@@ -211,6 +257,8 @@ public class URLCitation implements Annotation {
     public final static class Builder {
 
         private Integer endIndex;
+
+        private String imageUrl;
 
         private Integer startIndex;
 
@@ -227,6 +275,14 @@ public class URLCitation implements Annotation {
          */
         public Builder endIndex(@Nullable Integer endIndex) {
             this.endIndex = endIndex;
+            return this;
+        }
+
+        /**
+         * The URL of the image from the source used for grounding.
+         */
+        public Builder imageUrl(@Nullable String imageUrl) {
+            this.imageUrl = imageUrl;
             return this;
         }
 
@@ -258,8 +314,8 @@ public class URLCitation implements Annotation {
 
         public URLCitation build() {
             return new URLCitation(
-                endIndex, startIndex, title,
-                url);
+                endIndex, imageUrl, startIndex,
+                title, url);
         }
 
 

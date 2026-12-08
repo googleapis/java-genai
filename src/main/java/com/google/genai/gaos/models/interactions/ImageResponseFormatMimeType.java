@@ -42,6 +42,7 @@ import java.util.Optional;
 public class ImageResponseFormatMimeType {
 
     public static final ImageResponseFormatMimeType IMAGE_JPEG = new ImageResponseFormatMimeType("image/jpeg");
+    public static final ImageResponseFormatMimeType IMAGE_PNG = new ImageResponseFormatMimeType("image/png");
 
     // This map will grow whenever a Color gets created with a new
     // unrecognized value (a potential memory leak if the user is not
@@ -116,19 +117,22 @@ public class ImageResponseFormatMimeType {
     private static final Map<String, ImageResponseFormatMimeType> createValuesMap() {
         Map<String, ImageResponseFormatMimeType> map = new LinkedHashMap<>();
         map.put("image/jpeg", IMAGE_JPEG);
+        map.put("image/png", IMAGE_PNG);
         return map;
     }
 
     private static final Map<String, ImageResponseFormatMimeTypeEnum> createEnumsMap() {
         Map<String, ImageResponseFormatMimeTypeEnum> map = new HashMap<>();
         map.put("image/jpeg", ImageResponseFormatMimeTypeEnum.IMAGE_JPEG);
+        map.put("image/png", ImageResponseFormatMimeTypeEnum.IMAGE_PNG);
         return map;
     }
     
     
     public enum ImageResponseFormatMimeTypeEnum {
 
-        IMAGE_JPEG("image/jpeg"),;
+        IMAGE_JPEG("image/jpeg"),
+        IMAGE_PNG("image/png"),;
 
         private final String value;
 

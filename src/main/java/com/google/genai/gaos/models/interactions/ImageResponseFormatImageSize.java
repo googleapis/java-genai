@@ -45,6 +45,7 @@ public class ImageResponseFormatImageSize {
     public static final ImageResponseFormatImageSize ONE_K = new ImageResponseFormatImageSize("1K");
     public static final ImageResponseFormatImageSize TWO_K = new ImageResponseFormatImageSize("2K");
     public static final ImageResponseFormatImageSize FOUR_K = new ImageResponseFormatImageSize("4K");
+    public static final ImageResponseFormatImageSize EIGHT_K = new ImageResponseFormatImageSize("8K");
 
     // This map will grow whenever a Color gets created with a new
     // unrecognized value (a potential memory leak if the user is not
@@ -122,6 +123,7 @@ public class ImageResponseFormatImageSize {
         map.put("1K", ONE_K);
         map.put("2K", TWO_K);
         map.put("4K", FOUR_K);
+        map.put("8K", EIGHT_K);
         return map;
     }
 
@@ -131,6 +133,7 @@ public class ImageResponseFormatImageSize {
         map.put("1K", ImageResponseFormatImageSizeEnum.ONE_K);
         map.put("2K", ImageResponseFormatImageSizeEnum.TWO_K);
         map.put("4K", ImageResponseFormatImageSizeEnum.FOUR_K);
+        map.put("8K", ImageResponseFormatImageSizeEnum.EIGHT_K);
         return map;
     }
     
@@ -140,7 +143,8 @@ public class ImageResponseFormatImageSize {
         FIVE_HUNDRED_AND_TWELVE("512"),
         ONE_K("1K"),
         TWO_K("2K"),
-        FOUR_K("4K"),;
+        FOUR_K("4K"),
+        EIGHT_K("8K"),;
 
         private final String value;
 

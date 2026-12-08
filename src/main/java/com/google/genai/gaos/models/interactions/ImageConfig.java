@@ -59,20 +59,64 @@ public class ImageConfig {
     private ImageConfigImageSize imageSize;
 
     /**
+     * Controls whether the model can generate images of people.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("person_generation")
+    private PersonGeneration personGeneration;
+
+    /**
+     * Controls whether the model can generate images of prominent people. If used
+     * with `person_generation`, `person_generation` takes precedence.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("prominent_people")
+    private ProminentPeople prominentPeople;
+
+    /**
+     * Optional image task. If not specified, the model decides what to do from
+     * the input prompt and images.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("task")
+    private ImageConfigTask task;
+
+    @JsonCreator
+    ImageConfig(
+            @JsonProperty("aspect_ratio") @Nullable ImageConfigAspectRatio aspectRatio,
+            @JsonProperty("image_size") @Nullable ImageConfigImageSize imageSize,
+            @JsonProperty("person_generation") @Nullable PersonGeneration personGeneration,
+            @JsonProperty("prominent_people") @Nullable ProminentPeople prominentPeople,
+            @JsonProperty("task") @Nullable ImageConfigTask task) {
+        this.aspectRatio = aspectRatio;
+        this.imageSize = imageSize;
+        this.personGeneration = personGeneration;
+        this.prominentPeople = prominentPeople;
+        this.task = task;
+    }
+
+    /**
      * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
      *     positional constructor arguments.
      */
     @Deprecated
-    @JsonCreator
     public ImageConfig(
-            @JsonProperty("aspect_ratio") @Nullable ImageConfigAspectRatio aspectRatio,
-            @JsonProperty("image_size") @Nullable ImageConfigImageSize imageSize) {
-        this.aspectRatio = aspectRatio;
-        this.imageSize = imageSize;
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.ImageConfigAspectRatio aspectRatio,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.ImageConfigImageSize imageSize) {
+        ImageConfig _built = ImageConfig.builder()
+                .aspectRatio(aspectRatio)
+                .imageSize(imageSize)
+                .build();
+        this.aspectRatio = _built.aspectRatio;
+        this.imageSize = _built.imageSize;
+        this.personGeneration = _built.personGeneration;
+        this.prominentPeople = _built.prominentPeople;
+        this.task = _built.task;
     }
     
     public ImageConfig() {
-        this(null, null);
+        this(null, null, null,
+            null, null);
     }
 
     /**
@@ -92,6 +136,29 @@ public class ImageConfig {
      */
     public Optional<ImageConfigImageSize> imageSize() {
         return Optional.ofNullable(this.imageSize);
+    }
+
+    /**
+     * Controls whether the model can generate images of people.
+     */
+    public Optional<PersonGeneration> personGeneration() {
+        return Optional.ofNullable(this.personGeneration);
+    }
+
+    /**
+     * Controls whether the model can generate images of prominent people. If used
+     * with `person_generation`, `person_generation` takes precedence.
+     */
+    public Optional<ProminentPeople> prominentPeople() {
+        return Optional.ofNullable(this.prominentPeople);
+    }
+
+    /**
+     * Optional image task. If not specified, the model decides what to do from
+     * the input prompt and images.
+     */
+    public Optional<ImageConfigTask> task() {
+        return Optional.ofNullable(this.task);
     }
 
     public static Builder builder() {
@@ -122,6 +189,35 @@ public class ImageConfig {
     }
 
 
+    /**
+     * Controls whether the model can generate images of people.
+     */
+    public ImageConfig withPersonGeneration(@Nullable PersonGeneration personGeneration) {
+        this.personGeneration = personGeneration;
+        return this;
+    }
+
+
+    /**
+     * Controls whether the model can generate images of prominent people. If used
+     * with `person_generation`, `person_generation` takes precedence.
+     */
+    public ImageConfig withProminentPeople(@Nullable ProminentPeople prominentPeople) {
+        this.prominentPeople = prominentPeople;
+        return this;
+    }
+
+
+    /**
+     * Optional image task. If not specified, the model decides what to do from
+     * the input prompt and images.
+     */
+    public ImageConfig withTask(@Nullable ImageConfigTask task) {
+        this.task = task;
+        return this;
+    }
+
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -133,20 +229,27 @@ public class ImageConfig {
         ImageConfig other = (ImageConfig) o;
         return 
             Utils.enhancedDeepEquals(this.aspectRatio, other.aspectRatio) &&
-            Utils.enhancedDeepEquals(this.imageSize, other.imageSize);
+            Utils.enhancedDeepEquals(this.imageSize, other.imageSize) &&
+            Utils.enhancedDeepEquals(this.personGeneration, other.personGeneration) &&
+            Utils.enhancedDeepEquals(this.prominentPeople, other.prominentPeople) &&
+            Utils.enhancedDeepEquals(this.task, other.task);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            aspectRatio, imageSize);
+            aspectRatio, imageSize, personGeneration,
+            prominentPeople, task);
     }
     
     @Override
     public String toString() {
         return Utils.toString(ImageConfig.class,
                 "aspectRatio", aspectRatio,
-                "imageSize", imageSize);
+                "imageSize", imageSize,
+                "personGeneration", personGeneration,
+                "prominentPeople", prominentPeople,
+                "task", task);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -155,6 +258,12 @@ public class ImageConfig {
         private ImageConfigAspectRatio aspectRatio;
 
         private ImageConfigImageSize imageSize;
+
+        private PersonGeneration personGeneration;
+
+        private ProminentPeople prominentPeople;
+
+        private ImageConfigTask task;
 
         private Builder() {
           // force use of static builder() method
@@ -181,9 +290,36 @@ public class ImageConfig {
             return this;
         }
 
+        /**
+         * Controls whether the model can generate images of people.
+         */
+        public Builder personGeneration(@Nullable PersonGeneration personGeneration) {
+            this.personGeneration = personGeneration;
+            return this;
+        }
+
+        /**
+         * Controls whether the model can generate images of prominent people. If used
+         * with `person_generation`, `person_generation` takes precedence.
+         */
+        public Builder prominentPeople(@Nullable ProminentPeople prominentPeople) {
+            this.prominentPeople = prominentPeople;
+            return this;
+        }
+
+        /**
+         * Optional image task. If not specified, the model decides what to do from
+         * the input prompt and images.
+         */
+        public Builder task(@Nullable ImageConfigTask task) {
+            this.task = task;
+            return this;
+        }
+
         public ImageConfig build() {
             return new ImageConfig(
-                aspectRatio, imageSize);
+                aspectRatio, imageSize, personGeneration,
+                prominentPeople, task);
         }
 
     }

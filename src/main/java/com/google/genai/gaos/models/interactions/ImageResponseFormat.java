@@ -45,11 +45,26 @@ public class ImageResponseFormat {
     private ImageResponseFormatAspectRatio aspectRatio;
 
     /**
+     * Background transparency mode for the image output.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("background")
+    private ImageBackground background;
+
+    /**
      * The delivery mode for the image output.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("delivery")
     private ImageResponseFormatDelivery delivery;
+
+    /**
+     * The Cloud Storage URI to write the image output to. Required for Vertex if
+     * delivery mode is URI.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("gcs_uri")
+    private String gcsUri;
 
     /**
      * The size of the image output.
@@ -69,27 +84,51 @@ public class ImageResponseFormat {
     @JsonProperty("type")
     private String type;
 
+    @JsonCreator
+    ImageResponseFormat(
+            @JsonProperty("aspect_ratio") @Nullable ImageResponseFormatAspectRatio aspectRatio,
+            @JsonProperty("background") @Nullable ImageBackground background,
+            @JsonProperty("delivery") @Nullable ImageResponseFormatDelivery delivery,
+            @JsonProperty("gcs_uri") @Nullable String gcsUri,
+            @JsonProperty("image_size") @Nullable ImageResponseFormatImageSize imageSize,
+            @JsonProperty("mime_type") @Nullable ImageResponseFormatMimeType mimeType) {
+        this.aspectRatio = aspectRatio;
+        this.background = background;
+        this.delivery = delivery;
+        this.gcsUri = gcsUri;
+        this.imageSize = imageSize;
+        this.mimeType = mimeType;
+        this.type = Builder._SINGLETON_VALUE_Type.value();
+    }
+
     /**
      * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
      *     positional constructor arguments.
      */
     @Deprecated
-    @JsonCreator
     public ImageResponseFormat(
-            @JsonProperty("aspect_ratio") @Nullable ImageResponseFormatAspectRatio aspectRatio,
-            @JsonProperty("delivery") @Nullable ImageResponseFormatDelivery delivery,
-            @JsonProperty("image_size") @Nullable ImageResponseFormatImageSize imageSize,
-            @JsonProperty("mime_type") @Nullable ImageResponseFormatMimeType mimeType) {
-        this.aspectRatio = aspectRatio;
-        this.delivery = delivery;
-        this.imageSize = imageSize;
-        this.mimeType = mimeType;
-        this.type = Builder._SINGLETON_VALUE_Type.value();
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.ImageResponseFormatAspectRatio aspectRatio,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.ImageResponseFormatDelivery delivery,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.ImageResponseFormatImageSize imageSize,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.ImageResponseFormatMimeType mimeType) {
+        ImageResponseFormat _built = ImageResponseFormat.builder()
+                .aspectRatio(aspectRatio)
+                .delivery(delivery)
+                .imageSize(imageSize)
+                .mimeType(mimeType)
+                .build();
+        this.aspectRatio = _built.aspectRatio;
+        this.background = _built.background;
+        this.delivery = _built.delivery;
+        this.gcsUri = _built.gcsUri;
+        this.imageSize = _built.imageSize;
+        this.mimeType = _built.mimeType;
+        this.type = _built.type;
     }
     
     public ImageResponseFormat() {
         this(null, null, null,
-            null);
+            null, null, null);
     }
 
     /**
@@ -100,10 +139,25 @@ public class ImageResponseFormat {
     }
 
     /**
+     * Background transparency mode for the image output.
+     */
+    public Optional<ImageBackground> background() {
+        return Optional.ofNullable(this.background);
+    }
+
+    /**
      * The delivery mode for the image output.
      */
     public Optional<ImageResponseFormatDelivery> delivery() {
         return Optional.ofNullable(this.delivery);
+    }
+
+    /**
+     * The Cloud Storage URI to write the image output to. Required for Vertex if
+     * delivery mode is URI.
+     */
+    public Optional<String> gcsUri() {
+        return Optional.ofNullable(this.gcsUri);
     }
 
     /**
@@ -139,10 +193,29 @@ public class ImageResponseFormat {
 
 
     /**
+     * Background transparency mode for the image output.
+     */
+    public ImageResponseFormat withBackground(@Nullable ImageBackground background) {
+        this.background = background;
+        return this;
+    }
+
+
+    /**
      * The delivery mode for the image output.
      */
     public ImageResponseFormat withDelivery(@Nullable ImageResponseFormatDelivery delivery) {
         this.delivery = delivery;
+        return this;
+    }
+
+
+    /**
+     * The Cloud Storage URI to write the image output to. Required for Vertex if
+     * delivery mode is URI.
+     */
+    public ImageResponseFormat withGcsUri(@Nullable String gcsUri) {
+        this.gcsUri = gcsUri;
         return this;
     }
 
@@ -176,7 +249,9 @@ public class ImageResponseFormat {
         ImageResponseFormat other = (ImageResponseFormat) o;
         return 
             Utils.enhancedDeepEquals(this.aspectRatio, other.aspectRatio) &&
+            Utils.enhancedDeepEquals(this.background, other.background) &&
             Utils.enhancedDeepEquals(this.delivery, other.delivery) &&
+            Utils.enhancedDeepEquals(this.gcsUri, other.gcsUri) &&
             Utils.enhancedDeepEquals(this.imageSize, other.imageSize) &&
             Utils.enhancedDeepEquals(this.mimeType, other.mimeType) &&
             Utils.enhancedDeepEquals(this.type, other.type);
@@ -185,15 +260,18 @@ public class ImageResponseFormat {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            aspectRatio, delivery, imageSize,
-            mimeType, type);
+            aspectRatio, background, delivery,
+            gcsUri, imageSize, mimeType,
+            type);
     }
     
     @Override
     public String toString() {
         return Utils.toString(ImageResponseFormat.class,
                 "aspectRatio", aspectRatio,
+                "background", background,
                 "delivery", delivery,
+                "gcsUri", gcsUri,
                 "imageSize", imageSize,
                 "mimeType", mimeType,
                 "type", type);
@@ -204,7 +282,11 @@ public class ImageResponseFormat {
 
         private ImageResponseFormatAspectRatio aspectRatio;
 
+        private ImageBackground background;
+
         private ImageResponseFormatDelivery delivery;
+
+        private String gcsUri;
 
         private ImageResponseFormatImageSize imageSize;
 
@@ -223,10 +305,27 @@ public class ImageResponseFormat {
         }
 
         /**
+         * Background transparency mode for the image output.
+         */
+        public Builder background(@Nullable ImageBackground background) {
+            this.background = background;
+            return this;
+        }
+
+        /**
          * The delivery mode for the image output.
          */
         public Builder delivery(@Nullable ImageResponseFormatDelivery delivery) {
             this.delivery = delivery;
+            return this;
+        }
+
+        /**
+         * The Cloud Storage URI to write the image output to. Required for Vertex if
+         * delivery mode is URI.
+         */
+        public Builder gcsUri(@Nullable String gcsUri) {
+            this.gcsUri = gcsUri;
             return this;
         }
 
@@ -248,8 +347,8 @@ public class ImageResponseFormat {
 
         public ImageResponseFormat build() {
             return new ImageResponseFormat(
-                aspectRatio, delivery, imageSize,
-                mimeType);
+                aspectRatio, background, delivery,
+                gcsUri, imageSize, mimeType);
         }
 
 
