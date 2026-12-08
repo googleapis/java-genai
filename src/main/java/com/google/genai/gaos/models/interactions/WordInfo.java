@@ -55,6 +55,16 @@ public class WordInfo implements Annotation {
     private String endOffset;
 
     /**
+     * Optional. Represents the
+     * [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language
+     * code of the detected language for this word or segment (e.g. "en", "es").
+     * Populated automatically in `verbatim` transcription mode.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("language_code")
+    private String languageCode;
+
+    /**
      * Optional. Speaker label for this word (e.g. "spk_1", "spk_2").
      * Present when diarization_mode is set in TranscriptionConfig.
      */
@@ -90,31 +100,59 @@ public class WordInfo implements Annotation {
     @JsonProperty("type")
     private String type;
 
-    /**
-     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
-     *     positional constructor arguments.
-     */
-    @Deprecated
     @JsonCreator
-    public WordInfo(
+    WordInfo(
             @JsonProperty("end_index") @Nullable Integer endIndex,
             @JsonProperty("end_offset") @Nullable String endOffset,
+            @JsonProperty("language_code") @Nullable String languageCode,
             @JsonProperty("speaker") @Nullable String speaker,
             @JsonProperty("start_index") @Nullable Integer startIndex,
             @JsonProperty("start_offset") @Nullable String startOffset,
             @JsonProperty("text") @Nullable String text) {
         this.endIndex = endIndex;
         this.endOffset = endOffset;
+        this.languageCode = languageCode;
         this.speaker = speaker;
         this.startIndex = startIndex;
         this.startOffset = startOffset;
         this.text = text;
         this.type = Builder._SINGLETON_VALUE_Type.value();
     }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public WordInfo(
+            @jakarta.annotation.Nullable Integer endIndex,
+            @jakarta.annotation.Nullable String endOffset,
+            @jakarta.annotation.Nullable String speaker,
+            @jakarta.annotation.Nullable Integer startIndex,
+            @jakarta.annotation.Nullable String startOffset,
+            @jakarta.annotation.Nullable String text) {
+        WordInfo _built = WordInfo.builder()
+                .endIndex(endIndex)
+                .endOffset(endOffset)
+                .speaker(speaker)
+                .startIndex(startIndex)
+                .startOffset(startOffset)
+                .text(text)
+                .build();
+        this.endIndex = _built.endIndex;
+        this.endOffset = _built.endOffset;
+        this.languageCode = _built.languageCode;
+        this.speaker = _built.speaker;
+        this.startIndex = _built.startIndex;
+        this.startOffset = _built.startOffset;
+        this.text = _built.text;
+        this.type = _built.type;
+    }
     
     public WordInfo() {
         this(null, null, null,
-            null, null, null);
+            null, null, null,
+            null);
     }
 
     /**
@@ -130,6 +168,16 @@ public class WordInfo implements Annotation {
      */
     public Optional<String> endOffset() {
         return Optional.ofNullable(this.endOffset);
+    }
+
+    /**
+     * Optional. Represents the
+     * [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language
+     * code of the detected language for this word or segment (e.g. "en", "es").
+     * Populated automatically in `verbatim` transcription mode.
+     */
+    public Optional<String> languageCode() {
+        return Optional.ofNullable(this.languageCode);
     }
 
     /**
@@ -194,6 +242,18 @@ public class WordInfo implements Annotation {
 
 
     /**
+     * Optional. Represents the
+     * [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language
+     * code of the detected language for this word or segment (e.g. "en", "es").
+     * Populated automatically in `verbatim` transcription mode.
+     */
+    public WordInfo withLanguageCode(@Nullable String languageCode) {
+        this.languageCode = languageCode;
+        return this;
+    }
+
+
+    /**
      * Optional. Speaker label for this word (e.g. "spk_1", "spk_2").
      * Present when diarization_mode is set in TranscriptionConfig.
      */
@@ -245,6 +305,7 @@ public class WordInfo implements Annotation {
         return 
             Utils.enhancedDeepEquals(this.endIndex, other.endIndex) &&
             Utils.enhancedDeepEquals(this.endOffset, other.endOffset) &&
+            Utils.enhancedDeepEquals(this.languageCode, other.languageCode) &&
             Utils.enhancedDeepEquals(this.speaker, other.speaker) &&
             Utils.enhancedDeepEquals(this.startIndex, other.startIndex) &&
             Utils.enhancedDeepEquals(this.startOffset, other.startOffset) &&
@@ -255,9 +316,9 @@ public class WordInfo implements Annotation {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            endIndex, endOffset, speaker,
-            startIndex, startOffset, text,
-            type);
+            endIndex, endOffset, languageCode,
+            speaker, startIndex, startOffset,
+            text, type);
     }
     
     @Override
@@ -265,6 +326,7 @@ public class WordInfo implements Annotation {
         return Utils.toString(WordInfo.class,
                 "endIndex", endIndex,
                 "endOffset", endOffset,
+                "languageCode", languageCode,
                 "speaker", speaker,
                 "startIndex", startIndex,
                 "startOffset", startOffset,
@@ -278,6 +340,8 @@ public class WordInfo implements Annotation {
         private Integer endIndex;
 
         private String endOffset;
+
+        private String languageCode;
 
         private String speaker;
 
@@ -305,6 +369,17 @@ public class WordInfo implements Annotation {
          */
         public Builder endOffset(@Nullable String endOffset) {
             this.endOffset = endOffset;
+            return this;
+        }
+
+        /**
+         * Optional. Represents the
+         * [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language
+         * code of the detected language for this word or segment (e.g. "en", "es").
+         * Populated automatically in `verbatim` transcription mode.
+         */
+        public Builder languageCode(@Nullable String languageCode) {
+            this.languageCode = languageCode;
             return this;
         }
 
@@ -346,8 +421,9 @@ public class WordInfo implements Annotation {
 
         public WordInfo build() {
             return new WordInfo(
-                endIndex, endOffset, speaker,
-                startIndex, startOffset, text);
+                endIndex, endOffset, languageCode,
+                speaker, startIndex, startOffset,
+                text);
         }
 
 
