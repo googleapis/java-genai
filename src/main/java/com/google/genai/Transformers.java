@@ -44,6 +44,7 @@ import com.google.genai.types.VoiceConfig;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -502,16 +503,30 @@ public final class Transformers {
     }
 
     if (name.startsWith("https://")) {
-      String suffix = name.split("files/")[1];
+      int filesPrefixIdx = name.indexOf("files/");
+      if (filesPrefixIdx < 0) {
+        throw new IllegalArgumentException("Could not extract file name from " + name);
+      }
+      String suffix = name.substring(filesPrefixIdx + "files/".length());
       Pattern pattern = Pattern.compile("[a-z0-9]+");
       Matcher matcher = pattern.matcher(suffix);
-      if (matcher.find()) {
+      if (matcher.lookingAt()) {
         name = matcher.group();
       } else {
         throw new IllegalArgumentException("Could not extract file name from " + name);
       }
     } else if (name.startsWith("files/")) {
-      name = name.split("files/")[1];
+      name = name.substring("files/".length());
+    }
+
+    if (name.isEmpty()) {
+      throw new IllegalArgumentException("File name cannot be empty.");
+    }
+    Common.validateUrlPathParameter("file", name);
+    if (name.indexOf('/') >= 0
+        || name.indexOf(':') >= 0
+        || name.toLowerCase(Locale.ROOT).contains("%3a")) {
+      throw new IllegalArgumentException("Invalid file name: " + name);
     }
 
     return name;

@@ -28,6 +28,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.StringJoiner;
@@ -246,7 +247,9 @@ public final class Common {
       String key = field.getKey();
       String placeholder = "{" + key + "}";
       if (template.contains(placeholder)) {
-        template = template.replace(placeholder, data.get(key).asText());
+        String value = field.getValue().asText();
+        validateUrlPathParameter(key, value);
+        template = template.replace(placeholder, value);
       }
     }
     return template;
@@ -458,6 +461,48 @@ public final class Common {
         JsonNode nextNode = ((ObjectNode) data).get(key);
         moveValueRecursive(nextNode, sourceKeys, destKeys, keyIdx + 1, excludeKeys);
       }
+    }
+  }
+
+  static void validateUrlPathParameter(String paramName, String value) {
+    if (value == null) {
+      return;
+    }
+    for (int i = 0; i < value.length(); i++) {
+      char c = value.charAt(i);
+      // Reject ASCII whitespace/controls (OkHttp trims URL ends and strips tab/LF/FF/CR inside
+      // segments), URL delimiters, backslashes (treated as '/' by OkHttp), and braces (which
+      // trigger ApiClient's {api_version} substitution).
+      if (c <= 0x20 || c == 0x7F || c == '?' || c == '#' || c == '&' || c == '\\' || c == '{'
+          || c == '}') {
+        throw new IllegalArgumentException(
+            "Invalid URL path parameter '" + paramName + "': contains disallowed character.");
+      }
+    }
+    String lower = value.toLowerCase(Locale.ROOT);
+    if (lower.contains("%2f")
+        || lower.contains("%5c")
+        || lower.contains("%3f")
+        || lower.contains("%23")
+        || lower.contains("%00")) {
+      throw new IllegalArgumentException(
+          "Invalid URL path parameter '"
+              + paramName
+              + "': contains disallowed percent-encoded sequence.");
+    }
+    int segmentStart = 0;
+    while (segmentStart <= lower.length()) {
+      int slashIdx = lower.indexOf('/', segmentStart);
+      int segmentEnd = slashIdx == -1 ? lower.length() : slashIdx;
+      String normalized = lower.substring(segmentStart, segmentEnd).replace("%2e", ".");
+      if (normalized.equals(".") || normalized.equals("..")) {
+        throw new IllegalArgumentException(
+            "Invalid URL path parameter '" + paramName + "': path traversal is not allowed.");
+      }
+      if (slashIdx == -1) {
+        break;
+      }
+      segmentStart = slashIdx + 1;
     }
   }
 }

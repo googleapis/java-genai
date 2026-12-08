@@ -290,7 +290,7 @@ public class TransformersTest {
   @Test
   public void tFileName_string_file_success() {
     String fileName = "files/" + FILE_NAME;
-    String transformedFileName = Transformers.tFileName(FILE_NAME);
+    String transformedFileName = Transformers.tFileName(fileName);
     assertEquals(FILE_NAME, transformedFileName);
   }
 
@@ -298,8 +298,48 @@ public class TransformersTest {
   public void tFileName_textNode_file_success() {
     String fileName = "files/" + FILE_NAME;
     TextNode textNode = JsonNodeFactory.instance.textNode(fileName);
-    String transformedFileName = Transformers.tFileName(FILE_NAME);
+    String transformedFileName = Transformers.tFileName(textNode);
     assertEquals(FILE_NAME, transformedFileName);
+  }
+
+  @Test
+  public void tFileName_dashedId_success() {
+    assertEquals("abc-123", Transformers.tFileName("files/abc-123"));
+    assertEquals("abc-123", Transformers.tFileName("abc-123"));
+  }
+
+  @Test
+  public void tFileName_invalidInputs_throwsException() {
+    String[] invalidInputs =
+        new String[] {
+          "",
+          " ",
+          "files/",
+          "../models",
+          ".. ",
+          "files/../models",
+          "files/abc/../../models",
+          "abc/def",
+          "abc?foo=bar",
+          "abc#frag",
+          "abc&foo=bar",
+          "abc:register",
+          "abc%3aregister",
+          "abc%3Aregister",
+          "..\\models",
+          "%2e%2e",
+          "%2E%2E",
+          "{api_version}",
+          "https://example.com/no-files",
+          "https://example.com/files/",
+          "https://example.com/files/../models"
+        };
+    for (String invalid : invalidInputs) {
+      assertThrows(
+          IllegalArgumentException.class,
+          () -> Transformers.tFileName(invalid),
+          "Expected rejection for input: " + invalid);
+    }
   }
 
   @Test

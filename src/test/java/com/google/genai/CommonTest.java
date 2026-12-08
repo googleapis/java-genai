@@ -19,6 +19,7 @@ package com.google.genai;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -184,6 +185,81 @@ public class CommonTest {
     String template = "This is a test.";
     String expected = "This is a test.";
     assertEquals(expected, Common.formatMap(template, data));
+  }
+
+  @Test
+  public void testFormatMap_validResourcePaths() {
+    String[] validValues =
+        new String[] {
+          "models/gemini-2.5-flash",
+          "projects/p/locations/l/cachedContents/123",
+          "publishers/google/models/textembedding-gecko@003",
+          "fileSearchStores/store-1/media/genai-api/blobref/global::0000:0001::abcd",
+          "team..gemini-3.1-pro",
+          "a$1"
+        };
+    for (String value : validValues) {
+      ObjectNode data = JsonSerializable.objectMapper.createObjectNode();
+      data.put("name", value);
+      assertEquals(value + ":generateContent", Common.formatMap("{name}:generateContent", data));
+    }
+  }
+
+  @Test
+  public void testFormatMap_preservesUnmatchedApiVersionPlaceholder() {
+    ObjectNode data = JsonSerializable.objectMapper.createObjectNode();
+    data.put("file_search_store_name", "fileSearchStores/store-1");
+    assertEquals(
+        "upload/{api_version}/fileSearchStores/store-1:uploadToFileSearchStore",
+        Common.formatMap(
+            "upload/{api_version}/{file_search_store_name}:uploadToFileSearchStore", data));
+  }
+
+  @Test
+  public void testFormatMap_rejectsPathTraversalAndInjection() {
+    String[] invalidValues =
+        new String[] {
+          "../models",
+          "a/../b",
+          "a/..",
+          "..",
+          ".",
+          "./a",
+          "a/.",
+          "..\\models",
+          ".\\",
+          ".. ",
+          "x/.. ",
+          " ",
+          ".\t.",
+          "a\r\nb",
+          "a\0b",
+          "%2e%2e/models",
+          "%2E%2E/models",
+          ".%2e/models",
+          "%2e./models",
+          "%2e",
+          "..%2fmodels",
+          "..%2Fmodels",
+          "..%5cmodels",
+          "abc?foo=bar",
+          "abc#frag",
+          "abc&foo=bar",
+          "abc%3fbar",
+          "abc%23bar",
+          "abc%00",
+          "{api_version}",
+          "upload/{api_version}/files",
+          "a{b}c"
+        };
+    for (String invalid : invalidValues) {
+      ObjectNode data = JsonSerializable.objectMapper.createObjectNode();
+      data.put("file", invalid);
+      assertThrows(
+          IllegalArgumentException.class,
+          () -> Common.formatMap("files/{file}", data),
+          "Expected rejection for input: " + invalid);
+    }
   }
 
   @Test

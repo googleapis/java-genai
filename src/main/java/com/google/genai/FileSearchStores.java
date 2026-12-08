@@ -1063,19 +1063,25 @@ public final class FileSearchStores {
       throw new IllegalArgumentException("Invalid uri format: " + uri, e);
     }
 
+    String rawPath = parsedUri.getRawPath();
     String path = parsedUri.getPath();
-    if (path != null && path.startsWith("/")) {
-      path = path.substring(1);
-    }
-
-    if (path == null) {
+    if (rawPath == null || path == null) {
       throw new IllegalArgumentException("Invalid uri format (no path): " + uri);
+    }
+    if (rawPath.startsWith("/")) {
+      rawPath = rawPath.substring(1);
+    }
+    if (path.startsWith("/")) {
+      path = path.substring(1);
     }
 
     if (!path.contains("/media/")) {
       throw new IllegalArgumentException(
           "Invalid uri format: " + uri + ". Expected to contain /media/");
     }
+
+    Common.validateUrlPathParameter("uri", rawPath);
+    Common.validateUrlPathParameter("uri", path);
 
     String requestPath = path + "?alt=media";
 

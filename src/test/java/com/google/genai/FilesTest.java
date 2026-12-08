@@ -24,6 +24,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -37,6 +38,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ExecutionException;
 import okhttp3.Headers;
 import okhttp3.MediaType;
 import okhttp3.ResponseBody;
@@ -305,5 +307,43 @@ public final class FilesTest {
     assertThrows(
         GenAiIOException.class,
         () -> files.registerFiles(credentials, Arrays.asList("gs://uri"), null));
+  }
+
+  @Test
+  public void testFiles_pathTraversalRejectedBeforeRequest() {
+    ApiClient mockApiClient = mock(ApiClient.class);
+    when(mockApiClient.vertexAI()).thenReturn(false);
+    Files files = new Files(mockApiClient);
+
+    String[] payloads =
+        new String[] {"../models", ".. ", "{api_version}", "../tunedModels/my-model"};
+    for (String payload : payloads) {
+      assertThrows(IllegalArgumentException.class, () -> files.get(payload, null));
+      assertThrows(IllegalArgumentException.class, () -> files.delete(payload, null));
+      assertThrows(
+          IllegalArgumentException.class, () -> files.download(payload, "/tmp/unused", null));
+    }
+
+    verify(mockApiClient, never()).request(any(), any(), any(String.class), any());
+  }
+
+  @Test
+  public void testAsyncFiles_pathTraversalRejectedBeforeRequest() {
+    ApiClient mockApiClient = mock(ApiClient.class);
+    when(mockApiClient.vertexAI()).thenReturn(false);
+    AsyncFiles asyncFiles = new AsyncFiles(mockApiClient);
+
+    assertThrows(IllegalArgumentException.class, () -> asyncFiles.get("../models", null));
+    assertThrows(
+        IllegalArgumentException.class, () -> asyncFiles.delete("../tunedModels/my-model", null));
+
+    ExecutionException downloadException =
+        assertThrows(
+            ExecutionException.class,
+            () -> asyncFiles.download("../models", "/tmp/unused", null).get());
+    assertTrue(downloadException.getCause() instanceof IllegalArgumentException);
+
+    verify(mockApiClient, never()).request(any(), any(), any(String.class), any());
+    verify(mockApiClient, never()).asyncRequest(any(), any(), any(String.class), any());
   }
 }

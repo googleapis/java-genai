@@ -18,6 +18,9 @@ package com.google.genai;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -36,6 +39,7 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 import okhttp3.Headers;
 import okhttp3.MediaType;
 import okhttp3.ResponseBody;
@@ -234,5 +238,59 @@ public class FileSearchStoresTest {
     assertEquals("start", headers.get("X-Goog-Upload-Command"));
     assertEquals("resumable", headers.get("X-Goog-Upload-Protocol"));
     assertEquals("my-doc", apiClient.startBody().path("displayName").asText(null));
+  }
+
+  @Test
+  public void downloadMedia_validMultiSegmentMediaId_succeeds() throws Exception {
+    RecordingApiClient apiClient = new RecordingApiClient();
+    FileSearchStores fileSearchStores = new FileSearchStores(apiClient);
+    String mediaId = "fileSearchStores/store-1/media/genai-api/blobref/global::0000:0001::abcd";
+
+    byte[] content = fileSearchStores.downloadMedia(mediaId, null);
+
+    assertNotNull(content);
+    assertEquals(mediaId + "?alt=media", apiClient.startPath);
+
+    RecordingApiClient asyncApiClient = new RecordingApiClient();
+    AsyncFileSearchStores asyncFileSearchStores = new AsyncFileSearchStores(asyncApiClient);
+
+    byte[] asyncContent = asyncFileSearchStores.downloadMedia(mediaId, null).get();
+
+    assertNotNull(asyncContent);
+    assertEquals(mediaId + "?alt=media", asyncApiClient.startPath);
+  }
+
+  @Test
+  public void downloadMedia_pathTraversalAndEncodedInjection_rejected() {
+    String[] invalidUris =
+        new String[] {
+          "fileSearchStores/store-1/media/../../models",
+          "https://generativelanguage.googleapis.com/fileSearchStores/store-1/media/../../models",
+          "fileSearchStores/store-1/media/%2e%2e/%2e%2e/models",
+          "fileSearchStores/store-1/media/%252e%252e/models",
+          "fileSearchStores/store-1/media/%7Bapi_version%7D",
+          "fileSearchStores/store-1/media/blob%231",
+          "fileSearchStores/store-1/media/blob%2f..%2fmodels"
+        };
+
+    for (String uri : invalidUris) {
+      RecordingApiClient syncApiClient = new RecordingApiClient();
+      FileSearchStores fileSearchStores = new FileSearchStores(syncApiClient);
+      assertThrows(
+          IllegalArgumentException.class,
+          () -> fileSearchStores.downloadMedia(uri, null),
+          "Expected sync rejection for uri: " + uri);
+      assertNull(syncApiClient.startPath);
+
+      RecordingApiClient asyncApiClient = new RecordingApiClient();
+      AsyncFileSearchStores asyncFileSearchStores = new AsyncFileSearchStores(asyncApiClient);
+      ExecutionException exception =
+          assertThrows(
+              ExecutionException.class,
+              () -> asyncFileSearchStores.downloadMedia(uri, null).get(),
+              "Expected async rejection for uri: " + uri);
+      assertTrue(exception.getCause() instanceof IllegalArgumentException);
+      assertNull(asyncApiClient.startPath);
+    }
   }
 }
