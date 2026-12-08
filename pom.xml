@@ -551,6 +551,9 @@
             <artifactId>maven-surefire-plugin</artifactId>
             <configuration>
               <argLine>@{argLine} -agentlib:native-image-agent=config-output-dir=target/native-image</argLine>
+              <excludes>
+                <exclude>**/NativeImageMetadataTest.java</exclude>
+              </excludes>
             </configuration>
           </plugin>
           <plugin>

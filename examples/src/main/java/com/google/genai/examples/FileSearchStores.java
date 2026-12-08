@@ -107,7 +107,7 @@ public final class FileSearchStores {
       ImportFileOperation importOperation =
           client.fileSearchStores.importFile(fileSearchStore.name().get(), file.name().get(), null);
       System.out.println("Import file operation: " + importOperation.name().get());
-      while (importOperation.done().filter(Boolean::booleanValue).isEmpty()) {
+      while (!importOperation.done().filter(Boolean::booleanValue).isPresent()) {
         try {
           Thread.sleep(5000); // Sleep for 5 seconds.
           importOperation = client.operations.get(importOperation, null);
@@ -123,7 +123,7 @@ public final class FileSearchStores {
           client.fileSearchStores.uploadToFileSearchStore(
               fileSearchStore.name().get(), filePath, null);
       System.out.println("Upload to file search store operation: " + uploadOperation.name().get());
-      while (uploadOperation.done().filter(Boolean::booleanValue).isEmpty()) {
+      while (!uploadOperation.done().filter(Boolean::booleanValue).isPresent()) {
         try {
           Thread.sleep(5000); // Sleep for 5 seconds.
           uploadOperation = client.operations.get(uploadOperation, null);

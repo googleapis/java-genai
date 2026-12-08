@@ -36,32 +36,42 @@
             <cleanupDaemonThreads>false</cleanupDaemonThreads>
           </configuration>
         </plugin>
-        <plugin>
+      </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>native</id>
+      <build>
+        <plugins>
+          <plugin>
             <groupId>org.graalvm.buildtools</groupId>
             <artifactId>native-maven-plugin</artifactId>
             <version>0.11.1</version>
             <extensions>true</extensions>
             <executions>
-                <execution>
-                    <goals>
-                        <goal>build</goal>
-                        <goal>test</goal>
-                    </goals>
-                    <phase>package</phase>
-                </execution>
+              <execution>
+                <id>build-native</id>
+                <goals>
+                  <goal>compile-no-fork</goal>
+                </goals>
+                <phase>package</phase>
+              </execution>
             </executions>
             <configuration>
-                <buildArgs>
-                  <buildArg>-Ob</buildArg>
-                  <buildArg>--no-fallback</buildArg>
-                  <buildArg>--verbose</buildArg>
-                </buildArgs>
-                <mainClass>com.google.genai.examples.GenerateContent</mainClass>
-                <imageName>genai-example-app</imageName>
+              <buildArgs>
+                <buildArg>-Ob</buildArg>
+                <buildArg>--no-fallback</buildArg>
+                <buildArg>--verbose</buildArg>
+              </buildArgs>
+              <mainClass>com.google.genai.examples.NativeImageSmoke</mainClass>
+              <imageName>genai-example-app</imageName>
             </configuration>
-        </plugin>
-      </plugins>
-  </build>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 
   <dependencies>
     <dependency>
