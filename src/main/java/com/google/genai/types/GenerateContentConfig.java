@@ -273,6 +273,14 @@ public abstract class GenerateContentConfig extends JsonSerializable {
   @JsonProperty("store")
   public abstract Optional<Boolean> store();
 
+  /**
+   * Request-level prefix caching controls. When omitted, the project or platform default applies.
+   * Cannot be combined with `cached_content` unless `mode` is `OFF`. This field is not supported in
+   * Gemini platform.
+   */
+  @JsonProperty("cacheControl")
+  public abstract Optional<RequestCacheControl> cacheControl();
+
   /** Instantiates a builder for GenerateContentConfig. */
   @ExcludeFromGeneratedCoverageReport
   public static Builder builder() {
@@ -1297,6 +1305,38 @@ public abstract class GenerateContentConfig extends JsonSerializable {
     @CanIgnoreReturnValue
     public Builder clearStore() {
       return store(Optional.empty());
+    }
+
+    /**
+     * Setter for cacheControl.
+     *
+     * <p>cacheControl: Request-level prefix caching controls. When omitted, the project or platform
+     * default applies. Cannot be combined with `cached_content` unless `mode` is `OFF`. This field
+     * is not supported in Gemini platform.
+     */
+    @JsonProperty("cacheControl")
+    public abstract Builder cacheControl(RequestCacheControl cacheControl);
+
+    /**
+     * Setter for cacheControl builder.
+     *
+     * <p>cacheControl: Request-level prefix caching controls. When omitted, the project or platform
+     * default applies. Cannot be combined with `cached_content` unless `mode` is `OFF`. This field
+     * is not supported in Gemini platform.
+     */
+    @CanIgnoreReturnValue
+    public Builder cacheControl(RequestCacheControl.Builder cacheControlBuilder) {
+      return cacheControl(cacheControlBuilder.build());
+    }
+
+    @ExcludeFromGeneratedCoverageReport
+    abstract Builder cacheControl(Optional<RequestCacheControl> cacheControl);
+
+    /** Clears the value of cacheControl field. */
+    @ExcludeFromGeneratedCoverageReport
+    @CanIgnoreReturnValue
+    public Builder clearCacheControl() {
+      return cacheControl(Optional.empty());
     }
 
     public abstract GenerateContentConfig build();

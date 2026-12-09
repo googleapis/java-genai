@@ -1742,6 +1742,13 @@ public final class Models {
           Common.getValueByPath(fromObject, new String[] {"store"}));
     }
 
+    if (Common.getValueByPath(fromObject, new String[] {"cacheControl"}) != null) {
+      Common.setValueByPath(
+          parentObject,
+          new String[] {"cacheControl"},
+          Common.getValueByPath(fromObject, new String[] {"cacheControl"}));
+    }
+
     return toObject;
   }
 
@@ -2016,6 +2023,12 @@ public final class Models {
       throw new IllegalArgumentException(
           "store parameter is only supported in Gemini Developer API mode, not in Gemini Enterprise"
               + " Agent Platform mode.");
+    }
+
+    if (!Common.isZero(Common.getValueByPath(fromObject, new String[] {"cacheControl"}))) {
+      throw new IllegalArgumentException(
+          "cacheControl parameter is only supported in Gemini Developer API mode, not in Gemini"
+              + " Enterprise Agent Platform mode.");
     }
 
     return toObject;

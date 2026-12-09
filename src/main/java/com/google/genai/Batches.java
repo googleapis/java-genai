@@ -1422,6 +1422,13 @@ public final class Batches {
           Common.getValueByPath(fromObject, new String[] {"store"}));
     }
 
+    if (Common.getValueByPath(fromObject, new String[] {"cacheControl"}) != null) {
+      Common.setValueByPath(
+          parentObject,
+          new String[] {"cacheControl"},
+          Common.getValueByPath(fromObject, new String[] {"cacheControl"}));
+    }
+
     return toObject;
   }
 
