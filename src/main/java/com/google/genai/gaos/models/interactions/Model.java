@@ -61,6 +61,7 @@ public class Model {
     public static final Model NANO_BANANA_PRO_PREVIEW = new Model("nano-banana-pro-preview");
     public static final Model GEMINI31_FLASH_IMAGE = new Model("gemini-3.1-flash-image");
     public static final Model GEMINI_NANO_BANANA21 = new Model("gemini-nano-banana-2.1");
+    public static final Model GEMINI_NANO_BANANA3 = new Model("gemini-nano-banana-3");
     public static final Model GEMINI31_FLASH_TTS_PREVIEW = new Model("gemini-3.1-flash-tts-preview");
     public static final Model GEMINI35_FLASH = new Model("gemini-3.5-flash");
     public static final Model GEMINI36_FLASH = new Model("gemini-3.6-flash");
@@ -173,6 +174,7 @@ public class Model {
         map.put("nano-banana-pro-preview", NANO_BANANA_PRO_PREVIEW);
         map.put("gemini-3.1-flash-image", GEMINI31_FLASH_IMAGE);
         map.put("gemini-nano-banana-2.1", GEMINI_NANO_BANANA21);
+        map.put("gemini-nano-banana-3", GEMINI_NANO_BANANA3);
         map.put("gemini-3.1-flash-tts-preview", GEMINI31_FLASH_TTS_PREVIEW);
         map.put("gemini-3.5-flash", GEMINI35_FLASH);
         map.put("gemini-3.6-flash", GEMINI36_FLASH);
@@ -217,6 +219,7 @@ public class Model {
         map.put("nano-banana-pro-preview", ModelEnum.NANO_BANANA_PRO_PREVIEW);
         map.put("gemini-3.1-flash-image", ModelEnum.GEMINI31_FLASH_IMAGE);
         map.put("gemini-nano-banana-2.1", ModelEnum.GEMINI_NANO_BANANA21);
+        map.put("gemini-nano-banana-3", ModelEnum.GEMINI_NANO_BANANA3);
         map.put("gemini-3.1-flash-tts-preview", ModelEnum.GEMINI31_FLASH_TTS_PREVIEW);
         map.put("gemini-3.5-flash", ModelEnum.GEMINI35_FLASH);
         map.put("gemini-3.6-flash", ModelEnum.GEMINI36_FLASH);
@@ -262,6 +265,7 @@ public class Model {
         NANO_BANANA_PRO_PREVIEW("nano-banana-pro-preview"),
         GEMINI31_FLASH_IMAGE("gemini-3.1-flash-image"),
         GEMINI_NANO_BANANA21("gemini-nano-banana-2.1"),
+        GEMINI_NANO_BANANA3("gemini-nano-banana-3"),
         GEMINI31_FLASH_TTS_PREVIEW("gemini-3.1-flash-tts-preview"),
         GEMINI35_FLASH("gemini-3.5-flash"),
         GEMINI36_FLASH("gemini-3.6-flash"),
