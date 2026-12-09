@@ -74,6 +74,28 @@ public class Agent {
     private String description;
 
     /**
+     * Input only. The environment to provision for the agent on create: either an environment definition,
+     * or the ID of an existing environment to copy. Not returned; read the provisioned environment from
+     * `environment_id`.
+     * 
+     * <p>Cannot be changed after create.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("environment")
+    private AgentEnvironment environment;
+
+    /**
+     * Output only. ID of the environment provisioned for this agent at create time. Interactions with the
+     * agent run in this environment.
+     * 
+     * <p>Ignored if set on create. To start from a copy of an existing environment, set `environment` to its
+     * ID instead. Cannot be changed after create.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("environment_id")
+    private String environmentId;
+
+    /**
      * The unique identifier for the agent.
      */
     @JsonInclude(Include.NON_ABSENT)
@@ -102,17 +124,14 @@ public class Agent {
     @JsonProperty("tools")
     private List<AgentTool> tools;
 
-    /**
-     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
-     *     positional constructor arguments.
-     */
-    @Deprecated
     @JsonCreator
-    public Agent(
+    Agent(
             @JsonProperty("agent_config") @Nullable AgentConfig agentConfig,
             @JsonProperty("base_agent") @Nullable String baseAgent,
             @JsonProperty("base_environment") @Nullable BaseEnvironment baseEnvironment,
             @JsonProperty("description") @Nullable String description,
+            @JsonProperty("environment") @Nullable AgentEnvironment environment,
+            @JsonProperty("environment_id") @Nullable String environmentId,
             @JsonProperty("id") @Nullable String id,
             @JsonProperty("system_instruction") @Nullable String systemInstruction,
             @JsonProperty("template") @Nullable String template,
@@ -121,6 +140,8 @@ public class Agent {
         this.baseAgent = baseAgent;
         this.baseEnvironment = baseEnvironment;
         this.description = description;
+        this.environment = environment;
+        this.environmentId = environmentId;
         this.id = id;
         this.systemInstruction = systemInstruction;
         this.template = template;
@@ -153,6 +174,44 @@ public class Agent {
         this.baseAgent = _built.baseAgent;
         this.baseEnvironment = _built.baseEnvironment;
         this.description = _built.description;
+        this.environment = _built.environment;
+        this.environmentId = _built.environmentId;
+        this.id = _built.id;
+        this.systemInstruction = _built.systemInstruction;
+        this.template = _built.template;
+        this.tools = _built.tools;
+    }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public Agent(
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.agents.AgentConfig agentConfig,
+            @jakarta.annotation.Nullable String baseAgent,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.agents.BaseEnvironment baseEnvironment,
+            @jakarta.annotation.Nullable String description,
+            @jakarta.annotation.Nullable String id,
+            @jakarta.annotation.Nullable String systemInstruction,
+            @jakarta.annotation.Nullable String template,
+            @jakarta.annotation.Nullable java.util.List<com.google.genai.gaos.models.agents.AgentTool> tools) {
+        Agent _built = Agent.builder()
+                .agentConfig(agentConfig)
+                .baseAgent(baseAgent)
+                .baseEnvironment(baseEnvironment)
+                .description(description)
+                .id(id)
+                .systemInstruction(systemInstruction)
+                .template(template)
+                .tools(tools)
+                .build();
+        this.agentConfig = _built.agentConfig;
+        this.baseAgent = _built.baseAgent;
+        this.baseEnvironment = _built.baseEnvironment;
+        this.description = _built.description;
+        this.environment = _built.environment;
+        this.environmentId = _built.environmentId;
         this.id = _built.id;
         this.systemInstruction = _built.systemInstruction;
         this.template = _built.template;
@@ -162,7 +221,8 @@ public class Agent {
     public Agent() {
         this(null, null, null,
             null, null, null,
-            null, null);
+            null, null, null,
+            null);
     }
 
     /**
@@ -191,6 +251,28 @@ public class Agent {
      */
     public Optional<String> description() {
         return Optional.ofNullable(this.description);
+    }
+
+    /**
+     * Input only. The environment to provision for the agent on create: either an environment definition,
+     * or the ID of an existing environment to copy. Not returned; read the provisioned environment from
+     * `environment_id`.
+     * 
+     * <p>Cannot be changed after create.
+     */
+    public Optional<AgentEnvironment> environment() {
+        return Optional.ofNullable(this.environment);
+    }
+
+    /**
+     * Output only. ID of the environment provisioned for this agent at create time. Interactions with the
+     * agent run in this environment.
+     * 
+     * <p>Ignored if set on create. To start from a copy of an existing environment, set `environment` to its
+     * ID instead. Cannot be changed after create.
+     */
+    public Optional<String> environmentId() {
+        return Optional.ofNullable(this.environmentId);
     }
 
     /**
@@ -264,6 +346,32 @@ public class Agent {
 
 
     /**
+     * Input only. The environment to provision for the agent on create: either an environment definition,
+     * or the ID of an existing environment to copy. Not returned; read the provisioned environment from
+     * `environment_id`.
+     * 
+     * <p>Cannot be changed after create.
+     */
+    public Agent withEnvironment(@Nullable AgentEnvironment environment) {
+        this.environment = environment;
+        return this;
+    }
+
+
+    /**
+     * Output only. ID of the environment provisioned for this agent at create time. Interactions with the
+     * agent run in this environment.
+     * 
+     * <p>Ignored if set on create. To start from a copy of an existing environment, set `environment` to its
+     * ID instead. Cannot be changed after create.
+     */
+    public Agent withEnvironmentId(@Nullable String environmentId) {
+        this.environmentId = environmentId;
+        return this;
+    }
+
+
+    /**
      * The unique identifier for the agent.
      */
     public Agent withId(@Nullable String id) {
@@ -314,6 +422,8 @@ public class Agent {
             Utils.enhancedDeepEquals(this.baseAgent, other.baseAgent) &&
             Utils.enhancedDeepEquals(this.baseEnvironment, other.baseEnvironment) &&
             Utils.enhancedDeepEquals(this.description, other.description) &&
+            Utils.enhancedDeepEquals(this.environment, other.environment) &&
+            Utils.enhancedDeepEquals(this.environmentId, other.environmentId) &&
             Utils.enhancedDeepEquals(this.id, other.id) &&
             Utils.enhancedDeepEquals(this.systemInstruction, other.systemInstruction) &&
             Utils.enhancedDeepEquals(this.template, other.template) &&
@@ -324,8 +434,9 @@ public class Agent {
     public int hashCode() {
         return Utils.enhancedHash(
             agentConfig, baseAgent, baseEnvironment,
-            description, id, systemInstruction,
-            template, tools);
+            description, environment, environmentId,
+            id, systemInstruction, template,
+            tools);
     }
     
     @Override
@@ -335,6 +446,8 @@ public class Agent {
                 "baseAgent", baseAgent,
                 "baseEnvironment", baseEnvironment,
                 "description", description,
+                "environment", environment,
+                "environmentId", environmentId,
                 "id", id,
                 "systemInstruction", systemInstruction,
                 "template", template,
@@ -351,6 +464,10 @@ public class Agent {
         private BaseEnvironment baseEnvironment;
 
         private String description;
+
+        private AgentEnvironment environment;
+
+        private String environmentId;
 
         private String id;
 
@@ -397,6 +514,30 @@ public class Agent {
         }
 
         /**
+         * Input only. The environment to provision for the agent on create: either an environment definition,
+         * or the ID of an existing environment to copy. Not returned; read the provisioned environment from
+         * `environment_id`.
+         * 
+         * <p>Cannot be changed after create.
+         */
+        public Builder environment(@Nullable AgentEnvironment environment) {
+            this.environment = environment;
+            return this;
+        }
+
+        /**
+         * Output only. ID of the environment provisioned for this agent at create time. Interactions with the
+         * agent run in this environment.
+         * 
+         * <p>Ignored if set on create. To start from a copy of an existing environment, set `environment` to its
+         * ID instead. Cannot be changed after create.
+         */
+        public Builder environmentId(@Nullable String environmentId) {
+            this.environmentId = environmentId;
+            return this;
+        }
+
+        /**
          * The unique identifier for the agent.
          */
         public Builder id(@Nullable String id) {
@@ -432,8 +573,9 @@ public class Agent {
         public Agent build() {
             return new Agent(
                 agentConfig, baseAgent, baseEnvironment,
-                description, id, systemInstruction,
-                template, tools);
+                description, environment, environmentId,
+                id, systemInstruction, template,
+                tools);
         }
 
     }

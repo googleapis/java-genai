@@ -24,6 +24,22 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "com.google.genai.gaos.models.agents.AgentEnvironment",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.agents.AgentEnvironment$_Deserializer",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
     "name": "com.google.genai.gaos.models.agents.AgentListResponse",
     "allDeclaredConstructors": true,
     "allDeclaredMethods": true,
