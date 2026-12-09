@@ -128,8 +128,9 @@ public abstract class Part extends JsonSerializable {
   public abstract Optional<Transcription> audioTranscription();
 
   /**
-   * Optional. How the model processes this part's media for understanding. Only meaningful for
-   * video parts (`inline_data` or `file_data` with video mime). Non-video parts ignore this field.
+   * Optional. The strategy used by the model to process this part's media. This field is only
+   * meaningful for video parts (`inline_data` or `file_data` with a video MIME type). Non-video
+   * parts ignore this field.
    */
   @JsonProperty("mediaProcessing")
   public abstract Optional<MediaProcessing> mediaProcessing();
@@ -593,9 +594,9 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for mediaProcessing.
      *
-     * <p>mediaProcessing: Optional. How the model processes this part's media for understanding.
-     * Only meaningful for video parts (`inline_data` or `file_data` with video mime). Non-video
-     * parts ignore this field.
+     * <p>mediaProcessing: Optional. The strategy used by the model to process this part's media.
+     * This field is only meaningful for video parts (`inline_data` or `file_data` with a video MIME
+     * type). Non-video parts ignore this field.
      */
     @JsonProperty("mediaProcessing")
     public abstract Builder mediaProcessing(MediaProcessing mediaProcessing);
@@ -613,9 +614,9 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for mediaProcessing given a known enum.
      *
-     * <p>mediaProcessing: Optional. How the model processes this part's media for understanding.
-     * Only meaningful for video parts (`inline_data` or `file_data` with video mime). Non-video
-     * parts ignore this field.
+     * <p>mediaProcessing: Optional. The strategy used by the model to process this part's media.
+     * This field is only meaningful for video parts (`inline_data` or `file_data` with a video MIME
+     * type). Non-video parts ignore this field.
      */
     @CanIgnoreReturnValue
     public Builder mediaProcessing(MediaProcessing.Known knownType) {
@@ -625,9 +626,9 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for mediaProcessing given a string.
      *
-     * <p>mediaProcessing: Optional. How the model processes this part's media for understanding.
-     * Only meaningful for video parts (`inline_data` or `file_data` with video mime). Non-video
-     * parts ignore this field.
+     * <p>mediaProcessing: Optional. The strategy used by the model to process this part's media.
+     * This field is only meaningful for video parts (`inline_data` or `file_data` with a video MIME
+     * type). Non-video parts ignore this field.
      */
     @CanIgnoreReturnValue
     public Builder mediaProcessing(String mediaProcessing) {

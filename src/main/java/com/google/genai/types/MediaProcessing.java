@@ -24,20 +24,27 @@ import com.google.common.base.Ascii;
 import java.util.Objects;
 
 /**
- * How the model processes this part's media for understanding. Only meaningful for video parts
- * (`inline_data` or `file_data` with video mime). Non-video parts ignore this field.
+ * The strategy used by the model to process this part's media. This field is only meaningful for
+ * video parts (`inline_data` or `file_data` with a video MIME type). Non-video parts ignore this
+ * field.
  */
 public class MediaProcessing {
 
   /** Enum representing the known values for MediaProcessing. */
   public enum Known {
-    /** Defaults to model-specific processing. */
+    /** Default value. The model uses its specific default processing strategy. */
     MEDIA_PROCESSING_UNSPECIFIED,
 
-    /** Fixed-rate frame extraction. All frames placed in context. */
+    /**
+     * Fixed-rate frame extraction. The model extracts frames at a fixed rate and places all of them
+     * into the context.
+     */
     STATIC,
 
-    /** Model-driven dynamic navigation. Recommended for most use cases. */
+    /**
+     * Model-driven dynamic navigation. The model dynamically navigates the media. This is
+     * recommended for most use cases.
+     */
     AGENTIC
   }
 
