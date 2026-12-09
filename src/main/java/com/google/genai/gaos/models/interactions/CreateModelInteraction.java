@@ -48,6 +48,15 @@ public class CreateModelInteraction {
     private Boolean background;
 
     /**
+     * Input only. Request-level prefix caching controls for this turn. When omitted, the
+     * project or platform default applies. Not stored or inherited across
+     * `previous_interaction_id` turns.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("cache_control")
+    private CreateModelInteractionCacheControl cacheControl;
+
+    /**
      * The name of the cached content used as context to serve the prediction. Note: only used in explicit
      * caching, where users can have control over caching (e.g. what content to cache) and enjoy guaranteed
      * cost savings.
@@ -195,14 +204,10 @@ public class CreateModelInteraction {
     @JsonProperty("webhook_config")
     private WebhookConfig webhookConfig;
 
-    /**
-     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
-     *     positional constructor arguments.
-     */
-    @Deprecated
     @JsonCreator
-    public CreateModelInteraction(
+    CreateModelInteraction(
             @JsonProperty("background") @Nullable Boolean background,
+            @JsonProperty("cache_control") @Nullable CreateModelInteractionCacheControl cacheControl,
             @JsonProperty("cached_content") @Nullable String cachedContent,
             @JsonProperty("continuation_token") @Nullable String continuationToken,
             @JsonProperty("environment") @Nullable CreateModelInteractionEnvironment environment,
@@ -222,6 +227,7 @@ public class CreateModelInteraction {
             @JsonProperty("tools") @Nullable List<Tool> tools,
             @JsonProperty("webhook_config") @Nullable WebhookConfig webhookConfig) {
         this.background = background;
+        this.cacheControl = cacheControl;
         this.cachedContent = cachedContent;
         this.continuationToken = continuationToken;
         this.environment = environment;
@@ -242,6 +248,74 @@ public class CreateModelInteraction {
         this.tools = tools;
         this.webhookConfig = webhookConfig;
     }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public CreateModelInteraction(
+            @jakarta.annotation.Nullable Boolean background,
+            @jakarta.annotation.Nullable String cachedContent,
+            @jakarta.annotation.Nullable String continuationToken,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.CreateModelInteractionEnvironment environment,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.GenerationConfig generationConfig,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.InteractionsInput input,
+            @jakarta.annotation.Nullable java.util.Map<String, String> labels,
+            @jakarta.annotation.Nonnull com.google.genai.gaos.models.interactions.Model model,
+            @jakarta.annotation.Nullable String previousInteractionId,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.CreateModelInteractionResponseFormat responseFormat,
+            @jakarta.annotation.Nullable String responseMimeType,
+            @jakarta.annotation.Nullable java.util.List<com.google.genai.gaos.models.interactions.ResponseModality> responseModalities,
+            @jakarta.annotation.Nullable java.util.List<com.google.genai.gaos.models.interactions.SafetySetting> safetySettings,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.ServiceTier serviceTier,
+            @jakarta.annotation.Nullable Boolean store,
+            @jakarta.annotation.Nullable Boolean stream,
+            @jakarta.annotation.Nullable String systemInstruction,
+            @jakarta.annotation.Nullable java.util.List<com.google.genai.gaos.models.interactions.Tool> tools,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.WebhookConfig webhookConfig) {
+        CreateModelInteraction _built = CreateModelInteraction.builder()
+                .background(background)
+                .cachedContent(cachedContent)
+                .continuationToken(continuationToken)
+                .environment(environment)
+                .generationConfig(generationConfig)
+                .input(input)
+                .labels(labels)
+                .model(model)
+                .previousInteractionId(previousInteractionId)
+                .responseFormat(responseFormat)
+                .responseMimeType(responseMimeType)
+                .responseModalities(responseModalities)
+                .safetySettings(safetySettings)
+                .serviceTier(serviceTier)
+                .store(store)
+                .stream(stream)
+                .systemInstruction(systemInstruction)
+                .tools(tools)
+                .webhookConfig(webhookConfig)
+                .build();
+        this.background = _built.background;
+        this.cacheControl = _built.cacheControl;
+        this.cachedContent = _built.cachedContent;
+        this.continuationToken = _built.continuationToken;
+        this.environment = _built.environment;
+        this.generationConfig = _built.generationConfig;
+        this.input = _built.input;
+        this.labels = _built.labels;
+        this.model = _built.model;
+        this.previousInteractionId = _built.previousInteractionId;
+        this.responseFormat = _built.responseFormat;
+        this.responseMimeType = _built.responseMimeType;
+        this.responseModalities = _built.responseModalities;
+        this.safetySettings = _built.safetySettings;
+        this.serviceTier = _built.serviceTier;
+        this.store = _built.store;
+        this.stream = _built.stream;
+        this.systemInstruction = _built.systemInstruction;
+        this.tools = _built.tools;
+        this.webhookConfig = _built.webhookConfig;
+    }
     
     /**
      * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
@@ -252,11 +326,11 @@ public class CreateModelInteraction {
             @Nonnull Model model) {
         this(null, null, null,
             null, null, null,
-            null, model, null,
+            null, null, model,
             null, null, null,
             null, null, null,
             null, null, null,
-            null);
+            null, null);
     }
 
     /**
@@ -264,6 +338,15 @@ public class CreateModelInteraction {
      */
     public Optional<Boolean> background() {
         return Optional.ofNullable(this.background);
+    }
+
+    /**
+     * Input only. Request-level prefix caching controls for this turn. When omitted, the
+     * project or platform default applies. Not stored or inherited across
+     * `previous_interaction_id` turns.
+     */
+    public Optional<CreateModelInteractionCacheControl> cacheControl() {
+        return Optional.ofNullable(this.cacheControl);
     }
 
     /**
@@ -424,6 +507,17 @@ public class CreateModelInteraction {
      */
     public CreateModelInteraction withBackground(@Nullable Boolean background) {
         this.background = background;
+        return this;
+    }
+
+
+    /**
+     * Input only. Request-level prefix caching controls for this turn. When omitted, the
+     * project or platform default applies. Not stored or inherited across
+     * `previous_interaction_id` turns.
+     */
+    public CreateModelInteraction withCacheControl(@Nullable CreateModelInteractionCacheControl cacheControl) {
+        this.cacheControl = cacheControl;
         return this;
     }
 
@@ -623,6 +717,7 @@ public class CreateModelInteraction {
         CreateModelInteraction other = (CreateModelInteraction) o;
         return 
             Utils.enhancedDeepEquals(this.background, other.background) &&
+            Utils.enhancedDeepEquals(this.cacheControl, other.cacheControl) &&
             Utils.enhancedDeepEquals(this.cachedContent, other.cachedContent) &&
             Utils.enhancedDeepEquals(this.continuationToken, other.continuationToken) &&
             Utils.enhancedDeepEquals(this.environment, other.environment) &&
@@ -646,19 +741,20 @@ public class CreateModelInteraction {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            background, cachedContent, continuationToken,
-            environment, generationConfig, input,
-            labels, model, previousInteractionId,
-            responseFormat, responseMimeType, responseModalities,
-            safetySettings, serviceTier, store,
-            stream, systemInstruction, tools,
-            webhookConfig);
+            background, cacheControl, cachedContent,
+            continuationToken, environment, generationConfig,
+            input, labels, model,
+            previousInteractionId, responseFormat, responseMimeType,
+            responseModalities, safetySettings, serviceTier,
+            store, stream, systemInstruction,
+            tools, webhookConfig);
     }
     
     @Override
     public String toString() {
         return Utils.toString(CreateModelInteraction.class,
                 "background", background,
+                "cacheControl", cacheControl,
                 "cachedContent", cachedContent,
                 "continuationToken", continuationToken,
                 "environment", environment,
@@ -683,6 +779,8 @@ public class CreateModelInteraction {
     public final static class Builder {
 
         private Boolean background;
+
+        private CreateModelInteractionCacheControl cacheControl;
 
         @Deprecated
         private String cachedContent;
@@ -732,6 +830,16 @@ public class CreateModelInteraction {
          */
         public Builder background(@Nullable Boolean background) {
             this.background = background;
+            return this;
+        }
+
+        /**
+         * Input only. Request-level prefix caching controls for this turn. When omitted, the
+         * project or platform default applies. Not stored or inherited across
+         * `previous_interaction_id` turns.
+         */
+        public Builder cacheControl(@Nullable CreateModelInteractionCacheControl cacheControl) {
+            this.cacheControl = cacheControl;
             return this;
         }
 
@@ -908,13 +1016,13 @@ public class CreateModelInteraction {
 
         public CreateModelInteraction build() {
             return new CreateModelInteraction(
-                background, cachedContent, continuationToken,
-                environment, generationConfig, input,
-                labels, model, previousInteractionId,
-                responseFormat, responseMimeType, responseModalities,
-                safetySettings, serviceTier, store,
-                stream, systemInstruction, tools,
-                webhookConfig);
+                background, cacheControl, cachedContent,
+                continuationToken, environment, generationConfig,
+                input, labels, model,
+                previousInteractionId, responseFormat, responseMimeType,
+                responseModalities, safetySettings, serviceTier,
+                store, stream, systemInstruction,
+                tools, webhookConfig);
         }
 
     }

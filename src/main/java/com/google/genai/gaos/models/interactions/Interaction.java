@@ -56,6 +56,15 @@ public class Interaction {
     private InteractionAgentConfig agentConfig;
 
     /**
+     * Input only. Request-level prefix caching controls for this turn. When omitted, the
+     * project or platform default applies. Not stored or inherited across
+     * `previous_interaction_id` turns.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("cache_control")
+    private InteractionCacheControl cacheControl;
+
+    /**
      * The name of the cached content used as context to serve the prediction. Note: only used in explicit
      * caching, where users can have control over caching (e.g. what content to cache) and enjoy guaranteed
      * cost savings.
@@ -288,15 +297,11 @@ public class Interaction {
     @JsonProperty("webhook_config")
     private WebhookConfig webhookConfig;
 
-    /**
-     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
-     *     positional constructor arguments.
-     */
-    @Deprecated
     @JsonCreator
-    public Interaction(
+    Interaction(
             @JsonProperty("agent") @Nullable AgentOption agent,
             @JsonProperty("agent_config") @Nullable InteractionAgentConfig agentConfig,
+            @JsonProperty("cache_control") @Nullable InteractionCacheControl cacheControl,
             @JsonProperty("cached_content") @Nullable String cachedContent,
             @JsonProperty("continuation_ids") @Nullable List<String> continuationIds,
             @JsonProperty("continuation_token") @Nullable String continuationToken,
@@ -328,6 +333,7 @@ public class Interaction {
             @JsonProperty("webhook_config") @Nullable WebhookConfig webhookConfig) {
         this.agent = agent;
         this.agentConfig = agentConfig;
+        this.cacheControl = cacheControl;
         this.cachedContent = cachedContent;
         this.continuationIds = continuationIds;
         this.continuationToken = continuationToken;
@@ -361,6 +367,110 @@ public class Interaction {
         this.webhookConfig = webhookConfig;
         populateOutputProperties();
     }
+
+    /**
+     * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
+     *     positional constructor arguments.
+     */
+    @Deprecated
+    public Interaction(
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.AgentOption agent,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.InteractionAgentConfig agentConfig,
+            @jakarta.annotation.Nullable String cachedContent,
+            @jakarta.annotation.Nullable java.util.List<String> continuationIds,
+            @jakarta.annotation.Nullable String continuationToken,
+            @jakarta.annotation.Nullable String created,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.InteractionEnvironment environment,
+            @jakarta.annotation.Nullable String environmentId,
+            @jakarta.annotation.Nullable java.util.List<com.google.genai.gaos.models.interactions.Error> errors,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.GenerationConfig generationConfig,
+            @jakarta.annotation.Nullable String id,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.InteractionsInput input,
+            @jakarta.annotation.Nullable java.util.Map<String, String> labels,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.Model model,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.AudioContent outputAudio,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.ImageContent outputImage,
+            @jakarta.annotation.Nullable String outputText,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.VideoContent outputVideo,
+            @jakarta.annotation.Nullable String previousInteractionId,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.InteractionResponseFormat responseFormat,
+            @jakarta.annotation.Nullable String responseMimeType,
+            @jakarta.annotation.Nullable java.util.List<com.google.genai.gaos.models.interactions.ResponseModality> responseModalities,
+            @jakarta.annotation.Nullable java.util.List<com.google.genai.gaos.models.interactions.SafetySetting> safetySettings,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.ServiceTier serviceTier,
+            @jakarta.annotation.Nonnull com.google.genai.gaos.models.interactions.InteractionStatus status,
+            @jakarta.annotation.Nullable java.util.List<com.google.genai.gaos.models.interactions.Step> steps,
+            @jakarta.annotation.Nullable String systemInstruction,
+            @jakarta.annotation.Nullable java.util.List<com.google.genai.gaos.models.interactions.Tool> tools,
+            @jakarta.annotation.Nullable String updated,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.Usage usage,
+            @jakarta.annotation.Nullable com.google.genai.gaos.models.interactions.WebhookConfig webhookConfig) {
+        Interaction _built = Interaction.builder()
+                .agent(agent)
+                .agentConfig(agentConfig)
+                .cachedContent(cachedContent)
+                .continuationIds(continuationIds)
+                .continuationToken(continuationToken)
+                .created(created)
+                .environment(environment)
+                .environmentId(environmentId)
+                .errors(errors)
+                .generationConfig(generationConfig)
+                .id(id)
+                .input(input)
+                .labels(labels)
+                .model(model)
+                .outputAudio(outputAudio)
+                .outputImage(outputImage)
+                .outputText(outputText)
+                .outputVideo(outputVideo)
+                .previousInteractionId(previousInteractionId)
+                .responseFormat(responseFormat)
+                .responseMimeType(responseMimeType)
+                .responseModalities(responseModalities)
+                .safetySettings(safetySettings)
+                .serviceTier(serviceTier)
+                .status(status)
+                .steps(steps)
+                .systemInstruction(systemInstruction)
+                .tools(tools)
+                .updated(updated)
+                .usage(usage)
+                .webhookConfig(webhookConfig)
+                .build();
+        this.agent = _built.agent;
+        this.agentConfig = _built.agentConfig;
+        this.cacheControl = _built.cacheControl;
+        this.cachedContent = _built.cachedContent;
+        this.continuationIds = _built.continuationIds;
+        this.continuationToken = _built.continuationToken;
+        this.created = _built.created;
+        this.environment = _built.environment;
+        this.environmentId = _built.environmentId;
+        this.errors = _built.errors;
+        this.generationConfig = _built.generationConfig;
+        this.id = _built.id;
+        this.input = _built.input;
+        this.labels = _built.labels;
+        this.model = _built.model;
+        this.outputAudio = _built.outputAudio;
+        this.outputImage = _built.outputImage;
+        this.outputText = _built.outputText;
+        this.outputVideo = _built.outputVideo;
+        this.previousInteractionId = _built.previousInteractionId;
+        this.responseFormat = _built.responseFormat;
+        this.responseMimeType = _built.responseMimeType;
+        this.responseModalities = _built.responseModalities;
+        this.safetySettings = _built.safetySettings;
+        this.serviceTier = _built.serviceTier;
+        this.status = _built.status;
+        this.steps = _built.steps;
+        this.systemInstruction = _built.systemInstruction;
+        this.tools = _built.tools;
+        this.updated = _built.updated;
+        this.usage = _built.usage;
+        this.webhookConfig = _built.webhookConfig;
+    }
     
     /**
      * @deprecated Prefer {@link #builder()} so new optional schema fields do not shift
@@ -377,9 +487,9 @@ public class Interaction {
             null, null, null,
             null, null, null,
             null, null, null,
-            status, null, null,
+            null, status, null,
             null, null, null,
-            null);
+            null, null);
     }
 
     /**
@@ -394,6 +504,15 @@ public class Interaction {
      */
     public Optional<InteractionAgentConfig> agentConfig() {
         return Optional.ofNullable(this.agentConfig);
+    }
+
+    /**
+     * Input only. Request-level prefix caching controls for this turn. When omitted, the
+     * project or platform default applies. Not stored or inherited across
+     * `previous_interaction_id` turns.
+     */
+    public Optional<InteractionCacheControl> cacheControl() {
+        return Optional.ofNullable(this.cacheControl);
     }
 
     /**
@@ -764,6 +883,17 @@ public class Interaction {
 
 
     /**
+     * Input only. Request-level prefix caching controls for this turn. When omitted, the
+     * project or platform default applies. Not stored or inherited across
+     * `previous_interaction_id` turns.
+     */
+    public Interaction withCacheControl(@Nullable InteractionCacheControl cacheControl) {
+        this.cacheControl = cacheControl;
+        return this;
+    }
+
+
+    /**
      * The name of the cached content used as context to serve the prediction. Note: only used in explicit
      * caching, where users can have control over caching (e.g. what content to cache) and enjoy guaranteed
      * cost savings.
@@ -1066,6 +1196,7 @@ public class Interaction {
         return 
             Utils.enhancedDeepEquals(this.agent, other.agent) &&
             Utils.enhancedDeepEquals(this.agentConfig, other.agentConfig) &&
+            Utils.enhancedDeepEquals(this.cacheControl, other.cacheControl) &&
             Utils.enhancedDeepEquals(this.cachedContent, other.cachedContent) &&
             Utils.enhancedDeepEquals(this.continuationIds, other.continuationIds) &&
             Utils.enhancedDeepEquals(this.continuationToken, other.continuationToken) &&
@@ -1100,17 +1231,17 @@ public class Interaction {
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            agent, agentConfig, cachedContent,
-            continuationIds, continuationToken, created,
-            environment, environmentId, errors,
-            generationConfig, id, input,
-            labels, model, outputAudio,
-            outputImage, outputText, outputVideo,
-            previousInteractionId, responseFormat, responseMimeType,
-            responseModalities, safetySettings, serviceTier,
-            status, steps, systemInstruction,
-            tools, updated, usage,
-            webhookConfig);
+            agent, agentConfig, cacheControl,
+            cachedContent, continuationIds, continuationToken,
+            created, environment, environmentId,
+            errors, generationConfig, id,
+            input, labels, model,
+            outputAudio, outputImage, outputText,
+            outputVideo, previousInteractionId, responseFormat,
+            responseMimeType, responseModalities, safetySettings,
+            serviceTier, status, steps,
+            systemInstruction, tools, updated,
+            usage, webhookConfig);
     }
     
     @Override
@@ -1118,6 +1249,7 @@ public class Interaction {
         return Utils.toString(Interaction.class,
                 "agent", agent,
                 "agentConfig", agentConfig,
+                "cacheControl", cacheControl,
                 "cachedContent", cachedContent,
                 "continuationIds", continuationIds,
                 "continuationToken", continuationToken,
@@ -1155,6 +1287,8 @@ public class Interaction {
         private AgentOption agent;
 
         private InteractionAgentConfig agentConfig;
+
+        private InteractionCacheControl cacheControl;
 
         @Deprecated
         private String cachedContent;
@@ -1234,6 +1368,16 @@ public class Interaction {
          */
         public Builder agentConfig(@Nullable InteractionAgentConfig agentConfig) {
             this.agentConfig = agentConfig;
+            return this;
+        }
+
+        /**
+         * Input only. Request-level prefix caching controls for this turn. When omitted, the
+         * project or platform default applies. Not stored or inherited across
+         * `previous_interaction_id` turns.
+         */
+        public Builder cacheControl(@Nullable InteractionCacheControl cacheControl) {
+            this.cacheControl = cacheControl;
             return this;
         }
 
@@ -1501,17 +1645,17 @@ public class Interaction {
 
         public Interaction build() {
             return new Interaction(
-                agent, agentConfig, cachedContent,
-                continuationIds, continuationToken, created,
-                environment, environmentId, errors,
-                generationConfig, id, input,
-                labels, model, outputAudio,
-                outputImage, outputText, outputVideo,
-                previousInteractionId, responseFormat, responseMimeType,
-                responseModalities, safetySettings, serviceTier,
-                status, steps, systemInstruction,
-                tools, updated, usage,
-                webhookConfig);
+                agent, agentConfig, cacheControl,
+                cachedContent, continuationIds, continuationToken,
+                created, environment, environmentId,
+                errors, generationConfig, id,
+                input, labels, model,
+                outputAudio, outputImage, outputText,
+                outputVideo, previousInteractionId, responseFormat,
+                responseMimeType, responseModalities, safetySettings,
+                serviceTier, status, steps,
+                systemInstruction, tools, updated,
+                usage, webhookConfig);
         }
 
 

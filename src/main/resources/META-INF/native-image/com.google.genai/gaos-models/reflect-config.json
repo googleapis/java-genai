@@ -1048,6 +1048,22 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "com.google.genai.gaos.models.interactions.CreateModelInteractionCacheControl",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.CreateModelInteractionCacheControl$_Deserializer",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
     "name": "com.google.genai.gaos.models.interactions.CreateModelInteractionEnvironment",
     "allDeclaredConstructors": true,
     "allDeclaredMethods": true,
@@ -1832,6 +1848,30 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "com.google.genai.gaos.models.interactions.InteractionCacheControl",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.InteractionCacheControl$_Deserializer",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.InteractionCacheControlEnum",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
     "name": "com.google.genai.gaos.models.interactions.InteractionCompletedEvent",
     "allDeclaredConstructors": true,
     "allDeclaredMethods": true,
@@ -2112,6 +2152,14 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "com.google.genai.gaos.models.interactions.ModelInteractionCacheControlEnum",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
     "name": "com.google.genai.gaos.models.interactions.ModelOutputStep",
     "allDeclaredConstructors": true,
     "allDeclaredMethods": true,
@@ -2281,6 +2329,22 @@
   },
   {
     "name": "com.google.genai.gaos.models.interactions.Ranking",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.RequestCacheControl",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
+    "name": "com.google.genai.gaos.models.interactions.RequestCacheControlMode",
     "allDeclaredConstructors": true,
     "allDeclaredMethods": true,
     "allDeclaredFields": true,
