@@ -20,7 +20,6 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -766,9 +765,9 @@ public final class Transformers {
       return JsonNodeFactory.instance.arrayNode();
     }
 
-    ObjectMapper objectMapper = new ObjectMapper();
     List<UnifiedMetric> metricsList =
-        objectMapper.convertValue(metrics, new TypeReference<List<UnifiedMetric>>() {});
+        JsonSerializable.objectMapper()
+            .convertValue(metrics, new TypeReference<List<UnifiedMetric>>() {});
 
     List<ObjectNode> metricsPayload = new ArrayList<>();
     for (UnifiedMetric metricObj : metricsList) {
