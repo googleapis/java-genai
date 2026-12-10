@@ -57,6 +57,7 @@ import java.lang.IllegalArgumentException;
 import java.lang.Object;
 import java.lang.String;
 import java.lang.Throwable;
+import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -71,6 +72,7 @@ public class UpdateWebhook {
         final SDKConfiguration sdkConfiguration;
         final String baseUrl;
         final SecuritySource securitySource;
+        final Optional<Duration> timeout;
         final List<String> retryStatusCodes;
         final RetryConfig retryConfig;
         final HTTPClient client;
@@ -85,7 +87,8 @@ public class UpdateWebhook {
             this.baseUrl = this.sdkConfiguration.serverUrl();
             this.securitySource = this.sdkConfiguration.securitySource();
             Optional.ofNullable(options)
-                    .ifPresent(o -> o.validate(Java8Compat.listOf(Options.Option.RETRY_CONFIG)));
+                    .ifPresent(o -> o.validate(Java8Compat.listOf(Options.Option.RETRY_CONFIG, Options.Option.TIMEOUT)));
+            this.timeout = Java8Compat.or(Optional.ofNullable(options).flatMap(Options::timeout), sdkConfiguration::timeout);
             this.retryStatusCodes = Java8Compat.listOf("408", "409", "429", "5XX");
             this.retryConfig = Java8Compat.or(Optional.ofNullable(options)
                     .flatMap(Options::retryConfig), sdkConfiguration::retryConfig)
@@ -139,7 +142,8 @@ public class UpdateWebhook {
                     this.baseUrl,
                     "/{api_version}/webhooks/{id}",
                     request, this.operationGlobals);
-            HTTPRequest req = new HTTPRequest(url, "PATCH");
+            HTTPRequest req = new HTTPRequest(url, "PATCH")
+                    .timeout(this.timeout);
             Object convertedRequest = Utils.convertToShape(
                     request,
                     JsonShape.DEFAULT,
@@ -255,7 +259,6 @@ public class UpdateWebhook {
     public static class Async extends Base
             implements AsyncRequestOperation<UpdateWebhookRequest, com.google.genai.gaos.models.operations.async.UpdateWebhookResponse> {
         private final ScheduledExecutorService retryScheduler;
-
         public Async(
                 @Nonnull SDKConfiguration sdkConfiguration, @Nullable Options options,
                 @Nullable ScheduledExecutorService retryScheduler, Headers _headers) {

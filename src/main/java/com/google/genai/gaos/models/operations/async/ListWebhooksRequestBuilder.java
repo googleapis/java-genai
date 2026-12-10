@@ -30,6 +30,7 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
+import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
 
 public class ListWebhooksRequestBuilder {
@@ -47,6 +48,11 @@ public class ListWebhooksRequestBuilder {
 
     public ListWebhooksRequestBuilder retryConfig(RetryConfig retryConfig) {
         this.optionsBuilder.retryConfig(retryConfig);
+        return this;
+    }
+
+    public ListWebhooksRequestBuilder timeout(Duration timeout) {
+        this.optionsBuilder.timeout(timeout);
         return this;
     }
 

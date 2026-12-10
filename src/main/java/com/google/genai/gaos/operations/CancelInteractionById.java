@@ -55,6 +55,7 @@ import java.io.InputStream;
 import java.lang.Exception;
 import java.lang.String;
 import java.lang.Throwable;
+import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -69,6 +70,7 @@ public class CancelInteractionById {
         final SDKConfiguration sdkConfiguration;
         final String baseUrl;
         final SecuritySource securitySource;
+        final Optional<Duration> timeout;
         final List<String> retryStatusCodes;
         final RetryConfig retryConfig;
         final HTTPClient client;
@@ -83,7 +85,8 @@ public class CancelInteractionById {
             this.baseUrl = this.sdkConfiguration.serverUrl();
             this.securitySource = this.sdkConfiguration.securitySource();
             Optional.ofNullable(options)
-                    .ifPresent(o -> o.validate(Java8Compat.listOf(Options.Option.RETRY_CONFIG)));
+                    .ifPresent(o -> o.validate(Java8Compat.listOf(Options.Option.RETRY_CONFIG, Options.Option.TIMEOUT)));
+            this.timeout = Java8Compat.or(Optional.ofNullable(options).flatMap(Options::timeout), sdkConfiguration::timeout);
             this.retryStatusCodes = Java8Compat.listOf("408", "409", "429", "5XX");
             this.retryConfig = Java8Compat.or(Optional.ofNullable(options)
                     .flatMap(Options::retryConfig), sdkConfiguration::retryConfig)
@@ -137,7 +140,8 @@ public class CancelInteractionById {
                     this.baseUrl,
                     "/{api_version}/interactions/{interactionsId}/cancel",
                     request, this.operationGlobals);
-            HTTPRequest req = new HTTPRequest(url, "POST");
+            HTTPRequest req = new HTTPRequest(url, "POST")
+                    .timeout(this.timeout);
             req.addHeader("Accept", "application/json")
                     .addHeader("user-agent", SDKConfiguration.USER_AGENT);
             _headers.forEach((k, list) -> list.forEach(v -> req.addHeader(k, v)));
@@ -241,7 +245,6 @@ public class CancelInteractionById {
     public static class Async extends Base
             implements AsyncRequestOperation<CancelInteractionByIdRequest, com.google.genai.gaos.models.operations.async.CancelInteractionByIdResponse> {
         private final ScheduledExecutorService retryScheduler;
-
         public Async(
                 @Nonnull SDKConfiguration sdkConfiguration, @Nullable Options options,
                 @Nullable ScheduledExecutorService retryScheduler, Headers _headers) {

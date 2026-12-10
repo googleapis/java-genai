@@ -28,6 +28,7 @@ import com.google.genai.gaos.utils.Options;
 import com.google.genai.gaos.utils.RetryConfig;
 import com.google.genai.gaos.utils.Utils;
 import jakarta.annotation.Nonnull;
+import java.time.Duration;
 
 public class GetEnvironmentFilesRequestBuilder {
     private final SDKConfiguration sdkConfiguration;
@@ -42,6 +43,11 @@ public class GetEnvironmentFilesRequestBuilder {
 
     public GetEnvironmentFilesRequestBuilder retryConfig(RetryConfig retryConfig) {
         this.optionsBuilder.retryConfig(retryConfig);
+        return this;
+    }
+
+    public GetEnvironmentFilesRequestBuilder timeout(Duration timeout) {
+        this.optionsBuilder.timeout(timeout);
         return this;
     }
 

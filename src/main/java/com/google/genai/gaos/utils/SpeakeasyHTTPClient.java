@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Locale;
 import java.util.Optional;
@@ -82,7 +83,7 @@ public class SpeakeasyHTTPClient implements HTTPClient {
 
     private OkHttpClient asyncCallClient(HttpRequest request) {
         boolean streaming = request.headers().get("Accept").stream()
-                .flatMap(value -> java.util.Arrays.stream(value.split(",")))
+                .flatMap(value -> Arrays.stream(value.split(",")))
                 .anyMatch(SpeakeasyHTTPClient::isStreamingMediaType);
         return streaming ? streamingClient : client;
     }
@@ -164,7 +165,9 @@ public class SpeakeasyHTTPClient implements HTTPClient {
         if (isDebugLoggingEnabled()) {
             logRequest(request, true);
         }
-        Response okResponse = client.newCall(toOkHttpRequest(request)).execute();
+        Call call = client.newCall(toOkHttpRequest(request));
+        request.timeout().ifPresent(t -> call.timeout().timeout(t.toNanos(), TimeUnit.NANOSECONDS));
+        Response okResponse = call.execute();
         HttpResponse<InputStream> response = toResponse(request, okResponse);
         if (isDebugLoggingEnabled()) {
             response = logResponse(response, true);
@@ -180,6 +183,7 @@ public class SpeakeasyHTTPClient implements HTTPClient {
                 logRequest(request, true);
             }
             Call call = asyncCallClient(request).newCall(toOkHttpRequest(request));
+            request.timeout().ifPresent(t -> call.timeout().timeout(t.toNanos(), TimeUnit.NANOSECONDS));
             future.whenComplete((ignored, throwable) -> {
                 if (future.isCancelled()) {
                     call.cancel();
