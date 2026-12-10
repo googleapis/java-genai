@@ -1,5 +1,28 @@
 # Changelog
 
+## [2.9.0](https://github.com/googleapis/java-genai/compare/v2.8.0...v2.9.0) (2026-12-10)
+
+
+### Features
+
+* Add language_code to AudioTranscription and WordInfo ([0f83cc5](https://github.com/googleapis/java-genai/commit/0f83cc5ec8a296eca7ceca63a58f5d875369329e))
+* expose `Agent.environment`, `Agent.environment_id`, and `AgentEnvironment` in the GenAI SDKs ([bdcbe13](https://github.com/googleapis/java-genai/commit/bdcbe1343357f323bf1223f73cb9337bde1dd19c))
+* expose cache_control on GenerateContentConfig ([a955c64](https://github.com/googleapis/java-genai/commit/a955c64ab69a3429e13de759fc332fb7984fd05c))
+* generate deterministic GraalVM native-image metadata for SDK models ([7f4baea](https://github.com/googleapis/java-genai/commit/7f4baeacd875d7098a8b91bb3c0c23ecf531d158))
+* **interactions:** add request-level cache_control (mode = off) support ([2b36045](https://github.com/googleapis/java-genai/commit/2b3604575f8bb215ea9b8d97c3f704c5ad410185))
+* update discovery doc ([8395847](https://github.com/googleapis/java-genai/commit/839584747e209ea85e7c4943dde231da39a92eff))
+
+
+### Bug Fixes
+
+* **sdk:** automatically redact sensitive fields in Python repr/str and Java toString ([b32addf](https://github.com/googleapis/java-genai/commit/b32addf7c5a26c8515419a76c8f97969dbb5d06c))
+* validate URL path parameters in request routing ([745df17](https://github.com/googleapis/java-genai/commit/745df171a25c840733daf833eeada6e006e49946))
+
+
+### Documentation
+
+* update AutomaticActivityDetection.prefix_padding_ms docstring ([0e0b6c7](https://github.com/googleapis/java-genai/commit/0e0b6c7ebdbe31977557478efefca738a3917e44))
+
 ## [2.8.0](https://github.com/googleapis/java-genai/compare/v2.7.0...v2.8.0) (2026-12-08)
 
 
