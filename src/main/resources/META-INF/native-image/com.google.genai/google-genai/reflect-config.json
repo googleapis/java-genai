@@ -1126,6 +1126,16 @@
         "name": "listEnvironments",
         "parameterTypes": [
           "java.lang.String",
+          "com.google.genai.gaos.models.interactions.EnvironmentMode",
+          "java.lang.Integer",
+          "java.lang.String",
+          "com.google.genai.gaos.utils.Options"
+        ]
+      },
+      {
+        "name": "listEnvironments",
+        "parameterTypes": [
+          "java.lang.String",
           "java.lang.Integer",
           "java.lang.String",
           "com.google.genai.gaos.utils.Options"
@@ -1145,6 +1155,28 @@
     "name": "com.google.genai.gaos.Environments",
     "methods": [
       {
+        "name": "createEnvironment",
+        "parameterTypes": [
+          "com.google.genai.gaos.models.environments.CreateEnvironmentRequest"
+        ]
+      },
+      {
+        "name": "listEnvironments",
+        "parameterTypes": [
+          "com.google.genai.gaos.models.operations.ListEnvironmentsRequest"
+        ]
+      },
+      {
+        "name": "listEnvironments",
+        "parameterTypes": [
+          "java.lang.String",
+          "com.google.genai.gaos.models.interactions.EnvironmentMode",
+          "java.lang.Integer",
+          "java.lang.String",
+          "com.google.genai.gaos.utils.Options"
+        ]
+      },
+      {
         "name": "listEnvironments",
         "parameterTypes": [
           "java.lang.String",
@@ -1152,6 +1184,10 @@
           "java.lang.String",
           "com.google.genai.gaos.utils.Options"
         ]
+      },
+      {
+        "name": "listEnvironmentsDirect",
+        "parameterTypes": []
       }
     ]
   },
@@ -1164,10 +1200,44 @@
     ]
   },
   {
+    "name": "com.google.genai.gaos.models.operations.ListEnvironmentsRequestBuilder",
+    "methods": [
+      {
+        "name": "mode",
+        "parameterTypes": [
+          "com.google.genai.gaos.models.interactions.EnvironmentMode"
+        ]
+      },
+      {
+        "name": "pageSize",
+        "parameterTypes": [
+          "java.lang.Integer"
+        ]
+      },
+      {
+        "name": "request",
+        "parameterTypes": [
+          "com.google.genai.gaos.models.operations.ListEnvironmentsRequest"
+        ]
+      }
+    ]
+  },
+  {
     "name": "com.google.genai.gaos.models.operations.async.CreateInteractionResponse",
     "fields": [
       {
         "name": "_eventSentinel"
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.gaos.models.operations.async.ListEnvironmentsRequestBuilder",
+    "methods": [
+      {
+        "name": "mode",
+        "parameterTypes": [
+          "com.google.genai.gaos.models.interactions.EnvironmentMode"
+        ]
       }
     ]
   },
@@ -1606,7 +1676,8 @@
   },
   {
     "name": "java.lang.Integer",
-    "allDeclaredFields": true
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true
   },
   {
     "name": "java.lang.Iterable",
