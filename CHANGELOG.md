@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.10.0](https://github.com/googleapis/java-genai/compare/v2.9.0...v2.10.0) (2026-12-10)
+
+
+### Features
+
+* sync Speakeasy OpenAPI generator to v2.973.0 and regenerate SDKs ([ffb252e](https://github.com/googleapis/java-genai/commit/ffb252e11b4a88dfc49d9bbe8350b20ee951a301))
+
 ## [2.9.0](https://github.com/googleapis/java-genai/compare/v2.8.0...v2.9.0) (2026-12-10)
 
 
