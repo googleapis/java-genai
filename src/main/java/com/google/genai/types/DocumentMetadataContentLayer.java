@@ -34,9 +34,6 @@ public class DocumentMetadataContentLayer {
     /** Rendered page images. */
     PAGE_IMAGE,
 
-    /** Extracted page text. */
-    PAGE_TEXT,
-
     DOCUMENT_METADATA_CONTENT_LAYER_UNSPECIFIED
   }
 

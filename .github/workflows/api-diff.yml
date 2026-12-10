@@ -1,0 +1,104 @@
+name: API Compatibility Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  api-diff:
+    if: github.repository == 'googleapis/java-genai'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout PR Branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 2
+          path: pr-branch
+
+      - name: Resolve Base Commit
+        id: base
+        run: echo "sha=$(git -C pr-branch rev-parse HEAD^1)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout Base Branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ steps.base.outputs.sha }}
+          path: base-branch
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+
+      - name: Build Base JAR
+        run: |
+          cd base-branch
+          mvn -B -ntp package -DskipTests -Dmaven.javadoc.skip=true -Dcheckstyle.skip=true -Djacoco.skip=true
+
+      - name: Build PR JAR
+        run: |
+          cd pr-branch
+          mvn -B -ntp package -DskipTests -Dmaven.javadoc.skip=true -Dcheckstyle.skip=true -Djacoco.skip=true
+
+      - name: Fetch japicmp CLI
+        run: |
+          mvn -B -ntp org.apache.maven.plugins:maven-dependency-plugin:3.8.1:copy \
+            -Dartifact=com.github.siom79.japicmp:japicmp:0.23.1:jar:jar-with-dependencies \
+            -DoutputDirectory=/tmp/japicmp
+
+      - name: Check Java API compatibility
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          HAS_BREAKING_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'breaking change allowed') }}
+          IS_SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          OLD_JAR=$(find base-branch/target -maxdepth 1 -name 'google-genai-*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' ! -name '*-tests.jar' | head -n 1)
+          NEW_JAR=$(find pr-branch/target -maxdepth 1 -name 'google-genai-*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' ! -name '*-tests.jar' | head -n 1)
+          if [ -z "$OLD_JAR" ] || [ -z "$NEW_JAR" ]; then
+            echo "::error::Failed to locate built JARs (OLD_JAR=$OLD_JAR, NEW_JAR=$NEW_JAR)."
+            exit 1
+          fi
+          echo "Comparing $OLD_JAR -> $NEW_JAR"
+
+          OPT_IN=false
+          if [ "$HAS_BREAKING_LABEL" = "true" ] || \
+             { [ "$IS_SAME_REPO" = "true" ] && { \
+               printf '%s\n' "$PR_TITLE" | grep -qE '^[a-z]+(\([^)]+\))?!:' || \
+               printf '%s\n' "$PR_BODY" | grep -qE '^[[:space:]]*(BREAKING[ -]CHANGE|ALLOW_BREAKING_API):[[:space:]]*[^[:space:]]'; \
+             }; }; then
+            OPT_IN=true
+          fi
+
+          EXTRA_ARGS=()
+          if [ "$OPT_IN" = "false" ]; then
+            EXTRA_ARGS+=(--error-on-binary-incompatibility --error-on-source-incompatibility)
+          fi
+
+          set +e
+          java -jar /tmp/japicmp/japicmp-0.23.1-jar-with-dependencies.jar \
+            --old "$OLD_JAR" \
+            --new "$NEW_JAR" \
+            --only-modified \
+            --only-incompatible \
+            --ignore-missing-classes \
+            --exclude 'com.google.genai.shaded;com.google.genai.types.AutoValue_*' \
+            "${EXTRA_ARGS[@]}"
+          rc=$?
+          set -e
+
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::Incompatible Java API changes detected by japicmp. Fix the breaking change, or explicitly opt in with the 'breaking change allowed' label (same-repo/Copybara PRs may also use feat!: / BREAKING CHANGE: / ALLOW_BREAKING_API: <reason>)."
+            exit "$rc"
+          fi
+          if [ "$OPT_IN" = "true" ]; then
+            echo "Breaking Java API changes explicitly allowed via PR label or same-repo breaking-change marker."
+          fi
