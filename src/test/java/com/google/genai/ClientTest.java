@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.api.core.BetaApi;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.common.collect.ImmutableMap;
 import com.google.genai.types.HttpOptions;
@@ -755,5 +756,21 @@ public class ClientTest {
     assertEquals(
         "http://my-proxy.company.com/api/Gemini/Proxy/upload/v1beta/files?upload_id=xxx",
         request.url().toString());
+  }
+
+  @Test
+  void testExperimentalGaosFieldsAnnotatedWithBetaApi() throws Exception {
+    for (String fieldName : new String[] {"agents", "environments", "triggers", "credentials"}) {
+      BetaApi syncAnnotation = Client.class.getField(fieldName).getAnnotation(BetaApi.class);
+      assertTrue(
+          syncAnnotation != null && syncAnnotation.value().contains("experimental"),
+          "Expected @BetaApi on Client." + fieldName);
+
+      BetaApi asyncAnnotation =
+          Client.Async.class.getField(fieldName).getAnnotation(BetaApi.class);
+      assertTrue(
+          asyncAnnotation != null && asyncAnnotation.value().contains("experimental"),
+          "Expected @BetaApi on Client.Async." + fieldName);
+    }
   }
 }
