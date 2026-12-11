@@ -47,6 +47,9 @@ final class UploadClient {
   }
 
   public UploadClient(ApiClient apiClient, int chunkSize) {
+    if (chunkSize <= 0) {
+      throw new IllegalArgumentException("Chunk size must be positive: " + chunkSize);
+    }
     this.apiClient = apiClient;
     this.chunkSize = chunkSize;
   }
@@ -106,34 +109,67 @@ final class UploadClient {
       InputStream inputStream,
       long size,
       Optional<HttpOptions> httpOptions) {
-    String uploadCommand = "upload";
-    byte[] buffer = new byte[chunkSize];
-    int bytesRead;
-    int offset = 0;
-    try {
-      while ((bytesRead = inputStream.read(buffer, 0, chunkSize)) == chunkSize) {
-        UploadChunkResponse uploadChunkResponse =
-            uploadChunk(uploadUrl, buffer, offset, uploadCommand, httpOptions);
-        String uploadStatus = uploadChunkResponse.getUploadStatus();
-        offset += bytesRead;
-        if (uploadStatus == null || !uploadStatus.equals("active")) {
-          throw new IllegalStateException(
-              "Unexpected upload status: " + uploadStatus + " please try again.");
-        }
+    if (size < 0) {
+      throw new IllegalArgumentException("Upload size must be non-negative: " + size);
+    }
+
+    int bufferSize = (int) Math.min(chunkSize, size);
+    byte[] buffer = new byte[bufferSize];
+    long offset = 0;
+
+    while (true) {
+      int maxToRead = (int) Math.min(chunkSize, size - offset);
+      int bytesRead;
+      try {
+        bytesRead = readChunk(inputStream, buffer, maxToRead);
+      } catch (IOException e) {
+        throw new GenAiIOException("Failed to process input stream", e);
       }
-    } catch (IOException e) {
-      throw new GenAiIOException("Failed to process input stream", e);
+
+      boolean hitEof = bytesRead < maxToRead;
+      boolean isFinalChunk = hitEof || (offset + bytesRead >= size);
+      String uploadCommand = isFinalChunk ? "upload, finalize" : "upload";
+      byte[] chunk = bytesRead == buffer.length ? buffer : Arrays.copyOf(buffer, bytesRead);
+
+      UploadChunkResponse uploadChunkResponse =
+          uploadChunk(uploadUrl, chunk, offset, uploadCommand, httpOptions);
+      String uploadStatus = uploadChunkResponse.getUploadStatus();
+      offset += bytesRead;
+
+      if (isFinalChunk) {
+        if (uploadStatus == null || !uploadStatus.equals("final")) {
+          closeQuietly(uploadChunkResponse.getEntity());
+          throw new IllegalStateException(
+              "Unexpected final upload status: " + uploadStatus + " please try again.");
+        }
+        return uploadChunkResponse.getEntity();
+      }
+
+      closeQuietly(uploadChunkResponse.getEntity());
+      if (uploadStatus == null || !uploadStatus.equals("active")) {
+        throw new IllegalStateException(
+            "Unexpected upload status: " + uploadStatus + " please try again.");
+      }
     }
-    buffer = Arrays.copyOfRange(buffer, 0, bytesRead);
-    uploadCommand = uploadCommand + ", finalize";
-    UploadChunkResponse uploadChunkResponse =
-        uploadChunk(uploadUrl, buffer, offset, uploadCommand, httpOptions);
-    String uploadStatus = uploadChunkResponse.getUploadStatus();
-    if (uploadStatus == null || !uploadStatus.equals("final")) {
-      throw new IllegalStateException(
-          "Unexpected final upload status: " + uploadStatus + " please try again.");
+  }
+
+  private static void closeQuietly(ResponseBody body) {
+    if (body != null) {
+      body.close();
     }
-    return uploadChunkResponse.getEntity();
+  }
+
+  private static int readChunk(InputStream inputStream, byte[] buffer, int maxBytes)
+      throws IOException {
+    int totalRead = 0;
+    while (totalRead < maxBytes) {
+      int read = inputStream.read(buffer, totalRead, maxBytes - totalRead);
+      if (read == -1) {
+        break;
+      }
+      totalRead += read;
+    }
+    return totalRead;
   }
 
   private UploadChunkResponse uploadChunk(
@@ -171,6 +207,7 @@ final class UploadClient {
       if (uploadStatusHeaderFound) {
         break;
       }
+      response.close();
       Duration delay =
           INITIAL_RETRY_DELAY.multipliedBy((long) Math.pow(DELAY_MULTIPLIER, retryCount));
       try {

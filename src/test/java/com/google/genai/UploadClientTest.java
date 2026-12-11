@@ -19,23 +19,31 @@ package com.google.genai;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.google.genai.FakeUploadApiClient;
+import com.google.genai.types.ClientOptions;
 import com.google.genai.types.HttpOptions;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.Random;
-import java.util.Map;
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Random;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
+import okhttp3.Headers;
+import okhttp3.MediaType;
+import okhttp3.ResponseBody;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import okhttp3.ResponseBody;
 
 public class UploadClientTest {
 
@@ -143,6 +151,273 @@ public class UploadClientTest {
     // had leaked through, FakeUploadApiClient would have thrown an IllegalArgumentException.
     assertEquals("upload, finalize", API_CLIENT.lastHeaders.get("X-Goog-Upload-Command"));
     assertEquals(String.valueOf(TEST_BYTES_SIZE - (TEST_BYTES_SIZE % CHUNK_SIZE)), API_CLIENT.lastHeaders.get("X-Goog-Upload-Offset"));
+  }
+
+  @Test
+  public void upload_emptyBytes_success() {
+    UploadClient uploadClient = new UploadClient(API_CLIENT, CHUNK_SIZE);
+    byte[] empty = new byte[0];
+
+    ResponseBody responseBody = uploadClient.upload(UPLOAD_URL, empty, Optional.empty());
+
+    assertNotNull(responseBody);
+    assertBytesEqual(empty, API_CLIENT.files.get(UPLOAD_URL).uploadedBytes);
+    assertEquals("upload, finalize", API_CLIENT.lastHeaders.get("X-Goog-Upload-Command"));
+    assertEquals("0", API_CLIENT.lastHeaders.get("X-Goog-Upload-Offset"));
+  }
+
+  @Test
+  public void upload_emptyStream_success() throws IOException {
+    UploadClient uploadClient = new UploadClient(API_CLIENT, CHUNK_SIZE);
+    byte[] empty = new byte[0];
+
+    ResponseBody responseBody;
+    try (InputStream inputStream = new ByteArrayInputStream(empty)) {
+      responseBody = uploadClient.upload(UPLOAD_URL, inputStream, 0L, Optional.empty());
+    }
+
+    assertNotNull(responseBody);
+    assertBytesEqual(empty, API_CLIENT.files.get(UPLOAD_URL).uploadedBytes);
+    assertEquals("upload, finalize", API_CLIENT.lastHeaders.get("X-Goog-Upload-Command"));
+    assertEquals("0", API_CLIENT.lastHeaders.get("X-Goog-Upload-Offset"));
+  }
+
+  @Test
+  public void upload_exactSingleChunkSize_success() {
+    UploadClient uploadClient = new UploadClient(API_CLIENT, CHUNK_SIZE);
+    byte[] payload = new byte[CHUNK_SIZE];
+    new Random(1).nextBytes(payload);
+
+    ResponseBody responseBody = uploadClient.upload(UPLOAD_URL, payload, Optional.empty());
+
+    assertNotNull(responseBody);
+    assertBytesEqual(payload, API_CLIENT.files.get(UPLOAD_URL).uploadedBytes);
+    assertEquals("upload, finalize", API_CLIENT.lastHeaders.get("X-Goog-Upload-Command"));
+    assertEquals("0", API_CLIENT.lastHeaders.get("X-Goog-Upload-Offset"));
+  }
+
+  @Test
+  public void upload_exactMultipleOfChunkSize_success() {
+    UploadClient uploadClient = new UploadClient(API_CLIENT, CHUNK_SIZE);
+    byte[] payload = new byte[CHUNK_SIZE * 3];
+    new Random(2).nextBytes(payload);
+
+    ResponseBody responseBody = uploadClient.upload(UPLOAD_URL, payload, Optional.empty());
+
+    assertNotNull(responseBody);
+    assertBytesEqual(payload, API_CLIENT.files.get(UPLOAD_URL).uploadedBytes);
+    assertEquals("upload, finalize", API_CLIENT.lastHeaders.get("X-Goog-Upload-Command"));
+    assertEquals(String.valueOf(CHUNK_SIZE * 2), API_CLIENT.lastHeaders.get("X-Goog-Upload-Offset"));
+  }
+
+  @Test
+  public void upload_shortReadingStream_singleChunk_success() throws IOException {
+    UploadClient uploadClient = new UploadClient(API_CLIENT, CHUNK_SIZE);
+    byte[] payload = new byte[8];
+    new Random(3).nextBytes(payload);
+
+    ResponseBody responseBody;
+    try (InputStream inputStream = shortReadingStream(payload, 3)) {
+      responseBody = uploadClient.upload(UPLOAD_URL, inputStream, payload.length, Optional.empty());
+    }
+
+    assertNotNull(responseBody);
+    assertBytesEqual(payload, API_CLIENT.files.get(UPLOAD_URL).uploadedBytes);
+    assertEquals("upload, finalize", API_CLIENT.lastHeaders.get("X-Goog-Upload-Command"));
+    assertEquals("0", API_CLIENT.lastHeaders.get("X-Goog-Upload-Offset"));
+  }
+
+  @Test
+  public void upload_shortReadingStream_exactChunkMultiple_success() throws IOException {
+    UploadClient uploadClient = new UploadClient(API_CLIENT, CHUNK_SIZE);
+    byte[] payload = new byte[CHUNK_SIZE * 3];
+    new Random(4).nextBytes(payload);
+
+    ResponseBody responseBody;
+    try (InputStream inputStream = shortReadingStream(payload, 3)) {
+      responseBody = uploadClient.upload(UPLOAD_URL, inputStream, payload.length, Optional.empty());
+    }
+
+    assertNotNull(responseBody);
+    assertBytesEqual(payload, API_CLIENT.files.get(UPLOAD_URL).uploadedBytes);
+    assertEquals("upload, finalize", API_CLIENT.lastHeaders.get("X-Goog-Upload-Command"));
+    assertEquals(String.valueOf(CHUNK_SIZE * 2), API_CLIENT.lastHeaders.get("X-Goog-Upload-Offset"));
+  }
+
+  @Test
+  public void upload_shortReadingStream_partialFinalChunk_success() throws IOException {
+    UploadClient uploadClient = new UploadClient(API_CLIENT, CHUNK_SIZE);
+    byte[] payload = new byte[25];
+    new Random(5).nextBytes(payload);
+
+    ResponseBody responseBody;
+    try (InputStream inputStream = shortReadingStream(payload, 3)) {
+      responseBody = uploadClient.upload(UPLOAD_URL, inputStream, payload.length, Optional.empty());
+    }
+
+    assertNotNull(responseBody);
+    assertBytesEqual(payload, API_CLIENT.files.get(UPLOAD_URL).uploadedBytes);
+    assertEquals("upload, finalize", API_CLIENT.lastHeaders.get("X-Goog-Upload-Command"));
+    assertEquals("20", API_CLIENT.lastHeaders.get("X-Goog-Upload-Offset"));
+  }
+
+  @Test
+  public void upload_prematureEofMidChunk_finalizesCleanly() throws IOException {
+    UploadClient uploadClient = new UploadClient(API_CLIENT, CHUNK_SIZE);
+    byte[] actualBytes = new byte[15];
+    new Random(6).nextBytes(actualBytes);
+
+    ResponseBody responseBody;
+    try (InputStream inputStream = new ByteArrayInputStream(actualBytes)) {
+      responseBody = uploadClient.upload(UPLOAD_URL, inputStream, 50L, Optional.empty());
+    }
+
+    assertNotNull(responseBody);
+    assertBytesEqual(actualBytes, API_CLIENT.files.get(UPLOAD_URL).uploadedBytes);
+    assertEquals("upload, finalize", API_CLIENT.lastHeaders.get("X-Goog-Upload-Command"));
+    assertEquals("10", API_CLIENT.lastHeaders.get("X-Goog-Upload-Offset"));
+  }
+
+  @Test
+  public void upload_prematureEofOnChunkBoundary_finalizesCleanly() throws IOException {
+    UploadClient uploadClient = new UploadClient(API_CLIENT, CHUNK_SIZE);
+    byte[] actualBytes = new byte[20];
+    new Random(7).nextBytes(actualBytes);
+
+    ResponseBody responseBody;
+    try (InputStream inputStream = new ByteArrayInputStream(actualBytes)) {
+      responseBody = uploadClient.upload(UPLOAD_URL, inputStream, 50L, Optional.empty());
+    }
+
+    assertNotNull(responseBody);
+    assertBytesEqual(actualBytes, API_CLIENT.files.get(UPLOAD_URL).uploadedBytes);
+    assertEquals("upload, finalize", API_CLIENT.lastHeaders.get("X-Goog-Upload-Command"));
+    assertEquals("20", API_CLIENT.lastHeaders.get("X-Goog-Upload-Offset"));
+  }
+
+  @Test
+  public void upload_exceedingTwoGiB_tracksLongOffsetWithoutOverflow() throws IOException {
+    long totalSize = (long) Integer.MAX_VALUE + 10_000_000L;
+    AtomicLong expectedOffset = new AtomicLong(0L);
+    AtomicLong maxSeenOffset = new AtomicLong(-1L);
+    AtomicInteger finalizeCount = new AtomicInteger(0);
+
+    ApiClient countingApiClient =
+        new ApiClient(
+            Optional.of("fake-api-key"),
+            Optional.<HttpOptions>empty(),
+            Optional.<ClientOptions>empty()) {
+          @Override
+          public ApiResponse request(
+              String httpMethod,
+              String path,
+              String requestJson,
+              Optional<HttpOptions> httpOptions) {
+            throw new UnsupportedOperationException();
+          }
+
+          @Override
+          public ApiResponse request(
+              String httpMethod,
+              String path,
+              byte[] requestBytes,
+              Optional<HttpOptions> httpOptions) {
+            Map<String, String> headers = httpOptions.get().headers().get();
+            long offset = Long.parseLong(headers.get("X-Goog-Upload-Offset"));
+            assertEquals(expectedOffset.get(), offset);
+            maxSeenOffset.set(offset);
+            expectedOffset.addAndGet(requestBytes.length);
+
+            String command = headers.get("X-Goog-Upload-Command");
+            boolean isFinal = "upload, finalize".equals(command);
+            if (isFinal) {
+              finalizeCount.incrementAndGet();
+            } else {
+              assertEquals("upload", command);
+            }
+            return new FakeApiResponse(
+                Headers.of("X-Goog-Upload-Status", isFinal ? "final" : "active"),
+                ResponseBody.create("", MediaType.get("text/plain")));
+          }
+
+          @Override
+          public CompletableFuture<ApiResponse> asyncRequest(
+              String httpMethod,
+              String path,
+              String requestJson,
+              Optional<HttpOptions> httpOptions) {
+            throw new UnsupportedOperationException();
+          }
+
+          @Override
+          public CompletableFuture<ApiResponse> asyncRequest(
+              String httpMethod,
+              String path,
+              byte[] requestBytes,
+              Optional<HttpOptions> httpOptions) {
+            throw new UnsupportedOperationException();
+          }
+        };
+
+    InputStream syntheticLargeStream =
+        new InputStream() {
+          private long remaining = totalSize;
+
+          @Override
+          public int read() {
+            if (remaining <= 0) {
+              return -1;
+            }
+            remaining--;
+            return 0;
+          }
+
+          @Override
+          public int read(byte[] b, int off, int len) {
+            if (remaining <= 0) {
+              return -1;
+            }
+            int toRead = (int) Math.min(len, remaining);
+            remaining -= toRead;
+            return toRead;
+          }
+        };
+
+    UploadClient uploadClient = new UploadClient(countingApiClient);
+    ResponseBody responseBody =
+        uploadClient.upload(UPLOAD_URL, syntheticLargeStream, totalSize, Optional.empty());
+
+    assertNotNull(responseBody);
+    assertEquals(totalSize, expectedOffset.get());
+    assertEquals(1, finalizeCount.get());
+    assertTrue(
+        maxSeenOffset.get() > Integer.MAX_VALUE,
+        "Expected final chunk offset to exceed Integer.MAX_VALUE");
+  }
+
+  @Test
+  public void upload_negativeSize_throwsIllegalArgumentException() {
+    UploadClient uploadClient = new UploadClient(API_CLIENT, CHUNK_SIZE);
+    assertThrows(
+        IllegalArgumentException.class,
+        () ->
+            uploadClient.upload(
+                UPLOAD_URL, new ByteArrayInputStream(new byte[0]), -1L, Optional.empty()));
+  }
+
+  @Test
+  public void constructor_nonPositiveChunkSize_throwsIllegalArgumentException() {
+    assertThrows(IllegalArgumentException.class, () -> new UploadClient(API_CLIENT, 0));
+    assertThrows(IllegalArgumentException.class, () -> new UploadClient(API_CLIENT, -1));
+  }
+
+  private static InputStream shortReadingStream(byte[] data, int maxBytesPerRead) {
+    return new FilterInputStream(new ByteArrayInputStream(data)) {
+      @Override
+      public int read(byte[] b, int off, int len) throws IOException {
+        return super.read(b, off, Math.min(len, maxBytesPerRead));
+      }
+    };
   }
 
 
