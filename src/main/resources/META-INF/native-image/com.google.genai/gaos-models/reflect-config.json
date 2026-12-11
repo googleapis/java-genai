@@ -2352,6 +2352,14 @@
     "queryAllDeclaredConstructors": true
   },
   {
+    "name": "com.google.genai.gaos.models.interactions.RecitationCitation",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true,
+    "queryAllDeclaredMethods": true,
+    "queryAllDeclaredConstructors": true
+  },
+  {
     "name": "com.google.genai.gaos.models.interactions.RequestCacheControl",
     "allDeclaredConstructors": true,
     "allDeclaredMethods": true,
