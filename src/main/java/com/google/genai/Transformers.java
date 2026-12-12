@@ -709,7 +709,10 @@ public final class Transformers {
 
       // Instead of overwriting dictionary with another dictionary, merge them.
       if (existingData.isObject() && valueNode.isObject()) {
-        ((ObjectNode) existingData).setAll((ObjectNode) valueNode);
+        ObjectNode merged = JsonNodeFactory.instance.objectNode();
+        merged.setAll((ObjectNode) existingData);
+        merged.setAll((ObjectNode) valueNode);
+        currentObject.set(keyToSet, merged);
       } else {
         throw new IllegalArgumentException(
             "Cannot set value for an existing key. Key: "

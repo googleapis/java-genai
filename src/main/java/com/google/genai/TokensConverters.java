@@ -35,7 +35,7 @@ final class TokensConverters {
   ObjectNode authConfigToMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"apiKey"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"apiKey"},
           Common.getValueByPath(fromObject, new String[] {"apiKey"}));
@@ -90,13 +90,13 @@ final class TokensConverters {
       ArrayNode result = objectMapper.createArrayNode();
 
       for (JsonNode item : keyArray) {
-        result.add(partToMldev(JsonSerializable.toJsonNode(item), toObject));
+        result.add(partToMldev(JsonSerializable.toJsonNodeInternal(item), toObject));
       }
-      Common.setValueByPath(toObject, new String[] {"parts"}, result);
+      Common.setValueByPathInternal(toObject, new String[] {"parts"}, result);
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"role"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"role"},
           Common.getValueByPath(fromObject, new String[] {"role"}));
@@ -111,39 +111,39 @@ final class TokensConverters {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
 
     if (Common.getValueByPath(fromObject, new String[] {"expireTime"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"expireTime"},
           Common.getValueByPath(fromObject, new String[] {"expireTime"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"newSessionExpireTime"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"newSessionExpireTime"},
           Common.getValueByPath(fromObject, new String[] {"newSessionExpireTime"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"uses"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"uses"},
           Common.getValueByPath(fromObject, new String[] {"uses"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"liveConnectConstraints"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"bidiGenerateContentSetup"},
           liveConnectConstraintsToMldev(
               apiClient,
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Common.getValueByPath(fromObject, new String[] {"liveConnectConstraints"})),
               toObject));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"lockAdditionalFields"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"fieldMask"},
           Common.getValueByPath(fromObject, new String[] {"lockAdditionalFields"}));
@@ -157,12 +157,12 @@ final class TokensConverters {
       ApiClient apiClient, JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"config"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"config"},
           createAuthTokenConfigToMldev(
               apiClient,
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Common.getValueByPath(fromObject, new String[] {"config"})),
               toObject));
     }
@@ -186,19 +186,19 @@ final class TokensConverters {
   ObjectNode functionCallToMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"id"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject, new String[] {"id"}, Common.getValueByPath(fromObject, new String[] {"id"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"args"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"args"},
           Common.getValueByPath(fromObject, new String[] {"args"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"name"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"name"},
           Common.getValueByPath(fromObject, new String[] {"name"}));
@@ -223,17 +223,17 @@ final class TokensConverters {
   ObjectNode googleMapsToMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"authConfig"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"authConfig"},
           authConfigToMldev(
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Common.getValueByPath(fromObject, new String[] {"authConfig"})),
               toObject));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"enableWidget"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"enableWidget"},
           Common.getValueByPath(fromObject, new String[] {"enableWidget"}));
@@ -252,7 +252,7 @@ final class TokensConverters {
   ObjectNode googleSearchToMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"searchTypes"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"searchTypes"},
           Common.getValueByPath(fromObject, new String[] {"searchTypes"}));
@@ -271,7 +271,7 @@ final class TokensConverters {
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"timeRangeFilter"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"timeRangeFilter"},
           Common.getValueByPath(fromObject, new String[] {"timeRangeFilter"}));
@@ -285,56 +285,56 @@ final class TokensConverters {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
 
     if (Common.getValueByPath(fromObject, new String[] {"responseModalities"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "generationConfig", "responseModalities"},
           Common.getValueByPath(fromObject, new String[] {"responseModalities"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"temperature"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "generationConfig", "temperature"},
           Common.getValueByPath(fromObject, new String[] {"temperature"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"topP"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "generationConfig", "topP"},
           Common.getValueByPath(fromObject, new String[] {"topP"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"topK"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "generationConfig", "topK"},
           Common.getValueByPath(fromObject, new String[] {"topK"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"maxOutputTokens"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "generationConfig", "maxOutputTokens"},
           Common.getValueByPath(fromObject, new String[] {"maxOutputTokens"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"mediaResolution"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "generationConfig", "mediaResolution"},
           Common.getValueByPath(fromObject, new String[] {"mediaResolution"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"seed"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "generationConfig", "seed"},
           Common.getValueByPath(fromObject, new String[] {"seed"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"speechConfig"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "generationConfig", "speechConfig"},
           Transformers.tLiveSpeechConfig(
@@ -342,25 +342,25 @@ final class TokensConverters {
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"thinkingConfig"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "generationConfig", "thinkingConfig"},
           Common.getValueByPath(fromObject, new String[] {"thinkingConfig"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"enableAffectiveDialog"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "generationConfig", "enableAffectiveDialog"},
           Common.getValueByPath(fromObject, new String[] {"enableAffectiveDialog"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"systemInstruction"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "systemInstruction"},
           contentToMldev(
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Transformers.tContent(
                       Common.getValueByPath(fromObject, new String[] {"systemInstruction"}))),
               toObject));
@@ -374,51 +374,52 @@ final class TokensConverters {
       ArrayNode result = objectMapper.createArrayNode();
 
       for (JsonNode item : keyArray) {
-        result.add(toolToMldev(JsonSerializable.toJsonNode(Transformers.tTool(item)), toObject));
+        result.add(
+            toolToMldev(JsonSerializable.toJsonNodeInternal(Transformers.tTool(item)), toObject));
       }
-      Common.setValueByPath(parentObject, new String[] {"setup", "tools"}, result);
+      Common.setValueByPathInternal(parentObject, new String[] {"setup", "tools"}, result);
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"sessionResumption"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "sessionResumption"},
           sessionResumptionConfigToMldev(
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Common.getValueByPath(fromObject, new String[] {"sessionResumption"})),
               toObject));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"inputAudioTranscription"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "inputAudioTranscription"},
           Common.getValueByPath(fromObject, new String[] {"inputAudioTranscription"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"outputAudioTranscription"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "outputAudioTranscription"},
           Common.getValueByPath(fromObject, new String[] {"outputAudioTranscription"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"realtimeInputConfig"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "realtimeInputConfig"},
           Common.getValueByPath(fromObject, new String[] {"realtimeInputConfig"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"contextWindowCompression"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "contextWindowCompression"},
           Common.getValueByPath(fromObject, new String[] {"contextWindowCompression"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"proactivity"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "proactivity"},
           Common.getValueByPath(fromObject, new String[] {"proactivity"}));
@@ -431,7 +432,7 @@ final class TokensConverters {
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"avatarConfig"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "avatarConfig"},
           Common.getValueByPath(fromObject, new String[] {"avatarConfig"}));
@@ -444,20 +445,20 @@ final class TokensConverters {
       ArrayNode result = objectMapper.createArrayNode();
 
       for (JsonNode item : keyArray) {
-        result.add(safetySettingToMldev(JsonSerializable.toJsonNode(item), toObject));
+        result.add(safetySettingToMldev(JsonSerializable.toJsonNodeInternal(item), toObject));
       }
-      Common.setValueByPath(parentObject, new String[] {"setup", "safetySettings"}, result);
+      Common.setValueByPathInternal(parentObject, new String[] {"setup", "safetySettings"}, result);
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"translationConfig"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "generationConfig", "translationConfig"},
           Common.getValueByPath(fromObject, new String[] {"translationConfig"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"labels"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"setup", "labels"},
           Common.getValueByPath(fromObject, new String[] {"labels"}));
@@ -471,7 +472,7 @@ final class TokensConverters {
       ApiClient apiClient, JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"model"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"setup", "model"},
           Transformers.tModel(
@@ -479,11 +480,11 @@ final class TokensConverters {
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"config"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"config"},
           liveConnectConfigToMldev(
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Common.getValueByPath(fromObject, new String[] {"config"})),
               toObject));
     }
@@ -495,150 +496,150 @@ final class TokensConverters {
   ObjectNode partToMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"mediaResolution"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"mediaResolution"},
           Common.getValueByPath(fromObject, new String[] {"mediaResolution"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"codeExecutionResult"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"codeExecutionResult"},
           Common.getValueByPath(fromObject, new String[] {"codeExecutionResult"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"executableCode"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"executableCode"},
           Common.getValueByPath(fromObject, new String[] {"executableCode"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"fileData"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"fileData"},
           Common.getValueByPath(fromObject, new String[] {"fileData"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"functionCall"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"functionCall"},
           functionCallToMldev(
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Common.getValueByPath(fromObject, new String[] {"functionCall"})),
               toObject));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"functionResponse"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"functionResponse"},
           Common.getValueByPath(fromObject, new String[] {"functionResponse"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"inlineData"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"inlineData"},
           Common.getValueByPath(fromObject, new String[] {"inlineData"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"text"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"text"},
           Common.getValueByPath(fromObject, new String[] {"text"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"thought"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"thought"},
           Common.getValueByPath(fromObject, new String[] {"thought"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"thoughtSignature"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"thoughtSignature"},
           Common.getValueByPath(fromObject, new String[] {"thoughtSignature"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"videoMetadata"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"videoMetadata"},
           Common.getValueByPath(fromObject, new String[] {"videoMetadata"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"toolCall"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"toolCall"},
           Common.getValueByPath(fromObject, new String[] {"toolCall"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"toolResponse"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"toolResponse"},
           Common.getValueByPath(fromObject, new String[] {"toolResponse"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"partMetadata"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"partMetadata"},
           Common.getValueByPath(fromObject, new String[] {"partMetadata"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"audioTranscription"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"audioTranscription"},
           Common.getValueByPath(fromObject, new String[] {"audioTranscription"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"mediaProcessing"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"mediaProcessing"},
           Common.getValueByPath(fromObject, new String[] {"mediaProcessing"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"speechMetadata"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"speechMetadata"},
           Common.getValueByPath(fromObject, new String[] {"speechMetadata"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"documentMetadata"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"documentMetadata"},
           Common.getValueByPath(fromObject, new String[] {"documentMetadata"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"spreadsheetMetadata"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"spreadsheetMetadata"},
           Common.getValueByPath(fromObject, new String[] {"spreadsheetMetadata"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"audioMetadata"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"audioMetadata"},
           Common.getValueByPath(fromObject, new String[] {"audioMetadata"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"imageMetadata"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"imageMetadata"},
           Common.getValueByPath(fromObject, new String[] {"imageMetadata"}));
@@ -651,7 +652,7 @@ final class TokensConverters {
   ObjectNode safetySettingToMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"category"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"category"},
           Common.getValueByPath(fromObject, new String[] {"category"}));
@@ -664,7 +665,7 @@ final class TokensConverters {
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"threshold"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"threshold"},
           Common.getValueByPath(fromObject, new String[] {"threshold"}));
@@ -677,7 +678,7 @@ final class TokensConverters {
   ObjectNode sessionResumptionConfigToMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"handle"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"handle"},
           Common.getValueByPath(fromObject, new String[] {"handle"}));
@@ -702,41 +703,41 @@ final class TokensConverters {
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"computerUse"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"computerUse"},
           Common.getValueByPath(fromObject, new String[] {"computerUse"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"fileSearch"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"fileSearch"},
           Common.getValueByPath(fromObject, new String[] {"fileSearch"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"googleSearch"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"googleSearch"},
           googleSearchToMldev(
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Common.getValueByPath(fromObject, new String[] {"googleSearch"})),
               toObject));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"googleMaps"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"googleMaps"},
           googleMapsToMldev(
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Common.getValueByPath(fromObject, new String[] {"googleMaps"})),
               toObject));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"codeExecution"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"codeExecution"},
           Common.getValueByPath(fromObject, new String[] {"codeExecution"}));
@@ -749,14 +750,14 @@ final class TokensConverters {
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"functionDeclarations"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"functionDeclarations"},
           Common.getValueByPath(fromObject, new String[] {"functionDeclarations"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"googleSearchRetrieval"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"googleSearchRetrieval"},
           Common.getValueByPath(fromObject, new String[] {"googleSearchRetrieval"}));
@@ -769,14 +770,14 @@ final class TokensConverters {
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"urlContext"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"urlContext"},
           Common.getValueByPath(fromObject, new String[] {"urlContext"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"mcpServers"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"mcpServers"},
           Common.getValueByPath(fromObject, new String[] {"mcpServers"}));
