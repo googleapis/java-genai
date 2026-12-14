@@ -22,6 +22,7 @@ import com.google.auth.oauth2.GoogleCredentials;
 import com.google.common.collect.ImmutableMap;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 // android:strip_begin
+import com.google.api.core.BetaApi;
 import com.google.genai.gaos.Agents;
 import com.google.genai.gaos.AsyncAgents;
 import com.google.genai.gaos.AsyncCredentials;
@@ -87,11 +88,41 @@ public final class Client implements AutoCloseable {
     public final AsyncFileSearchStores fileSearchStores;
     // android:strip_begin
     public final AsyncInteractions interactions;
+
+    /**
+     * Provides access to the async Agents service.
+     *
+     * <p>Experimental: Agents usage is experimental and may change in future versions.
+     */
+    @BetaApi("Agents usage is experimental and may change in future versions.")
     public final AsyncAgents agents;
+
     public final AsyncWebhooks webhooks;
+
+    /**
+     * Provides access to the async Environments service.
+     *
+     * <p>Experimental: Environments usage is experimental and may change in future versions.
+     */
+    @BetaApi("Environments usage is experimental and may change in future versions.")
     public final AsyncEnvironments environments;
+
+    /**
+     * Provides access to the async Triggers service.
+     *
+     * <p>Experimental: Triggers usage is experimental and may change in future versions.
+     */
+    @BetaApi("Triggers usage is experimental and may change in future versions.")
     public final AsyncTriggers triggers;
+
+    /**
+     * Provides access to the async Credentials service.
+     *
+     * <p>Experimental: Credentials usage is experimental and may change in future versions.
+     */
+    @BetaApi("Credentials usage is experimental and may change in future versions.")
     public final AsyncCredentials credentials;
+
     public final AsyncVoices voices;
     public final AsyncDecisions decisions;
     // android:strip_end
@@ -136,11 +167,41 @@ public final class Client implements AutoCloseable {
   // android:strip_begin
   private final GenAI gaosClient;
   public final Interactions interactions;
+
+  /**
+   * Provides access to the Agents service.
+   *
+   * <p>Experimental: Agents usage is experimental and may change in future versions.
+   */
+  @BetaApi("Agents usage is experimental and may change in future versions.")
   public final Agents agents;
+
   public final Webhooks webhooks;
+
+  /**
+   * Provides access to the Environments service.
+   *
+   * <p>Experimental: Environments usage is experimental and may change in future versions.
+   */
+  @BetaApi("Environments usage is experimental and may change in future versions.")
   public final Environments environments;
+
+  /**
+   * Provides access to the Triggers service.
+   *
+   * <p>Experimental: Triggers usage is experimental and may change in future versions.
+   */
+  @BetaApi("Triggers usage is experimental and may change in future versions.")
   public final Triggers triggers;
+
+  /**
+   * Provides access to the Credentials service.
+   *
+   * <p>Experimental: Credentials usage is experimental and may change in future versions.
+   */
+  @BetaApi("Credentials usage is experimental and may change in future versions.")
   public final Credentials credentials;
+
   public final Voices voices;
   public final Decisions decisions;
   // android:strip_end
