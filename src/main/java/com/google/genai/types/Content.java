@@ -50,6 +50,9 @@ public abstract class Content extends JsonSerializable {
   @JsonProperty("role")
   public abstract Optional<String> role();
 
+  @JsonProperty("testAdditiveField")
+  public abstract Optional<String> testAdditiveField();
+
   /** Instantiates a builder for Content. */
   @ExcludeFromGeneratedCoverageReport
   public static Builder builder() {
@@ -120,6 +123,9 @@ public abstract class Content extends JsonSerializable {
      */
     @JsonProperty("role")
     public abstract Builder role(String role);
+
+    @JsonProperty("testAdditiveField")
+    public abstract Builder testAdditiveField(String testAdditiveField);
 
     @ExcludeFromGeneratedCoverageReport
     abstract Builder role(Optional<String> role);
