@@ -2539,6 +2539,7 @@ public final class Batches {
     try (ApiResponse response =
         this.apiClient.request(
             "post", builtRequest.path(), builtRequest.body(), builtRequest.httpOptions())) {
+      response.getBody();
       return;
     }
   }
