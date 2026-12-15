@@ -38,6 +38,7 @@ public class ProcessingEnum {
 
     public static final ProcessingEnum STATIC = new ProcessingEnum("static");
     public static final ProcessingEnum AGENTIC = new ProcessingEnum("agentic");
+    public static final ProcessingEnum AUTO = new ProcessingEnum("auto");
 
     // This map will grow whenever a Color gets created with a new
     // unrecognized value (a potential memory leak if the user is not
@@ -113,6 +114,7 @@ public class ProcessingEnum {
         Map<String, ProcessingEnum> map = new LinkedHashMap<>();
         map.put("static", STATIC);
         map.put("agentic", AGENTIC);
+        map.put("auto", AUTO);
         return map;
     }
 
@@ -120,6 +122,7 @@ public class ProcessingEnum {
         Map<String, ProcessingEnumEnum> map = new HashMap<>();
         map.put("static", ProcessingEnumEnum.STATIC);
         map.put("agentic", ProcessingEnumEnum.AGENTIC);
+        map.put("auto", ProcessingEnumEnum.AUTO);
         return map;
     }
     
@@ -127,7 +130,8 @@ public class ProcessingEnum {
     public enum ProcessingEnumEnum {
 
         STATIC("static"),
-        AGENTIC("agentic"),;
+        AGENTIC("agentic"),
+        AUTO("auto"),;
 
         private final String value;
 
