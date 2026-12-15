@@ -1864,30 +1864,6 @@
     "queryAllDeclaredConstructors": true
   },
   {
-    "name": "com.google.genai.gaos.models.interactions.InteractionCacheControl",
-    "allDeclaredConstructors": true,
-    "allDeclaredMethods": true,
-    "allDeclaredFields": true,
-    "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
-  },
-  {
-    "name": "com.google.genai.gaos.models.interactions.InteractionCacheControl$_Deserializer",
-    "allDeclaredConstructors": true,
-    "allDeclaredMethods": true,
-    "allDeclaredFields": true,
-    "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
-  },
-  {
-    "name": "com.google.genai.gaos.models.interactions.InteractionCacheControlEnum",
-    "allDeclaredConstructors": true,
-    "allDeclaredMethods": true,
-    "allDeclaredFields": true,
-    "queryAllDeclaredMethods": true,
-    "queryAllDeclaredConstructors": true
-  },
-  {
     "name": "com.google.genai.gaos.models.interactions.InteractionCompletedEvent",
     "allDeclaredConstructors": true,
     "allDeclaredMethods": true,
