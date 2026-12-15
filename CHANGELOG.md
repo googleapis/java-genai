@@ -1,5 +1,27 @@
 # Changelog
 
+## [2.10.0](https://github.com/googleapis/java-genai/compare/v2.9.0...v2.10.0) (2026-12-15)
+
+
+### Features
+
+* add MediaProcessing.AUTO enum value for video processing ([b8494cc](https://github.com/googleapis/java-genai/commit/b8494ccd48e85642ca968f81edde3bb70f27c236))
+* **interactions:** update sdk model enum ([5fe06b3](https://github.com/googleapis/java-genai/commit/5fe06b3ce137ec0fe0bf57f26160433e272e2c1a))
+* sync Speakeasy OpenAPI generator to v2.973.0 and regenerate SDKs ([ffb252e](https://github.com/googleapis/java-genai/commit/ffb252e11b4a88dfc49d9bbe8350b20ee951a301))
+
+
+### Bug Fixes
+
+* **interactions:** omit input-only cache_control from Interaction response models ([fe8c40b](https://github.com/googleapis/java-genai/commit/fe8c40b5114bda6030e96e6b8d4e133cf9319c91))
+* **java:** mark agents, environments, triggers, and credentials client fields as @BetaApi ([66c6c21](https://github.com/googleapis/java-genai/commit/66c6c211ccf3cca1eb4b5666dd02a2a487d810cc))
+
+
+### Documentation
+
+* refresh discovery docstrings and Gemini platform support notes ([f06f371](https://github.com/googleapis/java-genai/commit/f06f3711abbc755371efb10e2e0801dd675b8e28))
+* update Decisions API noul range and score confidence descriptions ([f3f3481](https://github.com/googleapis/java-genai/commit/f3f34812e99d678f9dfa3e54931fb7e760c195ba))
+* use platform-neutral description for CreateDecisionRequest.model ([ea7d3df](https://github.com/googleapis/java-genai/commit/ea7d3df23d37f384241091f145ce6d845e2c3229))
+
 ## [2.9.0](https://github.com/googleapis/java-genai/compare/v2.8.0...v2.9.0) (2026-12-10)
 
 
