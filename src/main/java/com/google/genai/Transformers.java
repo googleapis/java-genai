@@ -253,12 +253,11 @@ public final class Transformers {
   }
 
   /**
-   * Transforms a SpeechConfig object for the live API, validating it.
+   * Transforms a SpeechConfig object for the live API.
    *
    * @param origin the object to transform, can be a SpeechConfig or a JsonNode
    * @return the transformed SpeechConfig
-   * @throws IllegalArgumentException if the object is not a supported type or if
-   *     multiSpeakerVoiceConfig is present.
+   * @throws IllegalArgumentException if the object is not a supported type.
    */
   public static @Nullable SpeechConfig tLiveSpeechConfig(Object origin) {
     SpeechConfig speechConfig;
@@ -270,11 +269,6 @@ public final class Transformers {
       speechConfig = JsonSerializable.fromJsonNode((JsonNode) origin, SpeechConfig.class);
     } else {
       throw new IllegalArgumentException("Unsupported speechConfig type:" + origin.getClass());
-    }
-
-    if (speechConfig.multiSpeakerVoiceConfig().isPresent()) {
-      throw new IllegalArgumentException(
-          "multiSpeakerVoiceConfig is not supported in the live API.");
     }
 
     return speechConfig;

@@ -153,7 +153,7 @@ public class LiveConvertersTest {
   }
 
   @Test
-  public void testMultiSpeakerVoiceConfig_throws() {
+  public void testMultiSpeakerVoiceConfig_success() {
     List<SpeakerVoiceConfig> speakerVoiceConfigs = new ArrayList<>();
     speakerVoiceConfigs.add(
         SpeakerVoiceConfig.builder()
@@ -179,14 +179,60 @@ public class LiveConvertersTest {
             .build();
 
     final LiveConverters mldevLiveConverters = new LiveConverters(GEMINI_API_CLIENT);
+    ObjectNode mldevRoot = JsonSerializable.objectMapper.createObjectNode();
+    mldevLiveConverters.liveConnectConfigToMldev(JsonSerializable.toJsonNode(message), mldevRoot);
+    assertEquals(
+        "Alice",
+        mldevRoot
+            .get("setup")
+            .get("generationConfig")
+            .get("speechConfig")
+            .get("multiSpeakerVoiceConfig")
+            .get("speakerVoiceConfigs")
+            .get(0)
+            .get("speaker")
+            .asText());
+    assertEquals(
+        "puck",
+        mldevRoot
+            .get("setup")
+            .get("generationConfig")
+            .get("speechConfig")
+            .get("multiSpeakerVoiceConfig")
+            .get("speakerVoiceConfigs")
+            .get(1)
+            .get("voiceConfig")
+            .get("prebuiltVoiceConfig")
+            .get("voiceName")
+            .asText());
 
-    assertThrows(
-        IllegalArgumentException.class, // Expected exception type
-        () ->
-            mldevLiveConverters.liveConnectConfigToMldev(
-                JsonSerializable.toJsonNode(message),
-                JsonSerializable.objectMapper
-                    .createObjectNode()) // Code that should throw the exception
-        );
+    final LiveConverters vertexLiveConverters = new LiveConverters(VERTEX_AI_CLIENT);
+    ObjectNode vertexRoot = JsonSerializable.objectMapper.createObjectNode();
+    vertexLiveConverters.liveConnectConfigToVertex(
+        JsonSerializable.toJsonNode(message), vertexRoot);
+    assertEquals(
+        "Alice",
+        vertexRoot
+            .get("setup")
+            .get("generationConfig")
+            .get("speechConfig")
+            .get("multiSpeakerVoiceConfig")
+            .get("speakerVoiceConfigs")
+            .get(0)
+            .get("speaker")
+            .asText());
+    assertEquals(
+        "puck",
+        vertexRoot
+            .get("setup")
+            .get("generationConfig")
+            .get("speechConfig")
+            .get("multiSpeakerVoiceConfig")
+            .get("speakerVoiceConfigs")
+            .get(1)
+            .get("voiceConfig")
+            .get("prebuiltVoiceConfig")
+            .get("voiceName")
+            .asText());
   }
 }
