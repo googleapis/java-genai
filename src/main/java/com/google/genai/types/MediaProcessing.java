@@ -45,7 +45,13 @@ public class MediaProcessing {
      * Model-driven dynamic navigation. The model dynamically navigates the media. This is
      * recommended for most use cases.
      */
-    AGENTIC
+    AGENTIC,
+
+    /**
+     * The server picks STATIC or AGENTIC for each video based on its duration. Short videos are
+     * processed statically and long videos agentically.
+     */
+    AUTO
   }
 
   private Known mediaProcessingEnum;
