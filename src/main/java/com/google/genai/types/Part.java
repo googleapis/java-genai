@@ -118,7 +118,7 @@ public abstract class Part extends JsonSerializable {
    * Custom metadata associated with the Part. Agents using genai.Part as content representation may
    * need to keep track of the additional information. For example it can be name of a file/source
    * from which the Part originates or a way to multiplex multiple Part streams. This field is not
-   * supported in Vertex AI.
+   * supported in Gemini platform.
    */
   @JsonProperty("partMetadata")
   public abstract Optional<Map<String, Object>> partMetadata();
@@ -136,29 +136,29 @@ public abstract class Part extends JsonSerializable {
   public abstract Optional<MediaProcessing> mediaProcessing();
 
   /**
-   * Extra metadata associated with the part for speech synthesis, such as speaker and style. Only
-   * valid when `Part.data` is set to `text`.
+   * Optional. Turn-level metadata for speech generation, such as speaker and style. May be set
+   * alongside `text` to attach speaker and style information to a text part.
    */
   @JsonProperty("speechMetadata")
   public abstract Optional<SpeechMetadata> speechMetadata();
 
   /**
-   * Document metadata. The metadata should only be specified while the document data is presented
-   * in inline_data or file_data.
+   * Optional. Document metadata. The metadata should only be specified while the document data is
+   * presented in inline_data or file_data.
    */
   @JsonProperty("documentMetadata")
   public abstract Optional<DocumentMetadata> documentMetadata();
 
   /**
-   * Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is
-   * presented in inline_data or file_data.
+   * Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet
+   * data is presented in inline_data or file_data.
    */
   @JsonProperty("spreadsheetMetadata")
   public abstract Optional<SpreadsheetMetadata> spreadsheetMetadata();
 
   /**
-   * Audio metadata. The metadata should only be specified while the audio data is presented in
-   * inline_data or file_data.
+   * Optional. Audio metadata. The metadata should only be specified while the audio data is
+   * presented in inline_data or file_data.
    */
   @JsonProperty("audioMetadata")
   public abstract Optional<AudioMetadata> audioMetadata();
@@ -548,7 +548,7 @@ public abstract class Part extends JsonSerializable {
      * <p>partMetadata: Custom metadata associated with the Part. Agents using genai.Part as content
      * representation may need to keep track of the additional information. For example it can be
      * name of a file/source from which the Part originates or a way to multiplex multiple Part
-     * streams. This field is not supported in Vertex AI.
+     * streams. This field is not supported in Gemini platform.
      */
     @JsonProperty("partMetadata")
     public abstract Builder partMetadata(Map<String, Object> partMetadata);
@@ -638,8 +638,8 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for speechMetadata.
      *
-     * <p>speechMetadata: Extra metadata associated with the part for speech synthesis, such as
-     * speaker and style. Only valid when `Part.data` is set to `text`.
+     * <p>speechMetadata: Optional. Turn-level metadata for speech generation, such as speaker and
+     * style. May be set alongside `text` to attach speaker and style information to a text part.
      */
     @JsonProperty("speechMetadata")
     public abstract Builder speechMetadata(SpeechMetadata speechMetadata);
@@ -647,8 +647,8 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for speechMetadata builder.
      *
-     * <p>speechMetadata: Extra metadata associated with the part for speech synthesis, such as
-     * speaker and style. Only valid when `Part.data` is set to `text`.
+     * <p>speechMetadata: Optional. Turn-level metadata for speech generation, such as speaker and
+     * style. May be set alongside `text` to attach speaker and style information to a text part.
      */
     @CanIgnoreReturnValue
     public Builder speechMetadata(SpeechMetadata.Builder speechMetadataBuilder) {
@@ -668,8 +668,8 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for documentMetadata.
      *
-     * <p>documentMetadata: Document metadata. The metadata should only be specified while the
-     * document data is presented in inline_data or file_data.
+     * <p>documentMetadata: Optional. Document metadata. The metadata should only be specified while
+     * the document data is presented in inline_data or file_data.
      */
     @JsonProperty("documentMetadata")
     public abstract Builder documentMetadata(DocumentMetadata documentMetadata);
@@ -677,8 +677,8 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for documentMetadata builder.
      *
-     * <p>documentMetadata: Document metadata. The metadata should only be specified while the
-     * document data is presented in inline_data or file_data.
+     * <p>documentMetadata: Optional. Document metadata. The metadata should only be specified while
+     * the document data is presented in inline_data or file_data.
      */
     @CanIgnoreReturnValue
     public Builder documentMetadata(DocumentMetadata.Builder documentMetadataBuilder) {
@@ -698,8 +698,8 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for spreadsheetMetadata.
      *
-     * <p>spreadsheetMetadata: Spreadsheet metadata. The metadata should only be specified while the
-     * spreadsheet data is presented in inline_data or file_data.
+     * <p>spreadsheetMetadata: Optional. Spreadsheet metadata. The metadata should only be specified
+     * while the spreadsheet data is presented in inline_data or file_data.
      */
     @JsonProperty("spreadsheetMetadata")
     public abstract Builder spreadsheetMetadata(SpreadsheetMetadata spreadsheetMetadata);
@@ -707,8 +707,8 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for spreadsheetMetadata builder.
      *
-     * <p>spreadsheetMetadata: Spreadsheet metadata. The metadata should only be specified while the
-     * spreadsheet data is presented in inline_data or file_data.
+     * <p>spreadsheetMetadata: Optional. Spreadsheet metadata. The metadata should only be specified
+     * while the spreadsheet data is presented in inline_data or file_data.
      */
     @CanIgnoreReturnValue
     public Builder spreadsheetMetadata(SpreadsheetMetadata.Builder spreadsheetMetadataBuilder) {
@@ -728,8 +728,8 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for audioMetadata.
      *
-     * <p>audioMetadata: Audio metadata. The metadata should only be specified while the audio data
-     * is presented in inline_data or file_data.
+     * <p>audioMetadata: Optional. Audio metadata. The metadata should only be specified while the
+     * audio data is presented in inline_data or file_data.
      */
     @JsonProperty("audioMetadata")
     public abstract Builder audioMetadata(AudioMetadata audioMetadata);
@@ -737,8 +737,8 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for audioMetadata builder.
      *
-     * <p>audioMetadata: Audio metadata. The metadata should only be specified while the audio data
-     * is presented in inline_data or file_data.
+     * <p>audioMetadata: Optional. Audio metadata. The metadata should only be specified while the
+     * audio data is presented in inline_data or file_data.
      */
     @CanIgnoreReturnValue
     public Builder audioMetadata(AudioMetadata.Builder audioMetadataBuilder) {

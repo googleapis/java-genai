@@ -58,29 +58,29 @@ public abstract class FunctionResponsePart extends JsonSerializable {
   public abstract Optional<PartMediaResolution> mediaResolution();
 
   /**
-   * Video metadata. The metadata should only be specified while the video data is presented in
-   * inline_data or file_data.
+   * Optional. Video metadata. The metadata should only be specified while the video data is
+   * presented in inline_data or file_data.
    */
   @JsonProperty("videoMetadata")
   public abstract Optional<VideoMetadata> videoMetadata();
 
   /**
-   * Document metadata. The metadata should only be specified while the document data is presented
-   * in inline_data or file_data.
+   * Optional. Document metadata. The metadata should only be specified while the document data is
+   * presented in inline_data or file_data.
    */
   @JsonProperty("documentMetadata")
   public abstract Optional<DocumentMetadata> documentMetadata();
 
   /**
-   * Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is
-   * presented in inline_data or file_data.
+   * Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet
+   * data is presented in inline_data or file_data.
    */
   @JsonProperty("spreadsheetMetadata")
   public abstract Optional<SpreadsheetMetadata> spreadsheetMetadata();
 
   /**
-   * Audio metadata. The metadata should only be specified while the audio data is presented in
-   * inline_data or file_data.
+   * Optional. Audio metadata. The metadata should only be specified while the audio data is
+   * presented in inline_data or file_data.
    */
   @JsonProperty("audioMetadata")
   public abstract Optional<AudioMetadata> audioMetadata();
@@ -234,8 +234,8 @@ public abstract class FunctionResponsePart extends JsonSerializable {
     /**
      * Setter for videoMetadata.
      *
-     * <p>videoMetadata: Video metadata. The metadata should only be specified while the video data
-     * is presented in inline_data or file_data.
+     * <p>videoMetadata: Optional. Video metadata. The metadata should only be specified while the
+     * video data is presented in inline_data or file_data.
      */
     @JsonProperty("videoMetadata")
     public abstract Builder videoMetadata(VideoMetadata videoMetadata);
@@ -243,8 +243,8 @@ public abstract class FunctionResponsePart extends JsonSerializable {
     /**
      * Setter for videoMetadata builder.
      *
-     * <p>videoMetadata: Video metadata. The metadata should only be specified while the video data
-     * is presented in inline_data or file_data.
+     * <p>videoMetadata: Optional. Video metadata. The metadata should only be specified while the
+     * video data is presented in inline_data or file_data.
      */
     @CanIgnoreReturnValue
     public Builder videoMetadata(VideoMetadata.Builder videoMetadataBuilder) {
@@ -264,8 +264,8 @@ public abstract class FunctionResponsePart extends JsonSerializable {
     /**
      * Setter for documentMetadata.
      *
-     * <p>documentMetadata: Document metadata. The metadata should only be specified while the
-     * document data is presented in inline_data or file_data.
+     * <p>documentMetadata: Optional. Document metadata. The metadata should only be specified while
+     * the document data is presented in inline_data or file_data.
      */
     @JsonProperty("documentMetadata")
     public abstract Builder documentMetadata(DocumentMetadata documentMetadata);
@@ -273,8 +273,8 @@ public abstract class FunctionResponsePart extends JsonSerializable {
     /**
      * Setter for documentMetadata builder.
      *
-     * <p>documentMetadata: Document metadata. The metadata should only be specified while the
-     * document data is presented in inline_data or file_data.
+     * <p>documentMetadata: Optional. Document metadata. The metadata should only be specified while
+     * the document data is presented in inline_data or file_data.
      */
     @CanIgnoreReturnValue
     public Builder documentMetadata(DocumentMetadata.Builder documentMetadataBuilder) {
@@ -294,8 +294,8 @@ public abstract class FunctionResponsePart extends JsonSerializable {
     /**
      * Setter for spreadsheetMetadata.
      *
-     * <p>spreadsheetMetadata: Spreadsheet metadata. The metadata should only be specified while the
-     * spreadsheet data is presented in inline_data or file_data.
+     * <p>spreadsheetMetadata: Optional. Spreadsheet metadata. The metadata should only be specified
+     * while the spreadsheet data is presented in inline_data or file_data.
      */
     @JsonProperty("spreadsheetMetadata")
     public abstract Builder spreadsheetMetadata(SpreadsheetMetadata spreadsheetMetadata);
@@ -303,8 +303,8 @@ public abstract class FunctionResponsePart extends JsonSerializable {
     /**
      * Setter for spreadsheetMetadata builder.
      *
-     * <p>spreadsheetMetadata: Spreadsheet metadata. The metadata should only be specified while the
-     * spreadsheet data is presented in inline_data or file_data.
+     * <p>spreadsheetMetadata: Optional. Spreadsheet metadata. The metadata should only be specified
+     * while the spreadsheet data is presented in inline_data or file_data.
      */
     @CanIgnoreReturnValue
     public Builder spreadsheetMetadata(SpreadsheetMetadata.Builder spreadsheetMetadataBuilder) {
@@ -324,8 +324,8 @@ public abstract class FunctionResponsePart extends JsonSerializable {
     /**
      * Setter for audioMetadata.
      *
-     * <p>audioMetadata: Audio metadata. The metadata should only be specified while the audio data
-     * is presented in inline_data or file_data.
+     * <p>audioMetadata: Optional. Audio metadata. The metadata should only be specified while the
+     * audio data is presented in inline_data or file_data.
      */
     @JsonProperty("audioMetadata")
     public abstract Builder audioMetadata(AudioMetadata audioMetadata);
@@ -333,8 +333,8 @@ public abstract class FunctionResponsePart extends JsonSerializable {
     /**
      * Setter for audioMetadata builder.
      *
-     * <p>audioMetadata: Audio metadata. The metadata should only be specified while the audio data
-     * is presented in inline_data or file_data.
+     * <p>audioMetadata: Optional. Audio metadata. The metadata should only be specified while the
+     * audio data is presented in inline_data or file_data.
      */
     @CanIgnoreReturnValue
     public Builder audioMetadata(AudioMetadata.Builder audioMetadataBuilder) {

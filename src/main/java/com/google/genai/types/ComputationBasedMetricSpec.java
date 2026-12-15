@@ -35,10 +35,7 @@ public abstract class ComputationBasedMetricSpec extends JsonSerializable {
   @JsonProperty("type")
   public abstract Optional<ComputationBasedMetricType> type();
 
-  /**
-   * A map of parameters for the metric. ROUGE example: {"rouge_type": "rougeL", "split_summaries":
-   * True, "use_stemmer": True}. BLEU example: {"use_effective_order": True}.
-   */
+  /** Optional. A map of parameters for the metric, e.g. {"rouge_type": "rougeL"}. */
   @JsonProperty("parameters")
   public abstract Optional<Map<String, Object>> parameters();
 
@@ -101,8 +98,7 @@ public abstract class ComputationBasedMetricSpec extends JsonSerializable {
     /**
      * Setter for parameters.
      *
-     * <p>parameters: A map of parameters for the metric. ROUGE example: {"rouge_type": "rougeL",
-     * "split_summaries": True, "use_stemmer": True}. BLEU example: {"use_effective_order": True}.
+     * <p>parameters: Optional. A map of parameters for the metric, e.g. {"rouge_type": "rougeL"}.
      */
     @JsonProperty("parameters")
     public abstract Builder parameters(Map<String, Object> parameters);

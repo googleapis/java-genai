@@ -23,7 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import com.google.common.base.Ascii;
 import java.util.Objects;
 
-/** Output only. Current state of the `Document`. This enum is not supported in Vertex AI. */
+/** Output only. Current state of the `Document`. This enum is not supported in Gemini platform. */
 public class DocumentState {
 
   /** Enum representing the known values for DocumentState. */

@@ -40,12 +40,12 @@ public abstract class ListFilesResponse extends JsonSerializable {
 
   /**
    * A token that can be sent as a `page_token` into a subsequent `ListFiles` call. This field is
-   * not supported in Vertex AI.
+   * not supported in Gemini platform.
    */
   @JsonProperty("nextPageToken")
   public abstract Optional<String> nextPageToken();
 
-  /** The list of `File`s. This field is not supported in Vertex AI. */
+  /** The list of `File`s. This field is not supported in Gemini platform. */
   @JsonProperty("files")
   public abstract Optional<List<File>> files();
 
@@ -110,7 +110,7 @@ public abstract class ListFilesResponse extends JsonSerializable {
      * Setter for nextPageToken.
      *
      * <p>nextPageToken: A token that can be sent as a `page_token` into a subsequent `ListFiles`
-     * call. This field is not supported in Vertex AI.
+     * call. This field is not supported in Gemini platform.
      */
     @JsonProperty("nextPageToken")
     public abstract Builder nextPageToken(String nextPageToken);
@@ -128,7 +128,7 @@ public abstract class ListFilesResponse extends JsonSerializable {
     /**
      * Setter for files.
      *
-     * <p>files: The list of `File`s. This field is not supported in Vertex AI.
+     * <p>files: The list of `File`s. This field is not supported in Gemini platform.
      */
     @JsonProperty("files")
     public abstract Builder files(List<File> files);
@@ -136,7 +136,7 @@ public abstract class ListFilesResponse extends JsonSerializable {
     /**
      * Setter for files.
      *
-     * <p>files: The list of `File`s. This field is not supported in Vertex AI.
+     * <p>files: The list of `File`s. This field is not supported in Gemini platform.
      */
     @CanIgnoreReturnValue
     public Builder files(File... files) {
@@ -146,7 +146,7 @@ public abstract class ListFilesResponse extends JsonSerializable {
     /**
      * Setter for files builder.
      *
-     * <p>files: The list of `File`s. This field is not supported in Vertex AI.
+     * <p>files: The list of `File`s. This field is not supported in Gemini platform.
      */
     @CanIgnoreReturnValue
     public Builder files(File.Builder... filesBuilders) {

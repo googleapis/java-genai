@@ -31,11 +31,11 @@ import java.util.Optional;
 @AutoValue
 @JsonDeserialize(builder = LLMBasedMetricSpec.Builder.class)
 public abstract class LLMBasedMetricSpec extends JsonSerializable {
-  /** Template for the prompt sent to the judge model. */
+  /** Required. Template for the prompt sent to the judge model. */
   @JsonProperty("metricPromptTemplate")
   public abstract Optional<String> metricPromptTemplate();
 
-  /** System instruction for the judge model. */
+  /** Optional. System instructions for the judge model. */
   @JsonProperty("systemInstruction")
   public abstract Optional<String> systemInstruction();
 
@@ -87,7 +87,7 @@ public abstract class LLMBasedMetricSpec extends JsonSerializable {
     /**
      * Setter for metricPromptTemplate.
      *
-     * <p>metricPromptTemplate: Template for the prompt sent to the judge model.
+     * <p>metricPromptTemplate: Required. Template for the prompt sent to the judge model.
      */
     @JsonProperty("metricPromptTemplate")
     public abstract Builder metricPromptTemplate(String metricPromptTemplate);
@@ -105,7 +105,7 @@ public abstract class LLMBasedMetricSpec extends JsonSerializable {
     /**
      * Setter for systemInstruction.
      *
-     * <p>systemInstruction: System instruction for the judge model.
+     * <p>systemInstruction: Optional. System instructions for the judge model.
      */
     @JsonProperty("systemInstruction")
     public abstract Builder systemInstruction(String systemInstruction);

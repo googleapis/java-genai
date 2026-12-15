@@ -212,7 +212,7 @@ public abstract class GenerationConfig extends JsonSerializable {
 
   /**
    * Optional. Enables enhanced civic answers. It may not be available for all models. This field is
-   * not supported in Vertex AI.
+   * not supported in Gemini platform.
    */
   @JsonProperty("enableEnhancedCivicAnswers")
   public abstract Optional<Boolean> enableEnhancedCivicAnswers();
@@ -863,7 +863,7 @@ public abstract class GenerationConfig extends JsonSerializable {
      * Setter for enableEnhancedCivicAnswers.
      *
      * <p>enableEnhancedCivicAnswers: Optional. Enables enhanced civic answers. It may not be
-     * available for all models. This field is not supported in Vertex AI.
+     * available for all models. This field is not supported in Gemini platform.
      */
     @JsonProperty("enableEnhancedCivicAnswers")
     public abstract Builder enableEnhancedCivicAnswers(boolean enableEnhancedCivicAnswers);

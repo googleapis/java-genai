@@ -51,7 +51,10 @@ public abstract class GenerateContentResponse extends JsonSerializable {
   @JsonProperty("candidates")
   public abstract Optional<List<Candidate>> candidates();
 
-  /** Timestamp when the request is made to the server. */
+  /**
+   * Output only. Timestamp when the request is made to the server. This field is not supported in
+   * Gemini API.
+   */
   @JsonProperty("createTime")
   public abstract Optional<Instant> createTime();
 
@@ -81,7 +84,8 @@ public abstract class GenerateContentResponse extends JsonSerializable {
   public abstract Optional<GenerateContentResponseUsageMetadata> usageMetadata();
 
   /**
-   * Output only. The current model status of this model. This field is not supported in Vertex AI.
+   * Output only. The current model status of this model. This field is not supported in Gemini
+   * platform.
    */
   @JsonProperty("modelStatus")
   public abstract Optional<ModelStatus> modelStatus();
@@ -176,7 +180,8 @@ public abstract class GenerateContentResponse extends JsonSerializable {
     /**
      * Setter for createTime.
      *
-     * <p>createTime: Timestamp when the request is made to the server.
+     * <p>createTime: Output only. Timestamp when the request is made to the server. This field is
+     * not supported in Gemini API.
      */
     @JsonProperty("createTime")
     public abstract Builder createTime(Instant createTime);
@@ -338,7 +343,7 @@ public abstract class GenerateContentResponse extends JsonSerializable {
      * Setter for modelStatus.
      *
      * <p>modelStatus: Output only. The current model status of this model. This field is not
-     * supported in Vertex AI.
+     * supported in Gemini platform.
      */
     @JsonProperty("modelStatus")
     public abstract Builder modelStatus(ModelStatus modelStatus);
@@ -347,7 +352,7 @@ public abstract class GenerateContentResponse extends JsonSerializable {
      * Setter for modelStatus builder.
      *
      * <p>modelStatus: Output only. The current model status of this model. This field is not
-     * supported in Vertex AI.
+     * supported in Gemini platform.
      */
     @CanIgnoreReturnValue
     public Builder modelStatus(ModelStatus.Builder modelStatusBuilder) {

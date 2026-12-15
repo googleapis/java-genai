@@ -26,7 +26,7 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.genai.JsonSerializable;
 import java.util.Optional;
 
-/** A single example for tuning. This data type is not supported in Vertex AI. */
+/** A single example for tuning. This data type is not supported in Gemini platform. */
 @AutoValue
 @JsonDeserialize(builder = TuningExample.Builder.class)
 public abstract class TuningExample extends JsonSerializable {

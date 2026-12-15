@@ -96,7 +96,7 @@ public abstract class UsageMetadata extends JsonSerializable {
   @JsonProperty("trafficType")
   public abstract Optional<TrafficType> trafficType();
 
-  /** Output only. Service tier of the request. This field is not supported in Vertex AI. */
+  /** Output only. Service tier of the request. This field is not supported in Gemini platform. */
   @JsonProperty("serviceTier")
   public abstract Optional<ServiceTier> serviceTier();
 
@@ -456,7 +456,7 @@ public abstract class UsageMetadata extends JsonSerializable {
      * Setter for serviceTier.
      *
      * <p>serviceTier: Output only. Service tier of the request. This field is not supported in
-     * Vertex AI.
+     * Gemini platform.
      */
     @JsonProperty("serviceTier")
     public abstract Builder serviceTier(ServiceTier serviceTier);
@@ -475,7 +475,7 @@ public abstract class UsageMetadata extends JsonSerializable {
      * Setter for serviceTier given a known enum.
      *
      * <p>serviceTier: Output only. Service tier of the request. This field is not supported in
-     * Vertex AI.
+     * Gemini platform.
      */
     @CanIgnoreReturnValue
     public Builder serviceTier(ServiceTier.Known knownType) {
@@ -486,7 +486,7 @@ public abstract class UsageMetadata extends JsonSerializable {
      * Setter for serviceTier given a string.
      *
      * <p>serviceTier: Output only. Service tier of the request. This field is not supported in
-     * Vertex AI.
+     * Gemini platform.
      */
     @CanIgnoreReturnValue
     public Builder serviceTier(String serviceTier) {

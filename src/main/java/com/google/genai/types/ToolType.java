@@ -44,7 +44,8 @@ public class ToolType {
     GOOGLE_MAPS,
 
     /**
-     * File search tool, maps to Tool.file_search. This enum value is not supported in Vertex AI.
+     * File search tool, maps to Tool.file_search. This enum value is not supported in Gemini
+     * platform.
      */
     FILE_SEARCH,
 

@@ -47,7 +47,7 @@ public abstract class FunctionResponse extends JsonSerializable {
    * return empty `response` with `will_continue=False` to signal that the function call is
    * finished. This may still trigger the model generation. To avoid triggering the generation and
    * finish the function call, additionally set `scheduling` to `SILENT`. This field is not
-   * supported in Vertex AI.
+   * supported in Gemini platform.
    */
   @JsonProperty("willContinue")
   public abstract Optional<Boolean> willContinue();
@@ -115,7 +115,7 @@ public abstract class FunctionResponse extends JsonSerializable {
      * considered. It is allowed to return empty `response` with `will_continue=False` to signal
      * that the function call is finished. This may still trigger the model generation. To avoid
      * triggering the generation and finish the function call, additionally set `scheduling` to
-     * `SILENT`. This field is not supported in Vertex AI.
+     * `SILENT`. This field is not supported in Gemini platform.
      */
     @JsonProperty("willContinue")
     public abstract Builder willContinue(boolean willContinue);

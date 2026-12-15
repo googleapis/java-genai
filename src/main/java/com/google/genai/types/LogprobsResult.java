@@ -55,7 +55,7 @@ public abstract class LogprobsResult extends JsonSerializable {
   @JsonProperty("topCandidates")
   public abstract Optional<List<LogprobsResultTopCandidates>> topCandidates();
 
-  /** Sum of log probabilities for all tokens. This field is not supported in Vertex AI. */
+  /** Sum of log probabilities for all tokens. This field is not supported in Gemini platform. */
   @JsonProperty("logProbabilitySum")
   public abstract Optional<Float> logProbabilitySum();
 
@@ -172,7 +172,7 @@ public abstract class LogprobsResult extends JsonSerializable {
      * Setter for logProbabilitySum.
      *
      * <p>logProbabilitySum: Sum of log probabilities for all tokens. This field is not supported in
-     * Vertex AI.
+     * Gemini platform.
      */
     @JsonProperty("logProbabilitySum")
     public abstract Builder logProbabilitySum(Float logProbabilitySum);

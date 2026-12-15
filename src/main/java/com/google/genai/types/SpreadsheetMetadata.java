@@ -32,11 +32,9 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Metadata describes the input spreadsheet content.
- *
- * <p>Set this in `Part.spreadsheet_metadata` or `FunctionResponsePart.spreadsheet_metadata` when
- * `inline_data` or `file_data` contains a spreadsheet to configure static spreadsheet
- * preprocessing.
+ * Metadata describes the input spreadsheet content. Set this in `Part.spreadsheet_metadata` or
+ * `FunctionResponsePart.spreadsheet_metadata` when `inline_data` or `file_data` contains a
+ * spreadsheet to configure static spreadsheet preprocessing.
  */
 @AutoValue
 @JsonDeserialize(builder = SpreadsheetMetadata.Builder.class)
@@ -56,8 +54,8 @@ public abstract class SpreadsheetMetadata extends JsonSerializable {
   public abstract Optional<Integer> sheetIndex();
 
   /**
-   * Content layers to return. If empty, defaults to [DATA, FORMULAS] when SpreadsheetMetadata is
-   * set.
+   * Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS] when
+   * SpreadsheetMetadata is set.
    */
   @JsonProperty("contentLayers")
   public abstract Optional<List<SpreadsheetMetadataContentLayer>> contentLayers();
@@ -121,8 +119,8 @@ public abstract class SpreadsheetMetadata extends JsonSerializable {
     /**
      * Setter for contentLayers.
      *
-     * <p>contentLayers: Content layers to return. If empty, defaults to [DATA, FORMULAS] when
-     * SpreadsheetMetadata is set.
+     * <p>contentLayers: Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS]
+     * when SpreadsheetMetadata is set.
      */
     @JsonProperty("contentLayers")
     public abstract Builder contentLayers(List<SpreadsheetMetadataContentLayer> contentLayers);
@@ -130,8 +128,8 @@ public abstract class SpreadsheetMetadata extends JsonSerializable {
     /**
      * Setter for contentLayers.
      *
-     * <p>contentLayers: Content layers to return. If empty, defaults to [DATA, FORMULAS] when
-     * SpreadsheetMetadata is set.
+     * <p>contentLayers: Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS]
+     * when SpreadsheetMetadata is set.
      */
     @CanIgnoreReturnValue
     public Builder contentLayers(SpreadsheetMetadataContentLayer... contentLayers) {
@@ -151,8 +149,8 @@ public abstract class SpreadsheetMetadata extends JsonSerializable {
     /**
      * Setter for contentLayers given a varargs of strings.
      *
-     * <p>contentLayers: Content layers to return. If empty, defaults to [DATA, FORMULAS] when
-     * SpreadsheetMetadata is set.
+     * <p>contentLayers: Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS]
+     * when SpreadsheetMetadata is set.
      */
     @CanIgnoreReturnValue
     public Builder contentLayers(String... contentLayers) {
@@ -162,8 +160,8 @@ public abstract class SpreadsheetMetadata extends JsonSerializable {
     /**
      * Setter for contentLayers given a varargs of known enums.
      *
-     * <p>contentLayers: Content layers to return. If empty, defaults to [DATA, FORMULAS] when
-     * SpreadsheetMetadata is set.
+     * <p>contentLayers: Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS]
+     * when SpreadsheetMetadata is set.
      */
     @CanIgnoreReturnValue
     public Builder contentLayers(SpreadsheetMetadataContentLayer.Known... knownTypes) {
@@ -173,8 +171,8 @@ public abstract class SpreadsheetMetadata extends JsonSerializable {
     /**
      * Setter for contentLayers given a list of known enums.
      *
-     * <p>contentLayers: Content layers to return. If empty, defaults to [DATA, FORMULAS] when
-     * SpreadsheetMetadata is set.
+     * <p>contentLayers: Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS]
+     * when SpreadsheetMetadata is set.
      */
     @CanIgnoreReturnValue
     public Builder contentLayersFromKnown(List<SpreadsheetMetadataContentLayer.Known> knownTypes) {
@@ -186,8 +184,8 @@ public abstract class SpreadsheetMetadata extends JsonSerializable {
     /**
      * Setter for contentLayers given a list of strings.
      *
-     * <p>contentLayers: Content layers to return. If empty, defaults to [DATA, FORMULAS] when
-     * SpreadsheetMetadata is set.
+     * <p>contentLayers: Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS]
+     * when SpreadsheetMetadata is set.
      */
     @CanIgnoreReturnValue
     public Builder contentLayersFromString(List<String> contentLayers) {

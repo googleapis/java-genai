@@ -28,7 +28,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-/** A list of string values. This data type is not supported in Vertex AI. */
+/** A list of string values. This data type is not supported in Gemini platform. */
 @AutoValue
 @JsonDeserialize(builder = GroundingChunkStringList.Builder.class)
 public abstract class GroundingChunkStringList extends JsonSerializable {

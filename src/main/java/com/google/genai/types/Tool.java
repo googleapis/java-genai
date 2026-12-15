@@ -65,7 +65,7 @@ public abstract class Tool extends JsonSerializable {
 
   /**
    * Optional. FileSearch tool type. Tool to retrieve knowledge from Semantic Retrieval corpora.
-   * This field is not supported in Vertex AI.
+   * This field is not supported in Gemini platform.
    */
   @JsonProperty("fileSearch")
   public abstract Optional<FileSearch> fileSearch();
@@ -120,7 +120,7 @@ public abstract class Tool extends JsonSerializable {
   @JsonProperty("urlContext")
   public abstract Optional<UrlContext> urlContext();
 
-  /** Optional. MCP Servers to connect to. This field is not supported in Vertex AI. */
+  /** Optional. MCP Servers to connect to. This field is not supported in Gemini platform. */
   @JsonProperty("mcpServers")
   public abstract Optional<List<McpServer>> mcpServers();
 
@@ -253,7 +253,7 @@ public abstract class Tool extends JsonSerializable {
      * Setter for fileSearch.
      *
      * <p>fileSearch: Optional. FileSearch tool type. Tool to retrieve knowledge from Semantic
-     * Retrieval corpora. This field is not supported in Vertex AI.
+     * Retrieval corpora. This field is not supported in Gemini platform.
      */
     @JsonProperty("fileSearch")
     public abstract Builder fileSearch(FileSearch fileSearch);
@@ -262,7 +262,7 @@ public abstract class Tool extends JsonSerializable {
      * Setter for fileSearch builder.
      *
      * <p>fileSearch: Optional. FileSearch tool type. Tool to retrieve knowledge from Semantic
-     * Retrieval corpora. This field is not supported in Vertex AI.
+     * Retrieval corpora. This field is not supported in Gemini platform.
      */
     @CanIgnoreReturnValue
     public Builder fileSearch(FileSearch.Builder fileSearchBuilder) {
@@ -550,7 +550,8 @@ public abstract class Tool extends JsonSerializable {
     /**
      * Setter for mcpServers.
      *
-     * <p>mcpServers: Optional. MCP Servers to connect to. This field is not supported in Vertex AI.
+     * <p>mcpServers: Optional. MCP Servers to connect to. This field is not supported in Gemini
+     * platform.
      */
     @JsonProperty("mcpServers")
     public abstract Builder mcpServers(List<McpServer> mcpServers);
@@ -558,7 +559,8 @@ public abstract class Tool extends JsonSerializable {
     /**
      * Setter for mcpServers.
      *
-     * <p>mcpServers: Optional. MCP Servers to connect to. This field is not supported in Vertex AI.
+     * <p>mcpServers: Optional. MCP Servers to connect to. This field is not supported in Gemini
+     * platform.
      */
     @CanIgnoreReturnValue
     public Builder mcpServers(McpServer... mcpServers) {
@@ -568,7 +570,8 @@ public abstract class Tool extends JsonSerializable {
     /**
      * Setter for mcpServers builder.
      *
-     * <p>mcpServers: Optional. MCP Servers to connect to. This field is not supported in Vertex AI.
+     * <p>mcpServers: Optional. MCP Servers to connect to. This field is not supported in Gemini
+     * platform.
      */
     @CanIgnoreReturnValue
     public Builder mcpServers(McpServer.Builder... mcpServersBuilders) {

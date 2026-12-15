@@ -26,7 +26,10 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.genai.JsonSerializable;
 import java.util.Optional;
 
-/** Describes the machine learning model version checkpoint. */
+/**
+ * Describes the machine learning model version checkpoint. This data type is not supported in
+ * Gemini API.
+ */
 @AutoValue
 @JsonDeserialize(builder = Checkpoint.Builder.class)
 public abstract class Checkpoint extends JsonSerializable {

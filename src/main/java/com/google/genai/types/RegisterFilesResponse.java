@@ -38,7 +38,7 @@ public abstract class RegisterFilesResponse extends JsonSerializable {
   @JsonProperty("sdkHttpResponse")
   public abstract Optional<HttpResponse> sdkHttpResponse();
 
-  /** The registered files. */
+  /** The registered files to be used when calling GenerateContent. */
   @JsonProperty("files")
   public abstract Optional<List<File>> files();
 
@@ -91,7 +91,7 @@ public abstract class RegisterFilesResponse extends JsonSerializable {
     /**
      * Setter for files.
      *
-     * <p>files: The registered files.
+     * <p>files: The registered files to be used when calling GenerateContent.
      */
     @JsonProperty("files")
     public abstract Builder files(List<File> files);
@@ -99,7 +99,7 @@ public abstract class RegisterFilesResponse extends JsonSerializable {
     /**
      * Setter for files.
      *
-     * <p>files: The registered files.
+     * <p>files: The registered files to be used when calling GenerateContent.
      */
     @CanIgnoreReturnValue
     public Builder files(File... files) {
@@ -109,7 +109,7 @@ public abstract class RegisterFilesResponse extends JsonSerializable {
     /**
      * Setter for files builder.
      *
-     * <p>files: The registered files.
+     * <p>files: The registered files to be used when calling GenerateContent.
      */
     @CanIgnoreReturnValue
     public Builder files(File.Builder... filesBuilders) {

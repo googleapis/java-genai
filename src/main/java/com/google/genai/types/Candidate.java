@@ -42,17 +42,22 @@ public abstract class Candidate extends JsonSerializable {
   @JsonProperty("citationMetadata")
   public abstract Optional<CitationMetadata> citationMetadata();
 
-  /** Describes the reason the model stopped generating tokens. */
+  /**
+   * Output only. Describes the reason the model stopped generating tokens in more detail. This
+   * field is returned only when `finish_reason` is set.
+   */
   @JsonProperty("finishMessage")
   public abstract Optional<String> finishMessage();
 
-  /** Number of tokens for this candidate. */
+  /**
+   * Output only. Token count for this candidate. This field is not supported in Gemini platform.
+   */
   @JsonProperty("tokenCount")
   public abstract Optional<Integer> tokenCount();
 
   /**
-   * The reason why the model stopped generating tokens. If empty, the model has not stopped
-   * generating the tokens.
+   * Output only. The reason why the model stopped generating tokens. If empty, the model has not
+   * stopped generating.
    */
   @JsonProperty("finishReason")
   public abstract Optional<FinishReason> finishReason();
@@ -186,7 +191,8 @@ public abstract class Candidate extends JsonSerializable {
     /**
      * Setter for finishMessage.
      *
-     * <p>finishMessage: Describes the reason the model stopped generating tokens.
+     * <p>finishMessage: Output only. Describes the reason the model stopped generating tokens in
+     * more detail. This field is returned only when `finish_reason` is set.
      */
     @JsonProperty("finishMessage")
     public abstract Builder finishMessage(String finishMessage);
@@ -204,7 +210,8 @@ public abstract class Candidate extends JsonSerializable {
     /**
      * Setter for tokenCount.
      *
-     * <p>tokenCount: Number of tokens for this candidate.
+     * <p>tokenCount: Output only. Token count for this candidate. This field is not supported in
+     * Gemini platform.
      */
     @JsonProperty("tokenCount")
     public abstract Builder tokenCount(Integer tokenCount);
@@ -222,8 +229,8 @@ public abstract class Candidate extends JsonSerializable {
     /**
      * Setter for finishReason.
      *
-     * <p>finishReason: The reason why the model stopped generating tokens. If empty, the model has
-     * not stopped generating the tokens.
+     * <p>finishReason: Output only. The reason why the model stopped generating tokens. If empty,
+     * the model has not stopped generating.
      */
     @JsonProperty("finishReason")
     public abstract Builder finishReason(FinishReason finishReason);
@@ -241,8 +248,8 @@ public abstract class Candidate extends JsonSerializable {
     /**
      * Setter for finishReason given a known enum.
      *
-     * <p>finishReason: The reason why the model stopped generating tokens. If empty, the model has
-     * not stopped generating the tokens.
+     * <p>finishReason: Output only. The reason why the model stopped generating tokens. If empty,
+     * the model has not stopped generating.
      */
     @CanIgnoreReturnValue
     public Builder finishReason(FinishReason.Known knownType) {
@@ -252,8 +259,8 @@ public abstract class Candidate extends JsonSerializable {
     /**
      * Setter for finishReason given a string.
      *
-     * <p>finishReason: The reason why the model stopped generating tokens. If empty, the model has
-     * not stopped generating the tokens.
+     * <p>finishReason: Output only. The reason why the model stopped generating tokens. If empty,
+     * the model has not stopped generating.
      */
     @CanIgnoreReturnValue
     public Builder finishReason(String finishReason) {

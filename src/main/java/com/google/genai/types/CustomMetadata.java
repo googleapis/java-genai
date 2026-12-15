@@ -27,7 +27,8 @@ import com.google.genai.JsonSerializable;
 import java.util.Optional;
 
 /**
- * User provided metadata stored as key-value pairs. This data type is not supported in Vertex AI.
+ * User provided metadata stored as key-value pairs. This data type is not supported in Gemini
+ * platform.
  */
 @AutoValue
 @JsonDeserialize(builder = CustomMetadata.Builder.class)

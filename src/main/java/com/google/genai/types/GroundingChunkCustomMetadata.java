@@ -26,7 +26,10 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.genai.JsonSerializable;
 import java.util.Optional;
 
-/** User provided metadata about the GroundingFact. This data type is not supported in Vertex AI. */
+/**
+ * User provided metadata about the GroundingFact. This data type is not supported in Gemini
+ * platform.
+ */
 @AutoValue
 @JsonDeserialize(builder = GroundingChunkCustomMetadata.Builder.class)
 public abstract class GroundingChunkCustomMetadata extends JsonSerializable {

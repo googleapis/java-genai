@@ -26,7 +26,10 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.genai.JsonSerializable;
 import java.util.Optional;
 
-/** TunedModelCheckpoint for the Tuned Model of a Tuning Job. */
+/**
+ * TunedModelCheckpoint for the Tuned Model of a Tuning Job. This data type is not supported in
+ * Gemini API.
+ */
 @AutoValue
 @JsonDeserialize(builder = TunedModelCheckpoint.Builder.class)
 public abstract class TunedModelCheckpoint extends JsonSerializable {

@@ -23,7 +23,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import com.google.common.base.Ascii;
 import java.util.Objects;
 
-/** The stage of the underlying model. This enum is not supported in Vertex AI. */
+/** The stage of the underlying model. This enum is not supported in Gemini platform. */
 public class ModelStage {
 
   /** Enum representing the known values for ModelStage. */

@@ -54,7 +54,7 @@ public abstract class VideoMetadata extends JsonSerializable {
   @JsonProperty("startOffset")
   public abstract Optional<Duration> startOffset();
 
-  /** Content layers to return. If empty, defaults to [FRAMES, AUDIO]. */
+  /** Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO]. */
   @JsonProperty("contentLayers")
   public abstract Optional<List<VideoMetadataContentLayer>> contentLayers();
 
@@ -134,7 +134,7 @@ public abstract class VideoMetadata extends JsonSerializable {
     /**
      * Setter for contentLayers.
      *
-     * <p>contentLayers: Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+     * <p>contentLayers: Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
      */
     @JsonProperty("contentLayers")
     public abstract Builder contentLayers(List<VideoMetadataContentLayer> contentLayers);
@@ -142,7 +142,7 @@ public abstract class VideoMetadata extends JsonSerializable {
     /**
      * Setter for contentLayers.
      *
-     * <p>contentLayers: Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+     * <p>contentLayers: Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
      */
     @CanIgnoreReturnValue
     public Builder contentLayers(VideoMetadataContentLayer... contentLayers) {
@@ -162,7 +162,7 @@ public abstract class VideoMetadata extends JsonSerializable {
     /**
      * Setter for contentLayers given a varargs of strings.
      *
-     * <p>contentLayers: Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+     * <p>contentLayers: Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
      */
     @CanIgnoreReturnValue
     public Builder contentLayers(String... contentLayers) {
@@ -172,7 +172,7 @@ public abstract class VideoMetadata extends JsonSerializable {
     /**
      * Setter for contentLayers given a varargs of known enums.
      *
-     * <p>contentLayers: Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+     * <p>contentLayers: Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
      */
     @CanIgnoreReturnValue
     public Builder contentLayers(VideoMetadataContentLayer.Known... knownTypes) {
@@ -182,7 +182,7 @@ public abstract class VideoMetadata extends JsonSerializable {
     /**
      * Setter for contentLayers given a list of known enums.
      *
-     * <p>contentLayers: Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+     * <p>contentLayers: Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
      */
     @CanIgnoreReturnValue
     public Builder contentLayersFromKnown(List<VideoMetadataContentLayer.Known> knownTypes) {
@@ -194,7 +194,7 @@ public abstract class VideoMetadata extends JsonSerializable {
     /**
      * Setter for contentLayers given a list of strings.
      *
-     * <p>contentLayers: Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+     * <p>contentLayers: Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
      */
     @CanIgnoreReturnValue
     public Builder contentLayersFromString(List<String> contentLayers) {

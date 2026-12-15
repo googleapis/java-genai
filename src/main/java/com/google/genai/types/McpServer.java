@@ -28,7 +28,7 @@ import java.util.Optional;
 
 /**
  * A MCPServer is a server that can be called by the model to perform actions. It is a server that
- * implements the MCP protocol. This data type is not supported in Vertex AI.
+ * implements the MCP protocol. This data type is not supported in Gemini platform.
  */
 @AutoValue
 @JsonDeserialize(builder = McpServer.Builder.class)

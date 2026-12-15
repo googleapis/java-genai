@@ -26,7 +26,7 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.genai.JsonSerializable;
 import java.util.Optional;
 
-/** Config for telling the service how to chunk the file. */
+/** Parameters for telling the service how to chunk the file. */
 @AutoValue
 @JsonDeserialize(builder = ChunkingConfig.Builder.class)
 public abstract class ChunkingConfig extends JsonSerializable {

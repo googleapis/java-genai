@@ -30,7 +30,7 @@ import java.util.Optional;
 
 /**
  * A transport that can stream HTTP requests and responses. This data type is not supported in
- * Vertex AI.
+ * Gemini platform.
  */
 @AutoValue
 @JsonDeserialize(builder = StreamableHttpTransport.Builder.class)

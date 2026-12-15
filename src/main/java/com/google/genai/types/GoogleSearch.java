@@ -52,7 +52,7 @@ public abstract class GoogleSearch extends JsonSerializable {
 
   /**
    * Optional. Filter search results to a specific time range. If customers set a start time, they
-   * must set an end time (and vice versa). This field is not supported in Vertex AI.
+   * must set an end time (and vice versa). This field is not supported in Gemini platform.
    */
   @JsonProperty("timeRangeFilter")
   public abstract Optional<Interval> timeRangeFilter();
@@ -183,7 +183,7 @@ public abstract class GoogleSearch extends JsonSerializable {
      *
      * <p>timeRangeFilter: Optional. Filter search results to a specific time range. If customers
      * set a start time, they must set an end time (and vice versa). This field is not supported in
-     * Vertex AI.
+     * Gemini platform.
      */
     @JsonProperty("timeRangeFilter")
     public abstract Builder timeRangeFilter(Interval timeRangeFilter);
@@ -193,7 +193,7 @@ public abstract class GoogleSearch extends JsonSerializable {
      *
      * <p>timeRangeFilter: Optional. Filter search results to a specific time range. If customers
      * set a start time, they must set an end time (and vice versa). This field is not supported in
-     * Vertex AI.
+     * Gemini platform.
      */
     @CanIgnoreReturnValue
     public Builder timeRangeFilter(Interval.Builder timeRangeFilterBuilder) {

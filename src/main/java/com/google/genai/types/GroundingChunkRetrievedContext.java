@@ -67,29 +67,29 @@ public abstract class GroundingChunkRetrievedContext extends JsonSerializable {
 
   /**
    * Optional. User-provided metadata about the retrieved context. This field is not supported in
-   * Vertex AI.
+   * Gemini platform.
    */
   @JsonProperty("customMetadata")
   public abstract Optional<List<GroundingChunkCustomMetadata>> customMetadata();
 
   /**
    * Optional. Name of the `FileSearchStore` containing the document. Example:
-   * `fileSearchStores/123`. This field is not supported in Vertex AI.
+   * `fileSearchStores/123`. This field is not supported in Gemini platform.
    */
   @JsonProperty("fileSearchStore")
   public abstract Optional<String> fileSearchStore();
 
   /**
    * Optional. Page number of the retrieved context, if applicable. This field is not supported in
-   * Vertex AI.
+   * Gemini platform.
    */
   @JsonProperty("pageNumber")
   public abstract Optional<Integer> pageNumber();
 
   /**
    * Optional. The media blob resource name for multimodal file search results. Format:
-   * fileSearchStores/{file_search_store_id}/media/{blob_id}. This field is not supported in Vertex
-   * AI.
+   * fileSearchStores/{file_search_store_id}/media/{blob_id}. This field is not supported in Gemini
+   * platform.
    */
   @JsonProperty("mediaId")
   public abstract Optional<String> mediaId();
@@ -225,7 +225,7 @@ public abstract class GroundingChunkRetrievedContext extends JsonSerializable {
      * Setter for customMetadata.
      *
      * <p>customMetadata: Optional. User-provided metadata about the retrieved context. This field
-     * is not supported in Vertex AI.
+     * is not supported in Gemini platform.
      */
     @JsonProperty("customMetadata")
     public abstract Builder customMetadata(List<GroundingChunkCustomMetadata> customMetadata);
@@ -234,7 +234,7 @@ public abstract class GroundingChunkRetrievedContext extends JsonSerializable {
      * Setter for customMetadata.
      *
      * <p>customMetadata: Optional. User-provided metadata about the retrieved context. This field
-     * is not supported in Vertex AI.
+     * is not supported in Gemini platform.
      */
     @CanIgnoreReturnValue
     public Builder customMetadata(GroundingChunkCustomMetadata... customMetadata) {
@@ -245,7 +245,7 @@ public abstract class GroundingChunkRetrievedContext extends JsonSerializable {
      * Setter for customMetadata builder.
      *
      * <p>customMetadata: Optional. User-provided metadata about the retrieved context. This field
-     * is not supported in Vertex AI.
+     * is not supported in Gemini platform.
      */
     @CanIgnoreReturnValue
     public Builder customMetadata(GroundingChunkCustomMetadata.Builder... customMetadataBuilders) {
@@ -269,7 +269,7 @@ public abstract class GroundingChunkRetrievedContext extends JsonSerializable {
      * Setter for fileSearchStore.
      *
      * <p>fileSearchStore: Optional. Name of the `FileSearchStore` containing the document. Example:
-     * `fileSearchStores/123`. This field is not supported in Vertex AI.
+     * `fileSearchStores/123`. This field is not supported in Gemini platform.
      */
     @JsonProperty("fileSearchStore")
     public abstract Builder fileSearchStore(String fileSearchStore);
@@ -288,7 +288,7 @@ public abstract class GroundingChunkRetrievedContext extends JsonSerializable {
      * Setter for pageNumber.
      *
      * <p>pageNumber: Optional. Page number of the retrieved context, if applicable. This field is
-     * not supported in Vertex AI.
+     * not supported in Gemini platform.
      */
     @JsonProperty("pageNumber")
     public abstract Builder pageNumber(Integer pageNumber);
@@ -308,7 +308,7 @@ public abstract class GroundingChunkRetrievedContext extends JsonSerializable {
      *
      * <p>mediaId: Optional. The media blob resource name for multimodal file search results.
      * Format: fileSearchStores/{file_search_store_id}/media/{blob_id}. This field is not supported
-     * in Vertex AI.
+     * in Gemini platform.
      */
     @JsonProperty("mediaId")
     public abstract Builder mediaId(String mediaId);

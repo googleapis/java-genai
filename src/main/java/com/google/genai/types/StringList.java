@@ -30,7 +30,7 @@ import java.util.Optional;
 
 /**
  * User provided string values assigned to a single metadata key. This data type is not supported in
- * Vertex AI.
+ * Gemini platform.
  */
 @AutoValue
 @JsonDeserialize(builder = StringList.Builder.class)

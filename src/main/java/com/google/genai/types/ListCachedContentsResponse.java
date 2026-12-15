@@ -30,7 +30,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-/** */
+/** Response for caches.list method. */
 @AutoValue
 @JsonDeserialize(builder = ListCachedContentsResponse.Builder.class)
 public abstract class ListCachedContentsResponse extends JsonSerializable {
@@ -38,7 +38,10 @@ public abstract class ListCachedContentsResponse extends JsonSerializable {
   @JsonProperty("sdkHttpResponse")
   public abstract Optional<HttpResponse> sdkHttpResponse();
 
-  /** */
+  /**
+   * A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted,
+   * there are no subsequent pages.
+   */
   @JsonProperty("nextPageToken")
   public abstract Optional<String> nextPageToken();
 
@@ -95,7 +98,8 @@ public abstract class ListCachedContentsResponse extends JsonSerializable {
     /**
      * Setter for nextPageToken.
      *
-     * <p>nextPageToken:
+     * <p>nextPageToken: A token, which can be sent as `page_token` to retrieve the next page. If
+     * this field is omitted, there are no subsequent pages.
      */
     @JsonProperty("nextPageToken")
     public abstract Builder nextPageToken(String nextPageToken);

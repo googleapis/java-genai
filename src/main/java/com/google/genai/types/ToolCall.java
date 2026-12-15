@@ -51,7 +51,9 @@ public abstract class ToolCall extends JsonSerializable {
   @JsonProperty("args")
   public abstract Optional<Map<String, Object>> args();
 
-  /** Optional. The name of the tool that was called. This field is not supported in Vertex AI. */
+  /**
+   * Optional. The name of the tool that was called. This field is not supported in Gemini platform.
+   */
   @JsonProperty("toolName")
   public abstract Optional<String> toolName();
 
@@ -153,7 +155,7 @@ public abstract class ToolCall extends JsonSerializable {
      * Setter for toolName.
      *
      * <p>toolName: Optional. The name of the tool that was called. This field is not supported in
-     * Vertex AI.
+     * Gemini platform.
      */
     @JsonProperty("toolName")
     public abstract Builder toolName(String toolName);
