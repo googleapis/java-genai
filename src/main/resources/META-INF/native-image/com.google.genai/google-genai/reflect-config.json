@@ -24,7 +24,13 @@
     "name": "[Lcom.google.common.collect.ImmutableMapEntry;"
   },
   {
+    "name": "[Lcom.google.genai.gaos.models.interactions.Source;"
+  },
+  {
     "name": "[Lcom.google.genai.types.Candidate;"
+  },
+  {
+    "name": "[Lcom.google.genai.types.Content;"
   },
   {
     "name": "[Lcom.google.genai.types.FunctionDeclaration;"
@@ -724,6 +730,9 @@
     "name": "com.google.genai.Client",
     "fields": [
       {
+        "name": "agents"
+      },
+      {
         "name": "authTokens"
       },
       {
@@ -731,6 +740,12 @@
       },
       {
         "name": "caches"
+      },
+      {
+        "name": "credentials"
+      },
+      {
+        "name": "environments"
       },
       {
         "name": "fileSearchStores"
@@ -742,7 +757,27 @@
         "name": "models"
       },
       {
+        "name": "triggers"
+      },
+      {
         "name": "tunings"
+      }
+    ]
+  },
+  {
+    "name": "com.google.genai.Client$Async",
+    "fields": [
+      {
+        "name": "agents"
+      },
+      {
+        "name": "credentials"
+      },
+      {
+        "name": "environments"
+      },
+      {
+        "name": "triggers"
       }
     ]
   },
