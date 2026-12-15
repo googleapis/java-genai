@@ -44,11 +44,12 @@ public class ChoiceAnswer implements Answer {
     private String choice;
 
     /**
-     * Required. Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated
-     * probability of the winning outcome:
+     * Required. Output only. Closed-world confidence score in `[0, 1]`:
      * - `NoulAnswer`: `max(noul, 1 - noul)`
      * - `ChoiceAnswer`: `p_max` (the probability of `choice`)
-     * - `ScoreAnswer`: `p_max` (the highest probability in `probabilities`).
+     * - `ScoreAnswer`: depending on the model, either how tightly predictions
+     * cluster around `score`, or `p_max` (the highest probability in
+     * `probabilities`).
      */
     @JsonProperty("confidence")
     private double confidence;
@@ -90,11 +91,12 @@ public class ChoiceAnswer implements Answer {
     }
 
     /**
-     * Required. Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated
-     * probability of the winning outcome:
+     * Required. Output only. Closed-world confidence score in `[0, 1]`:
      * - `NoulAnswer`: `max(noul, 1 - noul)`
      * - `ChoiceAnswer`: `p_max` (the probability of `choice`)
-     * - `ScoreAnswer`: `p_max` (the highest probability in `probabilities`).
+     * - `ScoreAnswer`: depending on the model, either how tightly predictions
+     * cluster around `score`, or `p_max` (the highest probability in
+     * `probabilities`).
      */
     public Optional<Double> confidence() {
         return Optional.ofNullable(this.confidence);
@@ -127,11 +129,12 @@ public class ChoiceAnswer implements Answer {
 
 
     /**
-     * Required. Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated
-     * probability of the winning outcome:
+     * Required. Output only. Closed-world confidence score in `[0, 1]`:
      * - `NoulAnswer`: `max(noul, 1 - noul)`
      * - `ChoiceAnswer`: `p_max` (the probability of `choice`)
-     * - `ScoreAnswer`: `p_max` (the highest probability in `probabilities`).
+     * - `ScoreAnswer`: depending on the model, either how tightly predictions
+     * cluster around `score`, or `p_max` (the highest probability in
+     * `probabilities`).
      */
     public ChoiceAnswer withConfidence(double confidence) {
         this.confidence = confidence;
@@ -202,11 +205,12 @@ public class ChoiceAnswer implements Answer {
         }
 
         /**
-         * Required. Output only. Closed-world confidence score in `[0, 1]`, equal to the calibrated
-         * probability of the winning outcome:
+         * Required. Output only. Closed-world confidence score in `[0, 1]`:
          * - `NoulAnswer`: `max(noul, 1 - noul)`
          * - `ChoiceAnswer`: `p_max` (the probability of `choice`)
-         * - `ScoreAnswer`: `p_max` (the highest probability in `probabilities`).
+         * - `ScoreAnswer`: depending on the model, either how tightly predictions
+         * cluster around `score`, or `p_max` (the highest probability in
+         * `probabilities`).
          */
         public Builder confidence(double confidence) {
             this.confidence = confidence;
