@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.11.0](https://github.com/googleapis/java-genai/compare/v2.10.0...v2.11.0) (2026-12-16)
+
+
+### Features
+
+* expose "auto" video processing mode in Interactions API SDKs ([1478e08](https://github.com/googleapis/java-genai/commit/1478e081f588b8409491889bfce9d402546fb4fa))
+
+
+### Bug Fixes
+
+* allow multiSpeakerVoiceConfig in Live API speechConfig ([546cb6f](https://github.com/googleapis/java-genai/commit/546cb6f7a9d6fd482a8caabbb293b854f098c3c6))
+
+
+### Documentation
+
+* Lead the README with the Interactions API ([89d5cbb](https://github.com/googleapis/java-genai/commit/89d5cbbd00ae2ec1e5105f5c2194cbca9666949d))
+* update discovery doc ([ea37441](https://github.com/googleapis/java-genai/commit/ea37441dd1c3c9480288cc6af232c50967cc29e0))
+
 ## [2.10.0](https://github.com/googleapis/java-genai/compare/v2.9.0...v2.10.0) (2026-12-15)
 
 
