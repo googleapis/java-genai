@@ -24,10 +24,8 @@ import com.google.common.base.Ascii;
 import java.util.Objects;
 
 /**
- * Request-level prefix caching mode.
- *
- * <p>Omitting `cache_control` applies the project or platform default. This enum is not supported
- * in Gemini platform.
+ * Request-level prefix caching mode. Omitting `cache_control` applies the project or platform
+ * default. This enum is not supported in Gemini platform.
  */
 public class RequestCacheControlMode {
 

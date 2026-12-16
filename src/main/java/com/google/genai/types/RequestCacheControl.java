@@ -26,11 +26,7 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.genai.JsonSerializable;
 import java.util.Optional;
 
-/**
- * Request-level prefix caching controls.
- *
- * <p>This data type is not supported in Gemini platform.
- */
+/** Request-level prefix caching controls. This data type is not supported in Gemini platform. */
 @AutoValue
 @JsonDeserialize(builder = RequestCacheControl.Builder.class)
 public abstract class RequestCacheControl extends JsonSerializable {
