@@ -9,7 +9,7 @@ on:
       - main
 
 env:
-  SPEAKEASY_VERSION: v2.973.0
+  SPEAKEASY_VERSION: v2.973.1
 
 jobs:
   unit-test:
