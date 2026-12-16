@@ -22,6 +22,10 @@ Java idiomatic SDK for the
 >
 > To avoid unexpected updates, pin the SDK version to `< 2.0.0`.
 
+> [!TIP]
+> The Interactions API is the primary way to build with Gemini models and
+> agents, and the one we recommend. Start with [Interactions](#interactions-api) below.
+
 ## Add dependency
 
 If you're using Maven, add the following to your dependencies:
@@ -125,6 +129,155 @@ without passing any variables.
 import com.google.genai.Client;
 
 Client client = new Client();
+```
+
+### Interactions API
+
+The [Interactions API][interactions-api-doc] is the recommended way to call
+Gemini models and agents. Use it through `client.interactions`. It can keep
+conversation state on the server and handles tools and long-running tasks.
+
+The snippets in this section assume a `client` created as shown in
+[Create a client](#create-a-client), and use these imports:
+
+```java
+import com.google.genai.gaos.models.interactions.Content;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionSSEEvent;
+import com.google.genai.gaos.models.interactions.InteractionSSEStreamEvent;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.ModelOutputStep;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.interactions.StepDelta;
+import com.google.genai.gaos.models.interactions.StepDeltaData;
+import com.google.genai.gaos.models.interactions.TextContent;
+import com.google.genai.gaos.models.interactions.TextDelta;
+import com.google.genai.gaos.models.operations.CreateInteractionRequest;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import com.google.genai.gaos.models.operations.CreateInteractionResponse;
+import com.google.genai.gaos.utils.EventStream;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+```
+
+The samples below use the Gemini Developer API backend. You can find more
+samples (function calling, built-in tools, multimodal input and output, Deep
+Research) in the
+[examples directory](https://github.com/googleapis/java-genai/tree/main/examples/src/main/java/com/google/genai/examples)
+(files that start with `Interaction`).
+
+#### Create an interaction
+
+```java
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.GEMINI4_HYDROGEN)
+        .input(InteractionsInput.of("Why is the sky blue?"))
+        .build();
+
+Interaction interaction =
+    client
+        .interactions
+        .create(
+            CreateInteractionRequest.builder()
+                .body(CreateInteractionRequestBody.of(params))
+                .build())
+        .interaction()
+        .orElseThrow(IllegalStateException::new);
+
+// Print the text the model returned.
+for (Step step : interaction.steps().orElseThrow(IllegalStateException::new)) {
+  if (step instanceof ModelOutputStep) {
+    ((ModelOutputStep) step)
+        .content()
+        .ifPresent(
+            contents -> {
+              for (Content content : contents) {
+                if (content instanceof TextContent) {
+                  ((TextContent) content).text().ifPresent(System.out::println);
+                }
+              }
+            });
+  }
+}
+```
+
+#### Multi-turn conversation
+
+The server keeps the conversation state. Pass the previous interaction's ID to
+continue the conversation without resending the history.
+
+```java
+// First turn.
+CreateModelInteraction params1 =
+    CreateModelInteraction.builder()
+        .model(Model.GEMINI4_HYDROGEN)
+        .input(InteractionsInput.of("What are the three largest cities in Spain?"))
+        .build();
+Interaction interaction1 =
+    client
+        .interactions
+        .create(
+            CreateInteractionRequest.builder()
+                .body(CreateInteractionRequestBody.of(params1))
+                .build())
+        .interaction()
+        .orElseThrow(IllegalStateException::new);
+
+// Second turn. `previousInteractionId` links it to the first turn.
+CreateModelInteraction params2 =
+    CreateModelInteraction.builder()
+        .model(Model.GEMINI4_HYDROGEN)
+        .input(InteractionsInput.of("What is the most famous landmark in the second one?"))
+        .previousInteractionId(interaction1.id().orElseThrow(IllegalStateException::new))
+        .build();
+Interaction interaction2 =
+    client
+        .interactions
+        .create(
+            CreateInteractionRequest.builder()
+                .body(CreateInteractionRequestBody.of(params2))
+                .build())
+        .interaction()
+        .orElseThrow(IllegalStateException::new);
+
+// Read the text output from `interaction2.steps()` as in "Create an interaction".
+```
+
+#### Streaming
+
+Set `stream(true)` and read text deltas from the event stream as they arrive.
+
+```java
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.GEMINI4_HYDROGEN)
+        .input(InteractionsInput.of("Tell me a story"))
+        .stream(true)
+        .build();
+
+CreateInteractionResponse response =
+    client.interactions.create(
+        CreateInteractionRequest.builder()
+            .body(CreateInteractionRequestBody.of(params))
+            .build());
+try (EventStream<InteractionSSEStreamEvent> events = response.events()) {
+  for (InteractionSSEStreamEvent streamEvent : events) {
+    InteractionSSEEvent event = streamEvent.data().orElse(null);
+    if (event instanceof StepDelta) {
+      StepDeltaData data = ((StepDelta) event).delta().orElse(null);
+      if (data instanceof TextDelta) {
+        ((TextDelta) data).text().ifPresent(System.out::print);
+      }
+    }
+  }
+} catch (IOException e) {
+  // EventStream.close() throws IOException.
+  throw new UncheckedIOException(e);
+}
+System.out.println();
 ```
 
 ### API Selection
@@ -296,6 +449,7 @@ The Google Gen AI Java SDK allows you to access the service programmatically.
 The following code snippets are some basic usages of model inferencing.
 
 #### Generate Content
+`client.models.generateContent(...)` remains fully supported. For new code, we recommend [Interactions](#interactions-api).
 Use `generateContent` method for the most basic content generation.
 
 ##### with text input
@@ -1042,6 +1196,7 @@ The Google Gen AI Java SDK will accept contributions in the future.
 Apache 2.0 - See [LICENSE][license] for more information.
 
 [gemini-api-doc]: https://ai.google.dev/gemini-api/docs
+[interactions-api-doc]: https://ai.google.dev/gemini-api/docs/interactions
 [gemini-enterprise-agent-platform-doc]: https://docs.cloud.google.com/gemini-enterprise-agent-platform
 [maven-version-image]: https://img.shields.io/maven-central/v/com.google.genai/google-genai.svg
 [maven-version-link]: https://central.sonatype.com/artifact/com.google.genai/google-genai
