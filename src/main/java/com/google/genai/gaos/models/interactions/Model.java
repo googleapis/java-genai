@@ -74,6 +74,7 @@ public class Model {
     public static final Model GEMINI38_FLASH_TTS = new Model("gemini-3.8-flash-tts");
     public static final Model GEMINI38_FLASH_LITE_TTS = new Model("gemini-3.8-flash-lite-tts");
     public static final Model GEMINI35_TRANSCRIBE = new Model("gemini-3.5-transcribe");
+    public static final Model GEMINI_TRANSCRIBE1 = new Model("gemini-transcribe-1");
     public static final Model LYRIA3_CLIP_PREVIEW = new Model("lyria-3-clip-preview");
     public static final Model LYRIA3_PRO_PREVIEW = new Model("lyria-3-pro-preview");
     public static final Model GEMINI_ROBOTICS_ER16_PREVIEW = new Model("gemini-robotics-er-1.6-preview");
@@ -188,6 +189,7 @@ public class Model {
         map.put("gemini-3.8-flash-tts", GEMINI38_FLASH_TTS);
         map.put("gemini-3.8-flash-lite-tts", GEMINI38_FLASH_LITE_TTS);
         map.put("gemini-3.5-transcribe", GEMINI35_TRANSCRIBE);
+        map.put("gemini-transcribe-1", GEMINI_TRANSCRIBE1);
         map.put("lyria-3-clip-preview", LYRIA3_CLIP_PREVIEW);
         map.put("lyria-3-pro-preview", LYRIA3_PRO_PREVIEW);
         map.put("gemini-robotics-er-1.6-preview", GEMINI_ROBOTICS_ER16_PREVIEW);
@@ -234,6 +236,7 @@ public class Model {
         map.put("gemini-3.8-flash-tts", ModelEnum.GEMINI38_FLASH_TTS);
         map.put("gemini-3.8-flash-lite-tts", ModelEnum.GEMINI38_FLASH_LITE_TTS);
         map.put("gemini-3.5-transcribe", ModelEnum.GEMINI35_TRANSCRIBE);
+        map.put("gemini-transcribe-1", ModelEnum.GEMINI_TRANSCRIBE1);
         map.put("lyria-3-clip-preview", ModelEnum.LYRIA3_CLIP_PREVIEW);
         map.put("lyria-3-pro-preview", ModelEnum.LYRIA3_PRO_PREVIEW);
         map.put("gemini-robotics-er-1.6-preview", ModelEnum.GEMINI_ROBOTICS_ER16_PREVIEW);
@@ -281,6 +284,7 @@ public class Model {
         GEMINI38_FLASH_TTS("gemini-3.8-flash-tts"),
         GEMINI38_FLASH_LITE_TTS("gemini-3.8-flash-lite-tts"),
         GEMINI35_TRANSCRIBE("gemini-3.5-transcribe"),
+        GEMINI_TRANSCRIBE1("gemini-transcribe-1"),
         LYRIA3_CLIP_PREVIEW("lyria-3-clip-preview"),
         LYRIA3_PRO_PREVIEW("lyria-3-pro-preview"),
         GEMINI_ROBOTICS_ER16_PREVIEW("gemini-robotics-er-1.6-preview"),
