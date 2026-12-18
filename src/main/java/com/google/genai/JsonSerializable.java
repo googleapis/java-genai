@@ -30,6 +30,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.SerializerProvider;
 import com.fasterxml.jackson.databind.module.SimpleModule;
+import com.fasterxml.jackson.databind.node.MissingNode;
+import com.fasterxml.jackson.databind.node.POJONode;
 import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.google.api.core.InternalApi;
@@ -177,6 +179,19 @@ public abstract class JsonSerializable {
 
   /** Serializes an object to a JsonNode. */
   public static JsonNode toJsonNode(Object object) {
+    return objectMapper.valueToTree(object);
+  }
+
+  /**
+   * Returns an existing non-POJO, non-missing JsonNode directly for internal SDK conversions, or
+   * serializes any other object to a JsonNode. Callers must not mutate the returned node in place.
+   */
+  static JsonNode toJsonNodeInternal(Object object) {
+    if (object instanceof JsonNode
+        && !(object instanceof POJONode)
+        && !(object instanceof MissingNode)) {
+      return (JsonNode) object;
+    }
     return objectMapper.valueToTree(object);
   }
 
