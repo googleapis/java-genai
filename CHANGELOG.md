@@ -1,13 +1,5 @@
 # Changelog
 
-## [2.12.0](https://github.com/googleapis/java-genai/compare/v2.11.0...v2.12.0) (2026-12-18)
-
-
-### Features
-
-* **interactions:** update sdk model enum ([e92e847](https://github.com/googleapis/java-genai/commit/e92e847866f5491fad3a22eb6384618f4bbed7d8))
-* **interactions:** update sdk model enum ([996f1eb](https://github.com/googleapis/java-genai/commit/996f1ebf07297364a05b9d734566eca76a68d6bc))
-
 ## [2.11.0](https://github.com/googleapis/java-genai/compare/v2.10.0...v2.11.0) (2026-12-16)
 
 

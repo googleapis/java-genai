@@ -33,6 +33,9 @@
     "name": "[Lcom.google.genai.types.Content;"
   },
   {
+    "name": "[Lcom.google.genai.types.CustomMetadata;"
+  },
+  {
     "name": "[Lcom.google.genai.types.FunctionDeclaration;"
   },
   {
