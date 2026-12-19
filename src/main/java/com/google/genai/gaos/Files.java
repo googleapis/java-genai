@@ -39,6 +39,7 @@ import com.google.genai.gaos.models.operations.StartEnvironmentFileUploadRespons
 import com.google.genai.gaos.models.operations.UploadEnvironmentFileRequest;
 import com.google.genai.gaos.models.operations.UploadEnvironmentFileResponse;
 import com.google.genai.gaos.operations.StartEnvironmentFileUpload;
+import com.google.genai.gaos.utils.Utf8UrlEncoder;
 import com.google.genai.gaos.utils.Utils;
 import com.google.genai.gaos.utils.transport.HttpBody;
 import com.google.genai.gaos.utils.transport.HttpRequest;
@@ -418,14 +419,62 @@ public class Files {
                         .build());
     }
 
+    static String validateEnvironmentId(String environment) {
+        if (environment == null) {
+            throw new IllegalArgumentException("environment cannot be null");
+        }
+        String envId = environment.startsWith("environments/")
+                ? environment.substring("environments/".length())
+                : environment;
+        if (envId.isEmpty()) {
+            throw new IllegalArgumentException("Invalid environment identifier: " + environment);
+        }
+        for (int i = 0; i < envId.length(); i++) {
+            char c = envId.charAt(i);
+            if (c == '/' || c == '\\' || c == '?' || c == '#' || c == '%' || c == '{' || c == '}' || c < 0x20 || c == 0x7f) {
+                throw new IllegalArgumentException("Invalid environment identifier: " + environment);
+            }
+        }
+        int semicolonIdx = envId.indexOf(';');
+        String baseSegment = semicolonIdx >= 0 ? envId.substring(0, semicolonIdx) : envId;
+        if (".".equals(baseSegment) || "..".equals(baseSegment)) {
+            throw new IllegalArgumentException("Invalid environment identifier: " + environment);
+        }
+        return envId;
+    }
+
+    static String validateEnvironmentFilePath(String path) {
+        if (path == null) {
+            throw new IllegalArgumentException("path cannot be null");
+        }
+        String cleanPath = path.replaceAll("^/+", "");
+        if (cleanPath.isEmpty() || cleanPath.endsWith("/")) {
+            throw new IllegalArgumentException("Invalid environment file path: " + path);
+        }
+        for (int i = 0; i < cleanPath.length(); i++) {
+            char c = cleanPath.charAt(i);
+            if (c == '\\' || c == '?' || c == '#' || c == '%' || c == '{' || c == '}' || c < 0x20 || c == 0x7f) {
+                throw new IllegalArgumentException(
+                        "Invalid environment file path (disallowed character): " + path);
+            }
+        }
+        for (String segment : cleanPath.split("/", -1)) {
+            int semicolonIdx = segment.indexOf(';');
+            String baseSegment = semicolonIdx >= 0 ? segment.substring(0, semicolonIdx) : segment;
+            if (segment.isEmpty() || ".".equals(baseSegment) || "..".equals(baseSegment)) {
+                throw new IllegalArgumentException(
+                        "Invalid environment file path (path traversal): " + path);
+            }
+        }
+        return cleanPath;
+    }
+
     static StartEnvironmentFileUploadRequest buildStartUploadRequest(
             UploadEnvironmentFileRequest request,
             long sizeBytes,
             String mimeType) {
-        String environment = request.environment().startsWith("environments/")
-                ? request.environment().substring("environments/".length())
-                : request.environment();
-        String path = request.path().replaceAll("^/+", "");
+        String environment = validateEnvironmentId(request.environment());
+        String path = validateEnvironmentFilePath(request.path());
         StartEnvironmentFileUploadRequest.Builder builder = StartEnvironmentFileUploadRequest.builder()
                 .environment(environment)
                 .path(path)
@@ -445,10 +494,8 @@ public class Files {
     }
 
     String buildDownloadUrl(String environment, String path, Options options) {
-        String envId = environment.startsWith("environments/")
-                ? environment.substring("environments/".length())
-                : environment;
-        String cleanPath = path.replaceAll("^/+", "");
+        String envId = validateEnvironmentId(environment);
+        String cleanPath = validateEnvironmentFilePath(path);
         String baseUrl = this.sdkConfiguration.serverUrl();
         String apiVersion = (String) this.sdkConfiguration.globals.getParam("pathParam", "api_version")
                 .map(Object::toString)
@@ -460,8 +507,16 @@ public class Files {
             urlBuilder.append(baseUrl);
         }
         urlBuilder.append("/").append(apiVersion);
-        urlBuilder.append("/environments/").append(envId);
-        urlBuilder.append("/files/").append(cleanPath);
+        String[] segments = cleanPath.split("/", -1);
+        StringBuilder encodedPath = new StringBuilder();
+        for (int i = 0; i < segments.length; i++) {
+            if (i > 0) {
+                encodedPath.append('/');
+            }
+            encodedPath.append(Utf8UrlEncoder.DEFAULT.encode(segments[i]));
+        }
+        urlBuilder.append("/environments/").append(Utf8UrlEncoder.DEFAULT.encode(envId));
+        urlBuilder.append("/files/").append(encodedPath);
         urlBuilder.append("?alt=media");
         return urlBuilder.toString();
     }
