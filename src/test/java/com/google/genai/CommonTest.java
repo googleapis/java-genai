@@ -18,14 +18,19 @@ package com.google.genai;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.MissingNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.google.genai.types.GenerateVideosOperation;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -429,5 +434,119 @@ public class CommonTest {
             .asText());
     assertEquals(64, resultRequest3Inner.get("outputDimensionality").asInt());
     assertNull(resultRequest3.get("outputDimensionality")); // Should be moved
+  }
+
+  @Test
+  public void testSetValueByPathInternal_mergeAliasedObject_doesNotMutateSource() {
+    ObjectNode source = JsonSerializable.objectMapper.createObjectNode();
+    source.put("a", "1");
+
+    ObjectNode dest = JsonSerializable.objectMapper.createObjectNode();
+    Common.setValueByPathInternal(dest, new String[] {"target"}, source);
+    assertSame(source, dest.get("target"));
+    ObjectNode extra = JsonSerializable.objectMapper.createObjectNode();
+    extra.put("b", "2");
+    Common.setValueByPathInternal(dest, new String[] {"target"}, extra);
+
+    assertEquals("1", dest.get("target").get("a").asText());
+    assertEquals("2", dest.get("target").get("b").asText());
+    assertFalse(source.has("b"));
+    assertEquals(1, source.size());
+  }
+
+  @Test
+  public void testSetValueByPathInternal_intermediateKeyOnAliasedNodes_doesNotMutateSource() {
+    ObjectNode src = JsonSerializable.objectMapper.createObjectNode();
+    src.put("a", "1");
+    ObjectNode nested = src.putObject("nested");
+    nested.put("x", "10");
+
+    ObjectNode dest = JsonSerializable.objectMapper.createObjectNode();
+    Common.setValueByPathInternal(dest, new String[] {"x"}, src);
+    Common.setValueByPathInternal(dest, new String[] {"x", "b"}, "2");
+    Common.setValueByPathInternal(dest, new String[] {"x", "nested", "y"}, "20");
+
+    assertEquals("1", dest.get("x").get("a").asText());
+    assertEquals("2", dest.get("x").get("b").asText());
+    assertEquals("20", dest.get("x").get("nested").get("y").asText());
+    assertFalse(src.has("b"));
+    assertFalse(nested.has("y"));
+
+    ArrayNode srcArrIndex0 = JsonSerializable.objectMapper.createArrayNode();
+    srcArrIndex0.addObject().put("k", "v1");
+    ObjectNode arrDestIndex0 = JsonSerializable.objectMapper.createObjectNode();
+    Common.setValueByPathInternal(arrDestIndex0, new String[] {"items"}, srcArrIndex0);
+    Common.setValueByPathInternal(arrDestIndex0, new String[] {"items[0]", "extra"}, "e1");
+
+    assertEquals("e1", arrDestIndex0.get("items").get(0).get("extra").asText());
+    assertFalse(srcArrIndex0.get(0).has("extra"));
+
+    ArrayNode srcArrWildcard = JsonSerializable.objectMapper.createArrayNode();
+    srcArrWildcard.addObject().put("k", "v1");
+    ObjectNode arrDestWildcard = JsonSerializable.objectMapper.createObjectNode();
+    Common.setValueByPathInternal(arrDestWildcard, new String[] {"items"}, srcArrWildcard);
+    Common.setValueByPathInternal(arrDestWildcard, new String[] {"items[]", "extra2"}, "e2");
+
+    assertEquals("e2", arrDestWildcard.get("items").get(0).get("extra2").asText());
+    assertFalse(srcArrWildcard.get(0).has("extra2"));
+    assertEquals("[{\"k\":\"v1\"}]", srcArrWildcard.toString());
+
+    ArrayNode srcArrList = JsonSerializable.objectMapper.createArrayNode();
+    srcArrList.addObject().put("k", "v1");
+    srcArrList.addObject().put("k", "v2");
+    ObjectNode arrDestList = JsonSerializable.objectMapper.createObjectNode();
+    Common.setValueByPathInternal(arrDestList, new String[] {"items"}, srcArrList);
+    Common.setValueByPathInternal(
+        arrDestList, new String[] {"items[]", "tag"}, Arrays.asList("t1", "t2"));
+
+    assertEquals("t1", arrDestList.get("items").get(0).get("tag").asText());
+    assertEquals("t2", arrDestList.get("items").get(1).get("tag").asText());
+    assertFalse(srcArrList.get(0).has("tag"));
+    assertFalse(srcArrList.get(1).has("tag"));
+  }
+
+  @Test
+  public void testSetValueByPath_publicPreservesDetachedCopyAndNormalizesSpecialNodes() {
+    ObjectNode src = JsonSerializable.objectMapper.createObjectNode();
+    src.put("a", "1");
+    src.putPOJO("pojo", Collections.singletonMap("k", "v"));
+    src.set("missing", MissingNode.getInstance());
+
+    ObjectNode dest = JsonSerializable.objectMapper.createObjectNode();
+    ObjectNode parent = dest.putObject("parent");
+    Common.setValueByPath(dest, new String[] {"parent", "sub"}, src);
+
+    assertSame(parent, dest.get("parent"));
+    JsonNode sub = dest.get("parent").get("sub");
+    assertNotSame(src, sub);
+    assertTrue(sub.get("pojo").isObject());
+    assertEquals("v", sub.get("pojo").get("k").asText());
+    assertTrue(sub.get("missing").isNull());
+
+    src.put("later", "mutated");
+    assertFalse(sub.has("later"));
+  }
+
+  @Test
+  public void testFromApiResponse_callerJsonNodeWithSpecialChildren_normalizedAndIsolated() {
+    ObjectNode apiResp = JsonSerializable.objectMapper.createObjectNode();
+    apiResp.put("name", "operations/op1");
+    apiResp.put("done", true);
+    ObjectNode meta = apiResp.putObject("metadata");
+    meta.putPOJO("pojoChild", Collections.singletonMap("k", "v"));
+    meta.set("missingChild", MissingNode.getInstance());
+
+    GenerateVideosOperation op =
+        GenerateVideosOperation.builder().build().fromApiResponse(apiResp, false);
+
+    Map<String, Object> parsedMeta = op.metadata().orElseThrow(AssertionError::new);
+    assertTrue(parsedMeta.get("pojoChild") instanceof Map);
+    assertEquals("v", ((Map<?, ?>) parsedMeta.get("pojoChild")).get("k"));
+    assertTrue(parsedMeta.containsKey("missingChild"));
+    assertNull(parsedMeta.get("missingChild"));
+
+    String jsonBefore = op.toJson();
+    meta.put("after", "mutated");
+    assertEquals(jsonBefore, op.toJson());
   }
 }

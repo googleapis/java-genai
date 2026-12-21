@@ -72,14 +72,14 @@ public final class FileSearchStores {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
 
     if (Common.getValueByPath(fromObject, new String[] {"displayName"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"displayName"},
           Common.getValueByPath(fromObject, new String[] {"displayName"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"embeddingModel"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"embeddingModel"},
           Transformers.tModel(
@@ -97,7 +97,7 @@ public final class FileSearchStores {
       JsonNode unused =
           createFileSearchStoreConfigToMldev(
               apiClient,
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Common.getValueByPath(fromObject, new String[] {"config"})),
               toObject);
     }
@@ -110,7 +110,7 @@ public final class FileSearchStores {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
 
     if (Common.getValueByPath(fromObject, new String[] {"force"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"_query", "force"},
           Common.getValueByPath(fromObject, new String[] {"force"}));
@@ -123,7 +123,7 @@ public final class FileSearchStores {
   ObjectNode deleteFileSearchStoreParametersToMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"name"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"_url", "name"},
           Common.getValueByPath(fromObject, new String[] {"name"}));
@@ -132,7 +132,7 @@ public final class FileSearchStores {
     if (Common.getValueByPath(fromObject, new String[] {"config"}) != null) {
       JsonNode unused =
           deleteFileSearchStoreConfigToMldev(
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Common.getValueByPath(fromObject, new String[] {"config"})),
               toObject);
     }
@@ -144,7 +144,7 @@ public final class FileSearchStores {
   ObjectNode getFileSearchStoreParametersToMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"name"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"_url", "name"},
           Common.getValueByPath(fromObject, new String[] {"name"}));
@@ -158,14 +158,14 @@ public final class FileSearchStores {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
 
     if (Common.getValueByPath(fromObject, new String[] {"customMetadata"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"customMetadata"},
           Common.getValueByPath(fromObject, new String[] {"customMetadata"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"chunkingConfig"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"chunkingConfig"},
           Common.getValueByPath(fromObject, new String[] {"chunkingConfig"}));
@@ -178,39 +178,39 @@ public final class FileSearchStores {
   ObjectNode importFileOperationFromMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"name"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"name"},
           Common.getValueByPath(fromObject, new String[] {"name"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"metadata"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"metadata"},
           Common.getValueByPath(fromObject, new String[] {"metadata"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"done"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"done"},
           Common.getValueByPath(fromObject, new String[] {"done"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"error"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"error"},
           Common.getValueByPath(fromObject, new String[] {"error"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"response"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"response"},
           importFileResponseFromMldev(
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Common.getValueByPath(fromObject, new String[] {"response"})),
               toObject));
     }
@@ -222,14 +222,14 @@ public final class FileSearchStores {
   ObjectNode importFileParametersToMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"fileSearchStoreName"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"_url", "file_search_store_name"},
           Common.getValueByPath(fromObject, new String[] {"fileSearchStoreName"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"fileName"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"fileName"},
           Common.getValueByPath(fromObject, new String[] {"fileName"}));
@@ -238,7 +238,7 @@ public final class FileSearchStores {
     if (Common.getValueByPath(fromObject, new String[] {"config"}) != null) {
       JsonNode unused =
           importFileConfigToMldev(
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Common.getValueByPath(fromObject, new String[] {"config"})),
               toObject);
     }
@@ -250,21 +250,21 @@ public final class FileSearchStores {
   ObjectNode importFileResponseFromMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"sdkHttpResponse"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"sdkHttpResponse"},
           Common.getValueByPath(fromObject, new String[] {"sdkHttpResponse"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"parent"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"parent"},
           Common.getValueByPath(fromObject, new String[] {"parent"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"documentName"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"documentName"},
           Common.getValueByPath(fromObject, new String[] {"documentName"}));
@@ -278,14 +278,14 @@ public final class FileSearchStores {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
 
     if (Common.getValueByPath(fromObject, new String[] {"pageSize"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"_query", "pageSize"},
           Common.getValueByPath(fromObject, new String[] {"pageSize"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"pageToken"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"_query", "pageToken"},
           Common.getValueByPath(fromObject, new String[] {"pageToken"}));
@@ -300,7 +300,7 @@ public final class FileSearchStores {
     if (Common.getValueByPath(fromObject, new String[] {"config"}) != null) {
       JsonNode unused =
           listFileSearchStoresConfigToMldev(
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Common.getValueByPath(fromObject, new String[] {"config"})),
               toObject);
     }
@@ -312,21 +312,21 @@ public final class FileSearchStores {
   ObjectNode listFileSearchStoresResponseFromMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"sdkHttpResponse"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"sdkHttpResponse"},
           Common.getValueByPath(fromObject, new String[] {"sdkHttpResponse"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"nextPageToken"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"nextPageToken"},
           Common.getValueByPath(fromObject, new String[] {"nextPageToken"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"fileSearchStores"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"fileSearchStores"},
           Common.getValueByPath(fromObject, new String[] {"fileSearchStores"}));
@@ -340,28 +340,28 @@ public final class FileSearchStores {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
 
     if (Common.getValueByPath(fromObject, new String[] {"mimeType"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"mimeType"},
           Common.getValueByPath(fromObject, new String[] {"mimeType"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"displayName"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"displayName"},
           Common.getValueByPath(fromObject, new String[] {"displayName"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"customMetadata"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"customMetadata"},
           Common.getValueByPath(fromObject, new String[] {"customMetadata"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"chunkingConfig"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"chunkingConfig"},
           Common.getValueByPath(fromObject, new String[] {"chunkingConfig"}));
@@ -375,7 +375,7 @@ public final class FileSearchStores {
       JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"fileSearchStoreName"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"_url", "file_search_store_name"},
           Common.getValueByPath(fromObject, new String[] {"fileSearchStoreName"}));
@@ -384,7 +384,7 @@ public final class FileSearchStores {
     if (Common.getValueByPath(fromObject, new String[] {"config"}) != null) {
       JsonNode unused =
           uploadToFileSearchStoreConfigToMldev(
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Common.getValueByPath(fromObject, new String[] {"config"})),
               toObject);
     }
@@ -397,7 +397,7 @@ public final class FileSearchStores {
       JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"sdkHttpResponse"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"sdkHttpResponse"},
           Common.getValueByPath(fromObject, new String[] {"sdkHttpResponse"}));

@@ -80,7 +80,7 @@ public final class Files {
   ObjectNode createFileParametersToMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"file"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"file"},
           Common.getValueByPath(fromObject, new String[] {"file"}));
@@ -93,7 +93,7 @@ public final class Files {
   ObjectNode createFileResponseFromMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"sdkHttpResponse"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"sdkHttpResponse"},
           Common.getValueByPath(fromObject, new String[] {"sdkHttpResponse"}));
@@ -106,7 +106,7 @@ public final class Files {
   ObjectNode deleteFileParametersToMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"name"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"_url", "file"},
           Transformers.tFileName(Common.getValueByPath(fromObject, new String[] {"name"})));
@@ -119,7 +119,7 @@ public final class Files {
   ObjectNode deleteFileResponseFromMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"sdkHttpResponse"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"sdkHttpResponse"},
           Common.getValueByPath(fromObject, new String[] {"sdkHttpResponse"}));
@@ -132,7 +132,7 @@ public final class Files {
   ObjectNode getFileParametersToMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"name"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"_url", "file"},
           Transformers.tFileName(Common.getValueByPath(fromObject, new String[] {"name"})));
@@ -145,7 +145,7 @@ public final class Files {
   ObjectNode internalRegisterFilesParametersToMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"uris"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"uris"},
           Common.getValueByPath(fromObject, new String[] {"uris"}));
@@ -159,14 +159,14 @@ public final class Files {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
 
     if (Common.getValueByPath(fromObject, new String[] {"pageSize"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"_query", "pageSize"},
           Common.getValueByPath(fromObject, new String[] {"pageSize"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"pageToken"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           parentObject,
           new String[] {"_query", "pageToken"},
           Common.getValueByPath(fromObject, new String[] {"pageToken"}));
@@ -181,7 +181,7 @@ public final class Files {
     if (Common.getValueByPath(fromObject, new String[] {"config"}) != null) {
       JsonNode unused =
           listFilesConfigToMldev(
-              JsonSerializable.toJsonNode(
+              JsonSerializable.toJsonNodeInternal(
                   Common.getValueByPath(fromObject, new String[] {"config"})),
               toObject);
     }
@@ -193,21 +193,21 @@ public final class Files {
   ObjectNode listFilesResponseFromMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"sdkHttpResponse"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"sdkHttpResponse"},
           Common.getValueByPath(fromObject, new String[] {"sdkHttpResponse"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"nextPageToken"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"nextPageToken"},
           Common.getValueByPath(fromObject, new String[] {"nextPageToken"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"files"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"files"},
           Common.getValueByPath(fromObject, new String[] {"files"}));
@@ -220,14 +220,14 @@ public final class Files {
   ObjectNode registerFilesResponseFromMldev(JsonNode fromObject, ObjectNode parentObject) {
     ObjectNode toObject = JsonSerializable.objectMapper().createObjectNode();
     if (Common.getValueByPath(fromObject, new String[] {"sdkHttpResponse"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"sdkHttpResponse"},
           Common.getValueByPath(fromObject, new String[] {"sdkHttpResponse"}));
     }
 
     if (Common.getValueByPath(fromObject, new String[] {"files"}) != null) {
-      Common.setValueByPath(
+      Common.setValueByPathInternal(
           toObject,
           new String[] {"files"},
           Common.getValueByPath(fromObject, new String[] {"files"}));

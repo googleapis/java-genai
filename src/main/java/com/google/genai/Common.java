@@ -18,6 +18,7 @@ package com.google.genai;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.google.api.core.InternalApi;
 import com.google.genai.errors.GenAiIOException;
@@ -77,6 +78,11 @@ public final class Common {
    * [{'c': v1, 'd': v3}, {'c': v2,'d': v3}]}}
    */
   public static void setValueByPath(ObjectNode jsonObject, String[] path, Object value) {
+    setValueByPath(jsonObject, path, value, /* copyValue= */ true);
+  }
+
+  private static void setValueByPath(
+      ObjectNode jsonObject, String[] path, Object value, boolean copyValue) {
     if (path == null || path.length == 0) {
       throw new IllegalArgumentException("Path cannot be empty.");
     }
@@ -90,10 +96,22 @@ public final class Common {
 
       if (key.endsWith("[]")) {
         String keyName = key.substring(0, key.length() - 2);
+        ArrayNode arrayNode;
+        boolean ownsElements;
         if (!currentObject.has(keyName)) {
-          currentObject.putArray(keyName);
+          arrayNode = currentObject.putArray(keyName);
+          ownsElements = true;
+        } else if (copyValue) {
+          arrayNode = (ArrayNode) currentObject.get(keyName);
+          ownsElements = true;
+        } else {
+          ArrayNode existingArray = (ArrayNode) currentObject.get(keyName);
+          arrayNode = JsonNodeFactory.instance.arrayNode(existingArray.size());
+          arrayNode.addAll(existingArray);
+          currentObject.set(keyName, arrayNode);
+          ownsElements = false;
         }
-        ArrayNode arrayNode = (ArrayNode) currentObject.get(keyName);
+        String[] subPath = Arrays.copyOfRange(path, i + 1, path.length);
         if (value instanceof List) {
           List<?> listValue = (List<?>) value;
           if (arrayNode.size() != listValue.size()) {
@@ -101,12 +119,14 @@ public final class Common {
             for (int j = 0; j < listValue.size(); j++) {
               arrayNode.addObject();
             }
+            ownsElements = true;
           }
           for (int j = 0; j < arrayNode.size(); j++) {
             setValueByPath(
-                (ObjectNode) arrayNode.get(j),
-                Arrays.copyOfRange(path, i + 1, path.length),
-                listValue.get(j));
+                writableArrayElement(arrayNode, j, ownsElements),
+                subPath,
+                listValue.get(j),
+                copyValue);
           }
         } else if (value instanceof ArrayNode) {
           ArrayNode arrayValue = (ArrayNode) value;
@@ -115,34 +135,51 @@ public final class Common {
             for (int j = 0; j < arrayValue.size(); j++) {
               arrayNode.addObject();
             }
+            ownsElements = true;
           }
           for (int j = 0; j < arrayNode.size(); j++) {
             setValueByPath(
-                (ObjectNode) arrayNode.get(j),
-                Arrays.copyOfRange(path, i + 1, path.length),
-                arrayValue.get(j));
+                writableArrayElement(arrayNode, j, ownsElements),
+                subPath,
+                arrayValue.get(j),
+                copyValue);
           }
         } else {
           if (arrayNode.size() == 0) {
             arrayNode.addObject();
+            ownsElements = true;
           }
           for (int j = 0; j < arrayNode.size(); j++) {
             setValueByPath(
-                (ObjectNode) arrayNode.get(j), Arrays.copyOfRange(path, i + 1, path.length), value);
+                writableArrayElement(arrayNode, j, ownsElements), subPath, value, copyValue);
           }
         }
         return;
       } else if (key.endsWith("[0]")) {
         String keyName = key.substring(0, key.length() - 3);
         if (!currentObject.has(keyName)) {
-          currentObject.putArray(keyName).addObject();
+          currentObject = currentObject.putArray(keyName).addObject();
+        } else if (copyValue) {
+          currentObject = (ObjectNode) ((ArrayNode) currentObject.get(keyName)).get(0);
+        } else {
+          ArrayNode existingArray = (ArrayNode) currentObject.get(keyName);
+          ArrayNode copyArray = JsonNodeFactory.instance.arrayNode(existingArray.size());
+          copyArray.addAll(existingArray);
+          currentObject.set(keyName, copyArray);
+          currentObject = writableArrayElement(copyArray, 0, /* owned= */ false);
         }
-        currentObject = (ObjectNode) ((ArrayNode) currentObject.get(keyName)).get(0);
       } else {
         if (!currentObject.has(key)) {
-          currentObject.putObject(key);
+          currentObject = currentObject.putObject(key);
+        } else if (copyValue) {
+          currentObject = (ObjectNode) currentObject.get(key);
+        } else {
+          ObjectNode existingObject = (ObjectNode) currentObject.get(key);
+          ObjectNode copyObject = JsonNodeFactory.instance.objectNode();
+          copyObject.setAll(existingObject);
+          currentObject.set(key, copyObject);
+          currentObject = copyObject;
         }
-        currentObject = (ObjectNode) currentObject.get(key);
       }
     }
 
@@ -151,9 +188,33 @@ public final class Common {
       ObjectNode sourceNode = (ObjectNode) value;
       currentObject.setAll(sourceNode);
     } else {
-      JsonNode valueNode = JsonSerializable.toJsonNode(value);
+      JsonNode valueNode =
+          copyValue
+              ? JsonSerializable.toJsonNode(value)
+              : JsonSerializable.toJsonNodeInternal(value);
       Transformers.updateJsonNode(currentObject, keyToSet, valueNode);
     }
+  }
+
+  /**
+   * Package-private variant for generated SDK converters whose source trees are freshly built.
+   * Stores any non-POJO, non-missing {@link JsonNode} value (whole objects and arrays included) by
+   * reference rather than copying it, and shallow-copies existing intermediate containers before
+   * mutating them. Callers must not mutate the passed value afterwards.
+   */
+  static void setValueByPathInternal(ObjectNode jsonObject, String[] path, Object value) {
+    setValueByPath(jsonObject, path, value, /* copyValue= */ false);
+  }
+
+  private static ObjectNode writableArrayElement(ArrayNode arrayNode, int index, boolean owned) {
+    ObjectNode existing = (ObjectNode) arrayNode.get(index);
+    if (owned || existing == null) {
+      return existing;
+    }
+    ObjectNode copy = JsonNodeFactory.instance.objectNode();
+    copy.setAll(existing);
+    arrayNode.set(index, copy);
+    return copy;
   }
 
   /**

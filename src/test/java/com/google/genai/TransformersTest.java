@@ -536,6 +536,8 @@ public class TransformersTest {
     expectedObj.put("a", "1");
     expectedObj.put("b", "2");
     assertEquals(expectedObj, node.get("objectKey"));
+    assertEquals(1, initialObj.size());
+    assertEquals("1", initialObj.get("a").asText());
   }
 
   @Test
