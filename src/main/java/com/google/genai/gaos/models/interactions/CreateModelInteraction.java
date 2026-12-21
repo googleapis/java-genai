@@ -130,6 +130,19 @@ public class CreateModelInteraction {
     private String previousInteractionId;
 
     /**
+     * Input only. Optional routing key to improve prefix cache hit rates across related
+     * requests. Requests sharing the same key are steered toward the same
+     * serving replica; billing remains governed by the cache TTL guarantee.
+     * Maximum length is 64 Unicode code points (exceeding returns
+     * `INVALID_ARGUMENT`); empty string is treated as unset. Not stored or
+     * inherited across `previous_interaction_id` turns. Applies to unary, SSE
+     * streaming, and `background = true` model interactions.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("prompt_cache_key")
+    private String promptCacheKey;
+
+    /**
      * Enforces that the generated response is a JSON object that complies with
      * the JSON schema specified in this field.
      */
@@ -216,6 +229,7 @@ public class CreateModelInteraction {
             @JsonProperty("labels") @Nullable Map<String, String> labels,
             @JsonProperty("model") @Nonnull Model model,
             @JsonProperty("previous_interaction_id") @Nullable String previousInteractionId,
+            @JsonProperty("prompt_cache_key") @Nullable String promptCacheKey,
             @JsonProperty("response_format") @Nullable CreateModelInteractionResponseFormat responseFormat,
             @JsonProperty("response_mime_type") @Nullable String responseMimeType,
             @JsonProperty("response_modalities") @Nullable List<ResponseModality> responseModalities,
@@ -237,6 +251,7 @@ public class CreateModelInteraction {
         this.model = Optional.ofNullable(model)
             .orElseThrow(() -> new IllegalArgumentException("model cannot be null"));
         this.previousInteractionId = previousInteractionId;
+        this.promptCacheKey = promptCacheKey;
         this.responseFormat = responseFormat;
         this.responseMimeType = responseMimeType;
         this.responseModalities = responseModalities;
@@ -305,6 +320,7 @@ public class CreateModelInteraction {
         this.labels = _built.labels;
         this.model = _built.model;
         this.previousInteractionId = _built.previousInteractionId;
+        this.promptCacheKey = _built.promptCacheKey;
         this.responseFormat = _built.responseFormat;
         this.responseMimeType = _built.responseMimeType;
         this.responseModalities = _built.responseModalities;
@@ -330,7 +346,7 @@ public class CreateModelInteraction {
             null, null, null,
             null, null, null,
             null, null, null,
-            null, null);
+            null, null, null);
     }
 
     /**
@@ -421,6 +437,19 @@ public class CreateModelInteraction {
      */
     public Optional<String> previousInteractionId() {
         return Optional.ofNullable(this.previousInteractionId);
+    }
+
+    /**
+     * Input only. Optional routing key to improve prefix cache hit rates across related
+     * requests. Requests sharing the same key are steered toward the same
+     * serving replica; billing remains governed by the cache TTL guarantee.
+     * Maximum length is 64 Unicode code points (exceeding returns
+     * `INVALID_ARGUMENT`); empty string is treated as unset. Not stored or
+     * inherited across `previous_interaction_id` turns. Applies to unary, SSE
+     * streaming, and `background = true` model interactions.
+     */
+    public Optional<String> promptCacheKey() {
+        return Optional.ofNullable(this.promptCacheKey);
     }
 
     /**
@@ -613,6 +642,21 @@ public class CreateModelInteraction {
 
 
     /**
+     * Input only. Optional routing key to improve prefix cache hit rates across related
+     * requests. Requests sharing the same key are steered toward the same
+     * serving replica; billing remains governed by the cache TTL guarantee.
+     * Maximum length is 64 Unicode code points (exceeding returns
+     * `INVALID_ARGUMENT`); empty string is treated as unset. Not stored or
+     * inherited across `previous_interaction_id` turns. Applies to unary, SSE
+     * streaming, and `background = true` model interactions.
+     */
+    public CreateModelInteraction withPromptCacheKey(@Nullable String promptCacheKey) {
+        this.promptCacheKey = promptCacheKey;
+        return this;
+    }
+
+
+    /**
      * Enforces that the generated response is a JSON object that complies with
      * the JSON schema specified in this field.
      */
@@ -726,6 +770,7 @@ public class CreateModelInteraction {
             Utils.enhancedDeepEquals(this.labels, other.labels) &&
             Utils.enhancedDeepEquals(this.model, other.model) &&
             Utils.enhancedDeepEquals(this.previousInteractionId, other.previousInteractionId) &&
+            Utils.enhancedDeepEquals(this.promptCacheKey, other.promptCacheKey) &&
             Utils.enhancedDeepEquals(this.responseFormat, other.responseFormat) &&
             Utils.enhancedDeepEquals(this.responseMimeType, other.responseMimeType) &&
             Utils.enhancedDeepEquals(this.responseModalities, other.responseModalities) &&
@@ -744,10 +789,10 @@ public class CreateModelInteraction {
             background, cacheControl, cachedContent,
             continuationToken, environment, generationConfig,
             input, labels, model,
-            previousInteractionId, responseFormat, responseMimeType,
-            responseModalities, safetySettings, serviceTier,
-            store, stream, systemInstruction,
-            tools, webhookConfig);
+            previousInteractionId, promptCacheKey, responseFormat,
+            responseMimeType, responseModalities, safetySettings,
+            serviceTier, store, stream,
+            systemInstruction, tools, webhookConfig);
     }
     
     @Override
@@ -763,6 +808,7 @@ public class CreateModelInteraction {
                 "labels", labels,
                 "model", model,
                 "previousInteractionId", previousInteractionId,
+                "promptCacheKey", promptCacheKey,
                 "responseFormat", responseFormat,
                 "responseMimeType", responseMimeType,
                 "responseModalities", responseModalities,
@@ -798,6 +844,8 @@ public class CreateModelInteraction {
         private Model model;
 
         private String previousInteractionId;
+
+        private String promptCacheKey;
 
         private CreateModelInteractionResponseFormat responseFormat;
 
@@ -926,6 +974,20 @@ public class CreateModelInteraction {
         }
 
         /**
+         * Input only. Optional routing key to improve prefix cache hit rates across related
+         * requests. Requests sharing the same key are steered toward the same
+         * serving replica; billing remains governed by the cache TTL guarantee.
+         * Maximum length is 64 Unicode code points (exceeding returns
+         * `INVALID_ARGUMENT`); empty string is treated as unset. Not stored or
+         * inherited across `previous_interaction_id` turns. Applies to unary, SSE
+         * streaming, and `background = true` model interactions.
+         */
+        public Builder promptCacheKey(@Nullable String promptCacheKey) {
+            this.promptCacheKey = promptCacheKey;
+            return this;
+        }
+
+        /**
          * Enforces that the generated response is a JSON object that complies with
          * the JSON schema specified in this field.
          */
@@ -1019,10 +1081,10 @@ public class CreateModelInteraction {
                 background, cacheControl, cachedContent,
                 continuationToken, environment, generationConfig,
                 input, labels, model,
-                previousInteractionId, responseFormat, responseMimeType,
-                responseModalities, safetySettings, serviceTier,
-                store, stream, systemInstruction,
-                tools, webhookConfig);
+                previousInteractionId, promptCacheKey, responseFormat,
+                responseMimeType, responseModalities, safetySettings,
+                serviceTier, store, stream,
+                systemInstruction, tools, webhookConfig);
         }
 
     }
