@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.13.0](https://github.com/googleapis/java-genai/compare/v2.12.0...v2.13.0) (2026-12-23)
+
+
+### Features
+
+* add prompt_cache_key support to v1beta Interactions API ([2750625](https://github.com/googleapis/java-genai/commit/2750625c389e171e7e512dd09ab44407a110323e))
+* update discovery doc ([93f12e5](https://github.com/googleapis/java-genai/commit/93f12e5a8a3a970b8cf364a6f099ecc32c3e82d7))
+
 ## [2.12.0](https://github.com/googleapis/java-genai/compare/v2.11.0...v2.12.0) (2026-12-18)
 
 
