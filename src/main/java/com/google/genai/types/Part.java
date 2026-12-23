@@ -108,8 +108,9 @@ public abstract class Part extends JsonSerializable {
   public abstract Optional<ToolCall> toolCall();
 
   /**
-   * Optional. The output from a server-side `ToolCall` execution. This field is populated by the
-   * client with the results of executing the corresponding `ToolCall`.
+   * Optional. The output from a server-side `ToolCall` execution. The server populates this field
+   * with the results of executing the corresponding `ToolCall`. The client should pass this message
+   * back to the API in a subsequent turn along with the corresponding `ToolCall`.
    */
   @JsonProperty("toolResponse")
   public abstract Optional<ToolResponse> toolResponse();
@@ -515,8 +516,10 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for toolResponse.
      *
-     * <p>toolResponse: Optional. The output from a server-side `ToolCall` execution. This field is
-     * populated by the client with the results of executing the corresponding `ToolCall`.
+     * <p>toolResponse: Optional. The output from a server-side `ToolCall` execution. The server
+     * populates this field with the results of executing the corresponding `ToolCall`. The client
+     * should pass this message back to the API in a subsequent turn along with the corresponding
+     * `ToolCall`.
      */
     @JsonProperty("toolResponse")
     public abstract Builder toolResponse(ToolResponse toolResponse);
@@ -524,8 +527,10 @@ public abstract class Part extends JsonSerializable {
     /**
      * Setter for toolResponse builder.
      *
-     * <p>toolResponse: Optional. The output from a server-side `ToolCall` execution. This field is
-     * populated by the client with the results of executing the corresponding `ToolCall`.
+     * <p>toolResponse: Optional. The output from a server-side `ToolCall` execution. The server
+     * populates this field with the results of executing the corresponding `ToolCall`. The client
+     * should pass this message back to the API in a subsequent turn along with the corresponding
+     * `ToolCall`.
      */
     @CanIgnoreReturnValue
     public Builder toolResponse(ToolResponse.Builder toolResponseBuilder) {

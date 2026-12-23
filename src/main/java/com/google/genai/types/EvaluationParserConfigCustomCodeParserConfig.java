@@ -53,8 +53,10 @@ public abstract class EvaluationParserConfigCustomCodeParserConfig extends JsonS
    * Optional. The region to use for code execution. If set, the Code Execution Sandbox will be
    * invoked in the specified region regardless of the request's originating region. Must be a
    * region where the Code Execution Sandbox is available. For the current list of [supported
-   * regions](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/locations). If
-   * unset, the request's originating region is used.
+   * regions](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/locations). An
+   * unsupported region fails with INVALID_ARGUMENT. If unset, the request's originating region is
+   * used. Requests to the global location run in us-central1, and requests from other regions where
+   * the sandbox is unavailable fail with FAILED_PRECONDITION.
    */
   @JsonProperty("codeExecutionRegion")
   public abstract Optional<String> codeExecutionRegion();
@@ -116,8 +118,10 @@ public abstract class EvaluationParserConfigCustomCodeParserConfig extends JsonS
      * Execution Sandbox will be invoked in the specified region regardless of the request's
      * originating region. Must be a region where the Code Execution Sandbox is available. For the
      * current list of [supported
-     * regions](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/locations). If
-     * unset, the request's originating region is used.
+     * regions](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/locations). An
+     * unsupported region fails with INVALID_ARGUMENT. If unset, the request's originating region is
+     * used. Requests to the global location run in us-central1, and requests from other regions
+     * where the sandbox is unavailable fail with FAILED_PRECONDITION.
      */
     @JsonProperty("codeExecutionRegion")
     public abstract Builder codeExecutionRegion(String codeExecutionRegion);
