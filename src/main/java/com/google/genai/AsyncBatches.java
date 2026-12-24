@@ -113,7 +113,9 @@ public final class AsyncBatches {
         .asyncRequest("post", builtRequest.path(), builtRequest.body(), builtRequest.httpOptions())
         .thenAccept(
             response -> {
-              try (ApiResponse res = response) {}
+              try (ApiResponse res = response) {
+                res.getBody();
+              }
             });
   }
 
