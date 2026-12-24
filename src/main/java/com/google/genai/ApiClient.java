@@ -19,7 +19,6 @@ package com.google.genai;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.api.core.InternalApi;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.common.base.Ascii;
@@ -427,7 +426,6 @@ public abstract class ApiClient implements AutoCloseable {
       throw new IllegalArgumentException("Unsupported HTTP method: " + capitalizedHttpMethod);
     }
 
-    ObjectMapper objectMapper = new ObjectMapper();
     RequestBody body;
     if (METHODS_WITH_BODY.contains(capitalizedHttpMethod)) {
       body = RequestBody.create(requestJson, MediaType.parse("application/json"));
@@ -437,9 +435,10 @@ public abstract class ApiClient implements AutoCloseable {
 
     if (mergedHttpOptions.extraBody().isPresent() && body != null) {
       try {
-        Map<String, Object> requestBodyMap = objectMapper.readValue(requestJson, Map.class);
+        Map<String, Object> requestBodyMap =
+            JsonSerializable.objectMapper().readValue(requestJson, Map.class);
         mergeMaps(requestBodyMap, mergedHttpOptions.extraBody().get());
-        requestJson = objectMapper.writeValueAsString(requestBodyMap);
+        requestJson = JsonSerializable.objectMapper().writeValueAsString(requestBodyMap);
         body = RequestBody.create(requestJson, MediaType.parse("application/json"));
       } catch (JsonProcessingException e) {
         logger.warning("Failed to merge extraBody into request body: " + e.getMessage());
