@@ -19,6 +19,7 @@ package com.google.genai;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.api.core.InternalApi;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.common.base.Ascii;
@@ -64,6 +65,11 @@ public abstract class ApiClient implements AutoCloseable {
   static final String GOOGLE_AI_API_DEFAULT_VERSION =
       "v1";
   private static final Logger logger = Logger.getLogger(ApiClient.class.getName());
+
+  // Preserves Jackson's default Include.ALWAYS so explicit null overrides in HttpOptions.extraBody
+  // are serialized identically to `new ObjectMapper()` (unlike JsonSerializable.objectMapper()
+  // which configures Include.NON_ABSENT).
+  private static final ObjectMapper DEFAULT_OBJECT_MAPPER = new ObjectMapper();
 
   private static final String API_VERSION_PLACEHOLDER = "{api_version}";
 
@@ -436,9 +442,9 @@ public abstract class ApiClient implements AutoCloseable {
     if (mergedHttpOptions.extraBody().isPresent() && body != null) {
       try {
         Map<String, Object> requestBodyMap =
-            JsonSerializable.objectMapper().readValue(requestJson, Map.class);
+            DEFAULT_OBJECT_MAPPER.readValue(requestJson, Map.class);
         mergeMaps(requestBodyMap, mergedHttpOptions.extraBody().get());
-        requestJson = JsonSerializable.objectMapper().writeValueAsString(requestBodyMap);
+        requestJson = DEFAULT_OBJECT_MAPPER.writeValueAsString(requestBodyMap);
         body = RequestBody.create(requestJson, MediaType.parse("application/json"));
       } catch (JsonProcessingException e) {
         logger.warning("Failed to merge extraBody into request body: " + e.getMessage());
