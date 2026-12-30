@@ -369,6 +369,8 @@ public class AsyncLive {
           JsonNode responseNode = JsonSerializable.stringToJsonNode(message);
           if (this.apiClient.vertexAI()) {
             responseNode = liveConverters.liveServerMessageFromVertex(responseNode, null);
+          } else {
+            responseNode = liveConverters.liveServerMessageFromMldev(responseNode, null);
           }
           LiveServerMessage serverMessage =
               JsonSerializable.fromJsonNode(responseNode, LiveServerMessage.class);

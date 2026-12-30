@@ -39,18 +39,24 @@ import com.google.genai.types.HttpRetryOptions;
 import com.google.genai.types.LiveClientContextUpdate;
 import com.google.genai.types.LiveClientContextUpdateTools;
 import com.google.genai.types.LiveConnectConfig;
+import com.google.genai.types.LiveServerMessage;
 import com.google.genai.types.Part;
 import com.google.genai.types.ResourceScope;
 import com.google.genai.types.Tool;
+import com.google.genai.types.VoiceActivity;
+import com.google.genai.types.VoiceActivityType;
 import java.io.IOException;
 import java.lang.reflect.Method;
 import java.net.URI;
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.atomic.AtomicReference;
+
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import org.junit.jupiter.api.BeforeEach;
@@ -477,5 +483,51 @@ public class AsyncLiveTest {
     assertEquals(
         "get_current_weather",
         toolsNode.get(0).get("functionDeclarations").get(0).get("name").asText());
+  }
+  @ParameterizedTest
+  @ValueSource(booleans = {false, true})
+  public void testHandleIncomingMessage_VoiceActivityTypePreserved(boolean vertexAI)
+          throws Exception {
+    when(apiClient.vertexAI()).thenReturn(vertexAI);
+    CompletableFuture<AsyncSession> sessionFuture = new CompletableFuture<>();
+    AsyncLive.GenAiWebSocketClient websocket =
+            new AsyncLive.GenAiWebSocketClient(
+                    URI.create("wss://example.com"),
+                    ImmutableMap.of(),
+                    "{}",
+                    sessionFuture,
+                    apiClient);
+
+    AtomicReference<LiveServerMessage> received = new AtomicReference<>();
+    websocket.setMessageCallback(received::set);
+    // Complete setup handshake so subsequent messages go through the message callback path.
+    websocket.onMessage("{\"setupComplete\":{}}");
+    assertTrue(sessionFuture.isDone());
+
+    websocket.onMessage(
+            "{\"voiceActivity\":{\"type\":\"ACTIVITY_START\",\"audioOffset\":\"0.360s\"}}");
+    LiveServerMessage startMessage = received.get();
+    assertNotNull(startMessage);
+    assertTrue(startMessage.voiceActivity().isPresent());
+    VoiceActivity startActivity = startMessage.voiceActivity().get();
+    assertTrue(startActivity.audioOffset().isPresent());
+    assertEquals(Duration.ofMillis(360), startActivity.audioOffset().get());
+    assertTrue(startActivity.voiceActivityType().isPresent());
+    assertEquals(
+            VoiceActivityType.Known.ACTIVITY_START,
+            startActivity.voiceActivityType().get().knownEnum());
+
+    websocket.onMessage(
+            "{\"voiceActivity\":{\"type\":\"ACTIVITY_END\",\"audioOffset\":\"3.520s\"}}");
+    LiveServerMessage endMessage = received.get();
+    assertNotNull(endMessage);
+    assertTrue(endMessage.voiceActivity().isPresent());
+    VoiceActivity endActivity = endMessage.voiceActivity().get();
+    assertTrue(endActivity.audioOffset().isPresent());
+    assertEquals(Duration.ofMillis(3520), endActivity.audioOffset().get());
+    assertTrue(endActivity.voiceActivityType().isPresent());
+    assertEquals(
+            VoiceActivityType.Known.ACTIVITY_END,
+            endActivity.voiceActivityType().get().knownEnum());
   }
 }
